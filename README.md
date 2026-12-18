@@ -45,7 +45,7 @@ bash scripts/verify.sh                                            # every check,
 
 ## Models
 
-Each seat is pinned to a Muse model tier in its `model:` line: the judgment and building seats run on `muse-wonder-full-1.0`, the bounded review, test and checklist seats on `muse-spark-1.3`. `ROSTER.md` in the build lists which seat runs on which. No Claude model ID is written into the build. See `muse/PORTING.md` -> *Models*.
+Each seat is pinned to a Muse model tier in its `model:` line: the judgment and building seats run on `muse-wonder-full-1.0`, the bounded review, test and checklist seats on `muse-spark-1.3`. `ROSTER.md` in the build lists which seat runs on which. No Claude model ID is written into the build. See `muse/PORTING.md`, *Models*.
 
 ## What is missing
 
@@ -55,7 +55,7 @@ Each seat is pinned to a Muse model tier in its `model:` line: the judgment and 
 
 ## Keeping up with kru
 
-An hourly workflow (`.github/workflows/sync-upstream.yml`) does this for you. It fetches kru's `main` and, if there is anything new, merges it, runs `scripts/verify.sh`, and pushes the merge to `main`. When the merge conflicts or verify fails, it pushes nothing, opens an issue titled `Upstream sync blocked` (or comments on the open one) with the upstream sha, the failed step and the last 80 lines of its output, and fails the run. The next successful sync closes that issue. To sync at once, run *sync-upstream* from the Actions tab.
+An hourly workflow (`.github/workflows/sync-upstream.yml`) keeps the fork current. It fetches kru's `main` and, if there is anything new, merges it, runs `scripts/verify.sh`, and pushes the merge to `main`. When the merge conflicts or verify fails, it pushes nothing, opens an issue titled `Upstream sync blocked` (or comments on the open one) with the upstream sha, the failed step and the last 80 lines of its output, and fails the run. The next successful sync closes that issue. To sync at once, run *sync-upstream* from the Actions tab.
 
 To update a Muse install by hand, run the commands below.
 

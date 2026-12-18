@@ -24,7 +24,7 @@ report() {
   fi
 }
 
-# run <Event> <hook> <payload-json> [script args...] — sets $out (stdout), $err (stderr) and $code.
+# run <Event> <hook> <payload-json> [script args...]: sets $out (stdout), $err (stderr) and $code.
 # a hook runs with no PLUGIN_ROOT of its own, the way a script is tested here; the root arrives as
 # the last argument, as hooks.json passes it
 run() {
