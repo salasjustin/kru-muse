@@ -12,7 +12,8 @@
 #                        prompt, description}, with the plugin's `kru/` prefix taken off the seat name
 #   SubagentStop      Muse names the child only by subagent_id, so the adapter keeps a per-session
 #                        map from each subagent_spawn's PostToolUse (its tool_response carries the
-#                        subagent_id) and sets agent_type to that seat, without `kru/`
+#                        subagent_id) and sets agent_type to that seat, without `kru/`; for a look-back
+#                        brief, agent_transcript_path to a shadow holding that brief
 #   read_skill        -> a Skill call for kru:<name>; for record-read, a Read of that skill's SKILL.md,
 #                        the record the transcript gates look for
 #   one shell read (cat, head, tail, nl, bat, sed -n) of a lead, designer, brainstorm or brief
@@ -50,21 +51,37 @@ shadow=""
 seats=""
 [ -n "$sid" ] && seats="$shadow_dir/$sid.seats.jsonl"
 
-# a spawned seat's subagent_id is known only once the call has run; record it for the SubagentStop
+# a spawned seat's subagent_id is known only once the call has run; record it for the SubagentStop.
+# log-return tells a look-back from its brief, the first user message of the seat's transcript, and
+# Muse sends no transcript path: a look-back brief is kept as a one-line shadow of that transcript
 if [ "$event" = PostToolUse ] && [ -n "$seats" ]; then
   entry=$(printf '%s' "$input" | jq -c 'select(.tool_name == "subagent_spawn")
     | (.tool_response | if type == "string" then (fromjson? // {}) else . end) as $r
     | (.tool_input.subagent_type? // "") as $t
     | select(($r | type) == "object" and ($r.subagent_id | type) == "string" and ($t | type) == "string" and $t != "")
     | {subagent_id: $r.subagent_id, seat: $t}' 2>/dev/null)
-  [ -n "$entry" ] && mkdir -p "$shadow_dir" 2>/dev/null && printf '%s\n' "$entry" >> "$seats" 2>/dev/null
+  if [ -n "$entry" ] && mkdir -p "$shadow_dir" 2>/dev/null; then
+    brief=$(printf '%s' "$input" | jq -c '.tool_input.objective? // ""
+      | select(type == "string" and contains("Look-back:")) | {type: "user", message: {content: .}}' 2>/dev/null)
+    if [ -n "$brief" ]; then
+      id=$(jq -r '.subagent_id' <<<"$entry" 2>/dev/null)
+      id=${id//[^A-Za-z0-9_-]/_}
+      bpath="$shadow_dir/$sid.$id.brief.jsonl"
+      printf '%s\n' "$brief" > "$bpath" 2>/dev/null && entry=$(jq -c --arg t "$bpath" '. + {transcript: $t}' <<<"$entry")
+    fi
+    printf '%s\n' "$entry" >> "$seats" 2>/dev/null
+  fi
 fi
 if [ "$event" = SubagentStop ] && [ -n "$seats" ] && [ -f "$seats" ]; then
   mapped=$(jq -c --slurpfile map "$seats" '
     if (.agent_type? // "") == "" and (.subagent_id? | type) == "string" then
       .subagent_id as $id
-      | ([$map[] | select(.subagent_id? == $id) | .seat] | last) as $seat
-      | if ($seat | type) == "string" then .agent_type = $seat else . end
+      | ([$map[] | select(.subagent_id? == $id)] | last) as $e
+      | if ($e.seat? | type) == "string" then
+          .agent_type = $e.seat
+          | if (.agent_transcript_path? // "") == "" and ($e.transcript? | type) == "string"
+            then .agent_transcript_path = $e.transcript else . end
+        else . end
     else . end' <<<"$input" 2>/dev/null) && [ -n "$mapped" ] && input=$mapped
 fi
 

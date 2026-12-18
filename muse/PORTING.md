@@ -123,7 +123,7 @@ On the way in:
 | Muse sends | the script reads |
 |---|---|
 | a `subagent_spawn` call, `tool_input` with `subagent_type`, `objective`, `task_name` and `role` | `tool_input.subagent_type` with the `kru/` prefix taken off, `prompt` from `objective`, `description` from `task_name` (or `role`) |
-| a `SubagentStop`, which names the child only by `subagent_id` | `agent_type` set to the seat that `subagent_spawn` started under that id, without `kru/`; see *Seat map* |
+| a `SubagentStop`, which names the child only by `subagent_id` | `agent_type` set to the seat that `subagent_spawn` started under that id, without `kru/`, and for a look-back brief `agent_transcript_path` to a shadow holding it; see *Seat map* |
 | `read_file` with `path` | `Read` with `file_path` |
 | `edit_file`, `apply_patch` | `Edit` |
 | `write_file` | `Write` |
@@ -157,6 +157,8 @@ On the way out: an `updatedInput` from `check-handoff` gets `permissionDecision:
 | (adapter) `record-read` | n/a | `PostToolUse` `bash\|read_file\|read_skill` | new; writes the shadow transcript |
 | `check-task-tools` | `SessionStart` `startup` | none | dropped: it warns that Claude Code's task tools are switched off, and Muse has no such switch (its worklist tool is `write_todos`) |
 
+This table is `HOOKS` and `DROPPED_HOOKS` in `scripts/build-muse.sh`, and the build checks them against the source `hooks/hooks.json`: a hook added, moved or removed upstream (event, script and arguments) stops the build until one of the two lists says what Muse does with it. Matchers and timeouts are not compared, since every matcher is renamed.
+
 `readonly-bash.sh` is sourced by two of the scripts and is not a hook. The tests for the ported hooks are in `hooks/muse-adapter.test.sh`, one section each, run with payloads shaped like Muse's.
 
 ### The shadow transcript
@@ -182,6 +184,8 @@ What a live session sent, beyond the Claude Code fields the scripts read:
 ### Seat map
 
 `log-return` needs to know which seat stopped. The adapter keeps `tmp/muse-transcripts/<session>.seats.jsonl` beside the shadow transcript: on each `subagent_spawn` `PostToolUse` it records the `subagent_id` from the result with the call's `subagent_type`, and on a `SubagentStop` with no `agent_type` it sets the one recorded for that `subagent_id`. An id it never recorded, such as `goal-reminder`, stays without one, and `log-return` lets it go.
+
+`log-return` also tells a look-back from its brief: a seat whose brief asks for a `Look-back:` line owes that line, and the brief is the first user message of the seat's own transcript, which Muse does not send. So when a spawn's `objective` holds `Look-back:`, the adapter writes it as a one-line shadow, `<session>.<subagent_id>.brief.jsonl`, records its path in the map, and sets `agent_transcript_path` to it on that seat's `SubagentStop`. Any other spawn gets no shadow, since the brief's own mention of `Return pass:` would read as the seat's line.
 
 ### Not hooked
 

@@ -193,6 +193,15 @@ sed 's/(Edit|Write)/(Edit|Write|MultiEdit)/' "$root/hooks/check-handoff.sh" > "$
 msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
 check "an unmatched HOOK_REWORDS anchor fails the build and names the script" '[ "$c" -eq 1 ] && [ ! -e "$rout" ] && grep -qF "hooks/check-handoff.sh: HOOK_REWORDS anchor not found" <<< "$msg"' "exit $c [$msg]"
 cp "$root/hooks/check-handoff.sh" "$src/hooks/check-handoff.sh"
+# a hook added upstream with no Muse entry, or one HOOKS carries that upstream removed, fails the build
+jq '.hooks.Stop += [{hooks: [{type: "command", command: "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/zz-new.sh\" \"${CLAUDE_PLUGIN_ROOT}\""}]}]' \
+  "$root/hooks/hooks.json" > "$src/hooks/hooks.json"
+msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
+check "a hook added upstream with no Muse entry fails the build and names it" '[ "$c" -eq 1 ] && [ ! -e "$rout" ] && grep -qF "hooks/hooks.json: Stop zz-new has no Muse entry" <<< "$msg"' "exit $c [$msg]"
+jq 'del(.hooks.SubagentStop)' "$root/hooks/hooks.json" > "$src/hooks/hooks.json"
+msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
+check "a hook removed upstream that HOOKS still carries fails the build and names it" '[ "$c" -eq 1 ] && grep -qF "HOOKS: SubagentStop log-return is not in hooks/hooks.json" <<< "$msg"' "exit $c [$msg]"
+cp "$root/hooks/hooks.json" "$src/hooks/hooks.json"
 # a skill whose folder and frontmatter name differ fails the build
 sed 's/^name: trail$/name: trails/' "$root/skills/trail/SKILL.md" > "$src/skills/trail/SKILL.md"
 msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
@@ -298,7 +307,9 @@ live_fails "--live-check fails on a skills validate warning" skill-diag "muse sk
 live_fails "--live-check fails when a skill is missing from the list" missing-skill "kru skills, expected $want"
 live_fails "--live-check fails when a manual-only skill is listed as implicit" implicit-reflect "plugin:kru:reflect as 'on', expected 'user-invocable-only'"
 live_fails "--live-check fails when the seats are not enabled after approve" unapproved "seats not enabled after approve"
-check "--live-check never touches the real home" '! grep -q "^plugins install $out" "$STUB_LOG" && [ ! -e "$HOME/.local/share/stub-plugins.json" ] || true'
+caller="$sandbox/caller-home"; mkdir -p "$caller"
+MUSE_BIN="$stub" HOME="$caller" XDG_DATA_HOME="$caller/.local/share" bash "$build" --live-check "$out" >/dev/null 2>&1; c=$?
+check "--live-check never touches the caller's home" '[ "$c" -eq 0 ] && grep -q "^plugins install" "$STUB_LOG" && [ ! -e "$caller/.local/share/stub-plugins.json" ]' "exit $c"
 msg=$(MUSE_BIN=/nonexistent/muse bash "$build" --live-check "$out" 2>&1); c=$?
 check "--live-check without muse exits 1 with a clear message" '[ "$c" -eq 1 ] && grep -qF "live-check requires" <<< "$msg"' "exit $c [$msg]"
 msg=$(MUSE_BIN="$stub" bash "$build" --live-check "$sandbox/other" 2>&1); c=$?

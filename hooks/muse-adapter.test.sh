@@ -207,6 +207,8 @@ ok=false
 printf '%s' "$err" | grep -qF 'read_skill plugin:kru:brief (or read_file skills/brief/SKILL.md)' \
   && ! printf '%s' "$err" | grep -qF 'Read skills/brief/SKILL.md' && ok=true
 report "brainstorm-guard block message uses Muse skill and tool names" "$ok" "[$err]"
+run PreToolUse brainstorm-guard "$(payload PreToolUse b1 "$(jq -nc --arg c "$cwd/a.txt" '{tool_name:"apply_patch", tool_use_id:"u1", tool_input:{path:$c, patch:"x"}}')")"
+report "an apply_patch is blocked like an edit" "$([ "$code" -eq 2 ] && echo true || echo false)" "exit $code [$err]"
 run PreToolUse brainstorm-guard "$(bash_call b1 "echo hi > note.txt")"
 report "a shell write is blocked too" "$([ "$code" -eq 2 ] && echo true || echo false)" "exit $code [$err]"
 run PreToolUse brainstorm-guard "$(bash_call b1 "ls")"
@@ -329,6 +331,26 @@ run SubagentStop log-return "$(stopsub r6 sub-r6 "done" false)"
 report "a subagent that is not a seat is let go" "$([ "$code" -eq 0 ] && [ -z "$out" ] && echo true || echo false)" "exit $code [$out]"
 run PostToolUse log-dispatch "$(payload PostToolUse r7 "$(jq -nc '{tool_name:"subagent_spawn", tool_use_id:"u9", tool_input:{subagent_type:"kru/better-auth-specialist", objective:"x"}, tool_response:"not json"}')")"
 report "a spawn result with no subagent_id records no seat" "$([ "$code" -eq 0 ] && [ -z "$(find "$home" -name 'r7.seats.jsonl')" ] && echo true || echo false)" "exit $code"
+lookback() { # <sid> <subagent_type> <subagent_id> [response as an object: obj]
+  run PostToolUse log-dispatch "$(payload PostToolUse "$1" "$(jq -nc --arg t "$2" --arg id "$3" --arg as "${4:-}" \
+    '{tool_name:"subagent_spawn", tool_use_id:"u9", tool_input:{subagent_type:$t, task_name:"look back",
+       objective:"Re-read your lane. End your return with Look-back: <what you read> · <sources> · <found, or clean>."},
+      tool_response:({status:"accepted", subagent_id:$id} | if $as == "obj" then . else tojson end)}')")"
+}
+lookback r8 kru/test-writer sub-r8
+run SubagentStop log-return "$(stopsub r8 sub-r8 "all done" false)"
+printf '%s' "$out" | jq -e '.decision == "block" and (.reason | test("this is a look-back"))' >/dev/null 2>&1 && ok=true || ok=false
+report "a look-back seat with no return-pass section stopping without its Look-back: line is kept running once" "$ok" "exit $code [$out]"
+lookback r9 kru/better-auth-specialist sub-r9
+run SubagentStop log-return "$(stopsub r9 sub-r9 "all done. Return pass: read the slice whole" false)"
+printf '%s' "$out" | jq -e '.decision == "block" and (.reason | test("this is a look-back"))' >/dev/null 2>&1 && ok=true || ok=false
+report "a look-back owes Look-back:, not Return pass:" "$ok" "exit $code [$out]"
+run SubagentStop log-return "$(stopsub r9 sub-r9 "Look-back: auth files · better-auth docs · clean" false)"
+report "the Look-back: line lets a look-back seat go" "$([ "$code" -eq 0 ] && [ -z "$out" ] && echo true || echo false)" "exit $code [$out]"
+lookback r10 kru/test-writer sub-r10 obj
+run SubagentStop log-return "$(stopsub r10 sub-r10 "all done" false)"
+printf '%s' "$out" | jq -e '.decision == "block"' >/dev/null 2>&1 && ok=true || ok=false
+report "a spawn result given as an object maps the seat too" "$ok" "exit $code [$out]"
 
 # --- SessionStart: the startup reminders ---------------------------------------------------------------------
 start() { payload SessionStart "$1" "$(jq -nc --arg s "${2:-startup}" '{source:$s}')"; }

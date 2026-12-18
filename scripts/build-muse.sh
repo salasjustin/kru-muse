@@ -189,7 +189,6 @@ SKILL_KEYS = ("disable-model-invocation", "user-invocable", "license", "metadata
 # the Muse build's hooks, as (event, matcher, hook, script args, timeout in s). each runs through
 # hooks/muse-adapter.sh, which reshapes the payload and calls the same script the Claude Code hook
 # runs, or for an ADAPTER_HOOKS entry answers itself. matchers name Muse tools.
-# not carried: check-task-tools (Muse has no task tools to switch on)
 HOOKS = [
     ("SessionStart", "startup", "setup-nudge", [], 10),
     ("SessionStart", "startup|clear|resume|compact|fork", "lead-first", [], 10),
@@ -216,6 +215,8 @@ HOOK_REWORDS = {
 }
 # hooks the adapter answers itself, with no script of their own: they write the shadow transcript
 ADAPTER_HOOKS = ("record-prompt", "record-read")
+# source hooks the Muse build leaves out, as (event, hook): Muse has no task tools to switch on
+DROPPED_HOOKS = {("SessionStart", "check-task-tools")}
 
 # what the plugin carries beyond skills/, agents/ and hooks/: files skills point at, and the files hooks read
 ROOT_DOCS = ["ROSTER.md", "SOURCES.md", "TRACKER.md", "PREFERENCES.md"]
@@ -472,7 +473,36 @@ def hooks_json():
         events.setdefault(event, []).append(group)
     return {"description": f"kru's hooks, run through hooks/{ADAPTER}", "hooks": events}
 
+def source_hooks():
+    """(event, hook, args) for each command in the source hooks/hooks.json"""
+    try:
+        groups = json.loads((REPO / "hooks/hooks.json").read_text(encoding="utf-8"))["hooks"]
+    except (OSError, ValueError, KeyError) as e:
+        die(f"hooks/hooks.json: {e}")
+    found = set()
+    for event, gs in groups.items():
+        for g in gs:
+            for h in g.get("hooks", []):
+                m = re.fullmatch(r'bash "\$\{CLAUDE_PLUGIN_ROOT\}/hooks/([a-z0-9-]+)\.sh"((?: [^ ]+)*?)(?: "\$\{CLAUDE_PLUGIN_ROOT\}")?',
+                                 h.get("command", ""))
+                if not m:
+                    die(f"hooks/hooks.json {event}: unreadable command {h.get('command')!r}; "
+                        "update scripts/build-muse.sh to read it")
+                found.add((event, m.group(1), tuple(m.group(2).split())))
+    return found
+
+def check_hook_list():
+    # HOOKS is a hand map of the source hooks.json; a hook added, moved or removed upstream stops the
+    # build until HOOKS or DROPPED_HOOKS says what the Muse build does with it
+    src = {(e, h, a) for e, h, a in source_hooks() if (e, h) not in DROPPED_HOOKS}
+    ours = {(e, h, tuple(a)) for e, _, h, a, _ in HOOKS if h not in ADAPTER_HOOKS}
+    for e, h, a in sorted(src - ours):
+        die(f"hooks/hooks.json: {e} {' '.join((h,) + a)} has no Muse entry; add it to HOOKS or DROPPED_HOOKS")
+    for e, h, a in sorted(ours - src):
+        die(f"HOOKS: {e} {' '.join((h,) + a)} is not in hooks/hooks.json; remove it from HOOKS")
+
 def build_hooks(out):
+    check_hook_list()
     (out / "hooks").mkdir(exist_ok=True)
     for f in sorted((REPO / "hooks").glob("*.sh")):
         if f.name.endswith(".test.sh"):
