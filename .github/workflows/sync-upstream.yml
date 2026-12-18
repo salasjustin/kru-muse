@@ -1,0 +1,109 @@
+name: sync-upstream
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+concurrency: { group: sync-upstream, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # the `upstream` remote added below outranks origin in gh's repo resolution
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: fetch
+        name: Fetch upstream
+        run: |
+          git remote add upstream https://github.com/ap-justin/kru
+          git fetch upstream main 2>&1 | tee "$RUNNER_TEMP/fetch.log"
+          sha=$(git rev-parse --short upstream/main)
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "already on $sha"
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+      - id: merge
+        name: Merge upstream
+        if: steps.fetch.outputs.current != 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git config merge.ours.driver true
+          git merge --no-edit upstream/main 2>&1 | tee "$RUNNER_TEMP/merge.log"
+      - id: jq
+        run: command -v jq || (sudo apt-get update && sudo apt-get install -y jq)
+        if: steps.fetch.outputs.current != 'true'
+      - id: yaml
+        run: python3 -c 'import yaml' || (sudo apt-get update && sudo apt-get install -y python3-yaml)
+        if: steps.fetch.outputs.current != 'true'
+      - id: verify
+        name: Verify the merge
+        if: steps.fetch.outputs.current != 'true'
+        run: bash scripts/verify.sh 2>&1 | tee "$RUNNER_TEMP/verify.log"
+      # A push made with GITHUB_TOKEN does not start verify.yml; the step above ran the same checks.
+      - id: push
+        name: Push the merge
+        if: steps.fetch.outputs.current != 'true'
+        run: git push origin HEAD:main 2>&1 | tee "$RUNNER_TEMP/push.log"
+      - name: Close the blocked-sync issue
+        if: success()
+        run: |
+          n=$(gh issue list --state open --search 'Upstream sync blocked in:title' \
+            --json number,title --jq 'map(select(.title == "Upstream sync blocked"))[0].number // empty')
+          [ -n "$n" ] || exit 0
+          gh issue close "$n" --comment "Synced with upstream $(git rev-parse --short upstream/main)."
+      # Only a failure of a sync step reports; a failed close step after a landed push stays a red run.
+      - name: Report a blocked sync
+        if: >-
+          failure() && (steps.fetch.outcome == 'failure' || steps.merge.outcome == 'failure'
+          || steps.jq.outcome == 'failure' || steps.yaml.outcome == 'failure'
+          || steps.verify.outcome == 'failure' || steps.push.outcome == 'failure')
+        env:
+          OUTCOMES: >-
+            fetch=${{ steps.fetch.outcome }} merge=${{ steps.merge.outcome }}
+            jq=${{ steps.jq.outcome }} yaml=${{ steps.yaml.outcome }}
+            verify=${{ steps.verify.outcome }} push=${{ steps.push.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          step=unknown
+          for o in $OUTCOMES; do
+            [ "${o#*=}" = failure ] && { step=${o%%=*}; break; }
+          done
+          log="$RUNNER_TEMP/$step.log"
+          {
+            printf 'Upstream sha: `%s`\nFailed step: %s\nRun: %s\n' \
+              "$(git rev-parse --short upstream/main 2>/dev/null || echo unknown)" "$step" "$RUN_URL"
+            if [ -s "$log" ]; then
+              tail -n 80 "$log" > "$RUNNER_TEMP/tail.log"
+              # a fence longer than any backtick run in the log, so log text cannot close it
+              fence='```'
+              while grep -qF "$fence" "$RUNNER_TEMP/tail.log"; do fence+='`'; done
+              printf '\n%s\n' "$fence"
+              cat "$RUNNER_TEMP/tail.log"
+              printf '%s\n' "$fence"
+            fi
+          } > "$RUNNER_TEMP/body.md"
+          n=$(gh issue list --state open --search 'Upstream sync blocked in:title' \
+            --json number,title --jq 'map(select(.title == "Upstream sync blocked"))[0].number // empty')
+          if [ -n "$n" ]; then
+            sha=$(git rev-parse --short upstream/main 2>/dev/null || echo unknown)
+            # the first report is the issue body, later ones are comments; a maintainer's comment is not a report
+            last=$(gh issue view "$n" --json body,comments \
+              --jq '([.comments[].body | select(startswith("Upstream sha: "))] | last) // .body // ""')
+            if grep -qF "Upstream sha: \`$sha\`" <<< "$last" && grep -qxF "Failed step: $step" <<< "$last"; then
+              echo "already reported $sha at $step"
+              exit 0
+            fi
+            gh issue comment "$n" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title 'Upstream sync blocked' --body-file "$RUNNER_TEMP/body.md"
+          fi
