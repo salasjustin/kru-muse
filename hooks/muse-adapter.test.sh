@@ -209,6 +209,8 @@ printf '%s' "$err" | grep -qF 'read_skill plugin:kru:brief (or read_file skills/
 report "brainstorm-guard block message uses Muse skill and tool names" "$ok" "[$err]"
 run PreToolUse brainstorm-guard "$(payload PreToolUse b1 "$(jq -nc --arg c "$cwd/a.txt" '{tool_name:"apply_patch", tool_use_id:"u1", tool_input:{path:$c, patch:"x"}}')")"
 report "an apply_patch is blocked like an edit" "$([ "$code" -eq 2 ] && echo true || echo false)" "exit $code [$err]"
+run PreToolUse brainstorm-guard "$(payload PreToolUse b1 "$(jq -nc --arg c "$cwd/a.txt" '{tool_name:"edit_file", tool_use_id:"u1", tool_input:{path:$c, old_string:"a", new_string:"b"}}')")"
+report "an edit_file is blocked" "$([ "$code" -eq 2 ] && echo true || echo false)" "exit $code [$err]"
 run PreToolUse brainstorm-guard "$(bash_call b1 "echo hi > note.txt")"
 report "a shell write is blocked too" "$([ "$code" -eq 2 ] && echo true || echo false)" "exit $code [$err]"
 run PreToolUse brainstorm-guard "$(bash_call b1 "ls")"

@@ -157,7 +157,7 @@ On the way out: an `updatedInput` from `check-handoff` gets `permissionDecision:
 | (adapter) `record-read` | n/a | `PostToolUse` `bash\|read_file\|read_skill` | new; writes the shadow transcript |
 | `check-task-tools` | `SessionStart` `startup` | none | dropped: it warns that Claude Code's task tools are switched off, and Muse has no such switch (its worklist tool is `write_todos`) |
 
-This table is `HOOKS` and `DROPPED_HOOKS` in `scripts/build-muse.sh`, and the build checks them against the source `hooks/hooks.json`: a hook added, moved or removed upstream (event, script and arguments) stops the build until one of the two lists says what Muse does with it. Matchers and timeouts are not compared, since every matcher is renamed.
+This table is `HOOKS` and `DROPPED_HOOKS` in `scripts/build-muse.sh`, and the build checks them against the source `hooks/hooks.json`: a hook added or removed upstream, or one moved to another event, matcher, argument or timeout, stops the build until one of the two lists follows it. A tool matcher is compared in Muse names (`HOOK_MATCHER_TOOLS`: `Agent` is `subagent_spawn`, `Edit` is `edit_file` and `apply_patch`, `NotebookEdit` has no counterpart), and a tool with no entry there stops the build too.
 
 `readonly-bash.sh` is sourced by two of the scripts and is not a hook. The tests for the ported hooks are in `hooks/muse-adapter.test.sh`, one section each, run with payloads shaped like Muse's.
 

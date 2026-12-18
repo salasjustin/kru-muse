@@ -217,6 +217,9 @@ HOOK_REWORDS = {
 ADAPTER_HOOKS = ("record-prompt", "record-read")
 # source hooks the Muse build leaves out, as (event, hook): Muse has no task tools to switch on
 DROPPED_HOOKS = {("SessionStart", "check-task-tools")}
+# a source tool-event matcher in Muse tool names, by tool; Muse has no notebook tool
+HOOK_MATCHER_TOOLS = {"*": ["*"], "Agent": ["subagent_spawn"], "Write": ["write_file"],
+                      "Edit": ["edit_file", "apply_patch"], "NotebookEdit": [], "Bash": ["bash"]}
 
 # what the plugin carries beyond skills/, agents/ and hooks/: files skills point at, and the files hooks read
 ROOT_DOCS = ["ROSTER.md", "SOURCES.md", "TRACKER.md", "PREFERENCES.md"]
@@ -474,7 +477,7 @@ def hooks_json():
     return {"description": f"kru's hooks, run through hooks/{ADAPTER}", "hooks": events}
 
 def source_hooks():
-    """(event, hook, args) for each command in the source hooks/hooks.json"""
+    """(event, matcher in Muse tool names, hook, args, timeout) for each command in the source hooks.json"""
     try:
         groups = json.loads((REPO / "hooks/hooks.json").read_text(encoding="utf-8"))["hooks"]
     except (OSError, ValueError, KeyError) as e:
@@ -482,24 +485,35 @@ def source_hooks():
     found = set()
     for event, gs in groups.items():
         for g in gs:
+            matcher = g.get("matcher")
+            if matcher and event in ("PreToolUse", "PostToolUse"):
+                tools = []
+                for name in matcher.split("|"):
+                    if name not in HOOK_MATCHER_TOOLS:
+                        die(f"hooks/hooks.json {event}: matcher tool {name!r} has no Muse counterpart; "
+                            "add it to HOOK_MATCHER_TOOLS")
+                    tools += [n for n in HOOK_MATCHER_TOOLS[name] if n not in tools]
+                matcher = "|".join(tools) or None
             for h in g.get("hooks", []):
                 m = re.fullmatch(r'bash "\$\{CLAUDE_PLUGIN_ROOT\}/hooks/([a-z0-9-]+)\.sh"((?: [^ ]+)*?)(?: "\$\{CLAUDE_PLUGIN_ROOT\}")?',
                                  h.get("command", ""))
                 if not m:
                     die(f"hooks/hooks.json {event}: unreadable command {h.get('command')!r}; "
                         "update scripts/build-muse.sh to read it")
-                found.add((event, m.group(1), tuple(m.group(2).split())))
+                found.add((event, matcher, m.group(1), tuple(m.group(2).split()), h.get("timeout")))
     return found
 
 def check_hook_list():
-    # HOOKS is a hand map of the source hooks.json; a hook added, moved or removed upstream stops the
-    # build until HOOKS or DROPPED_HOOKS says what the Muse build does with it
-    src = {(e, h, a) for e, h, a in source_hooks() if (e, h) not in DROPPED_HOOKS}
-    ours = {(e, h, tuple(a)) for e, _, h, a, _ in HOOKS if h not in ADAPTER_HOOKS}
-    for e, h, a in sorted(src - ours):
-        die(f"hooks/hooks.json: {e} {' '.join((h,) + a)} has no Muse entry; add it to HOOKS or DROPPED_HOOKS")
-    for e, h, a in sorted(ours - src):
-        die(f"HOOKS: {e} {' '.join((h,) + a)} is not in hooks/hooks.json; remove it from HOOKS")
+    # HOOKS is a hand map of the source hooks.json; a hook added, removed, or moved to another event,
+    # matcher, argument or timeout upstream stops the build until HOOKS or DROPPED_HOOKS follows it
+    def show(e, m, h, a, s):
+        return f"{e}{f' [{m}]' if m else ''} {' '.join((h,) + a)} (timeout {s})"
+    src = {k for k in source_hooks() if (k[0], k[2]) not in DROPPED_HOOKS}
+    ours = {(e, m, h, tuple(a), s) for e, m, h, a, s in HOOKS if h not in ADAPTER_HOOKS}
+    for k in sorted(src - ours, key=repr):
+        die(f"hooks/hooks.json: {show(*k)} has no matching Muse entry; update HOOKS or DROPPED_HOOKS")
+    for k in sorted(ours - src, key=repr):
+        die(f"HOOKS: {show(*k)} is not in hooks/hooks.json; update HOOKS")
 
 def build_hooks(out):
     check_hook_list()

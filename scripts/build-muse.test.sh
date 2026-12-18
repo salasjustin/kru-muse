@@ -197,10 +197,20 @@ cp "$root/hooks/check-handoff.sh" "$src/hooks/check-handoff.sh"
 jq '.hooks.Stop += [{hooks: [{type: "command", command: "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/zz-new.sh\" \"${CLAUDE_PLUGIN_ROOT}\""}]}]' \
   "$root/hooks/hooks.json" > "$src/hooks/hooks.json"
 msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
-check "a hook added upstream with no Muse entry fails the build and names it" '[ "$c" -eq 1 ] && [ ! -e "$rout" ] && grep -qF "hooks/hooks.json: Stop zz-new has no Muse entry" <<< "$msg"' "exit $c [$msg]"
+check "a hook added upstream with no Muse entry fails the build and names it" '[ "$c" -eq 1 ] && [ ! -e "$rout" ] && grep -qF "hooks/hooks.json: Stop zz-new (timeout None) has no matching Muse entry" <<< "$msg"' "exit $c [$msg]"
+jq '(.hooks.PreToolUse[] | select(.matcher == "Write|Edit|NotebookEdit|Bash")).matcher = "Write|Edit|NotebookEdit"' \
+  "$root/hooks/hooks.json" > "$src/hooks/hooks.json"
+msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
+check "a hook matcher changed upstream fails the build and names it" '[ "$c" -eq 1 ] && grep -qF "hooks/hooks.json: PreToolUse [write_file|edit_file|apply_patch] brainstorm-guard (timeout 10) has no matching Muse entry" <<< "$msg"' "exit $c [$msg]"
+jq '(.hooks.PreToolUse[] | select(.matcher == "Agent")).matcher = "Agent|Task"' "$root/hooks/hooks.json" > "$src/hooks/hooks.json"
+msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
+check "a matcher tool with no Muse counterpart fails the build and names it" '[ "$c" -eq 1 ] && grep -qF "matcher tool '"'"'Task'"'"' has no Muse counterpart" <<< "$msg"' "exit $c [$msg]"
+jq '(.hooks.Stop[].hooks[] | select(.command | contains("store-sync"))).timeout = 45' "$root/hooks/hooks.json" > "$src/hooks/hooks.json"
+msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
+check "a hook timeout changed upstream fails the build" '[ "$c" -eq 1 ] && grep -qF "Stop store-sync stop (timeout 45) has no matching Muse entry" <<< "$msg"' "exit $c [$msg]"
 jq 'del(.hooks.SubagentStop)' "$root/hooks/hooks.json" > "$src/hooks/hooks.json"
 msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
-check "a hook removed upstream that HOOKS still carries fails the build and names it" '[ "$c" -eq 1 ] && grep -qF "HOOKS: SubagentStop log-return is not in hooks/hooks.json" <<< "$msg"' "exit $c [$msg]"
+check "a hook removed upstream that HOOKS still carries fails the build and names it" '[ "$c" -eq 1 ] && grep -qF "HOOKS: SubagentStop log-return (timeout 10) is not in hooks/hooks.json" <<< "$msg"' "exit $c [$msg]"
 cp "$root/hooks/hooks.json" "$src/hooks/hooks.json"
 # a skill whose folder and frontmatter name differ fails the build
 sed 's/^name: trail$/name: trails/' "$root/skills/trail/SKILL.md" > "$src/skills/trail/SKILL.md"
