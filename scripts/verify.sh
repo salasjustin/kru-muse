@@ -75,6 +75,7 @@ step "skill path references (scripts/check-skill-paths.sh)" bash scripts/check-s
 step "skill body size (scripts/check-skill-size.sh)" bash scripts/check-skill-size.sh
 step "bash syntax (every tracked .sh)" check_syntax
 step "roster audit (scripts/audit.sh)" bash scripts/audit.sh
+step "muse build (scripts/build-muse.sh --verify)" bash scripts/build-muse.sh --verify
 step "hook + script tests (*.test.sh)" run_tests
 step "JSON/YAML + agent/skill frontmatter" check_data_files
 step "version consistency" check_versions

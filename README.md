@@ -6,180 +6,68 @@
 
 *(said “crew”)*
 
-Your engineering department. Draft your team from a pool of skills and agents.
+**kru for Muse Code.** Your engineering department, as a Muse plugin: kru's skills, its specialist seats as Agent Definitions, and its hooks.
+
+This repo tracks [kru](https://github.com/ap-justin/kru), the Claude Code plugin, as its `upstream` remote. Nothing is ported by hand: `scripts/build-muse.sh` generates the Muse plugin from kru's own files, so a merge from upstream plus a rebuild brings in every new skill and seat.
 
 ## Install
-```
-/plugin marketplace add ap-justin/kru
-/plugin install kru@kru
-```
-**Every other machine: enable kru for your claude.ai account.** It then loads as a
-[synced plugin](https://code.claude.com/docs/en/plugins-reference#synced-plugins) in Cowork and any
-terminal on CLI 2.1.273 or newer. A marketplace install outranks a synced one, so a machine that has
-kru installed keeps running its own copy.
 
-Per repo instead, for everyone who clones it on their own machine, committed to `.claude/settings.json`:
-```json
-{
-  "extraKnownMarketplaces": {
-    "kru": { "source": { "source": "github", "repo": "ap-justin/kru" } }
-  },
-  "enabledPlugins": { "kru@kru": true }
-}
+You need bash, Python 3.11 or later, `jq`, and the `muse` CLI signed in.
+
+```bash
+git clone https://github.com/salasjustin/kru-muse && cd kru-muse
+bash scripts/build-muse.sh --install "$HOME"
+muse plugins approve kru
 ```
 
-Two things about a cloud session worth knowing before the first run:
+`--install <muse-home>` builds the plugin into `<muse-home>/.local/share/kru-muse/plugin` and runs `muse plugins install <that path> --scope user` with `HOME` and the XDG folders pointed at `<muse-home>`. Muse copies the plugin into its own cache, so the build folder is only the source for later updates. Run the install again and it updates the same plugin in place; it writes nothing when the installed version and hook mode already match (`--force` rebuilds anyway). It refuses to replace a `kru` plugin that was installed from another path.
 
-- **The plan store moves into the clone** (`<repo>/.kru`) and ships in the branch, because no home
-  dir survives the vm. Commit it, or it dies with the machine, and `KRU_HOME` puts it somewhere
-  else. To keep it off the branch, set `KRU_STORE_REPO=<owner>/<repo>` (a private repo you own)
-  in a cloud session's environment variables, and on your laptop in the plugin's *Store repo* option
-  (`/plugin` → kru → Configure, or `claude plugin configure kru`) or `settings.json` `env`: the whole
-  store (preferences, plans, the seats' repo memory) is cloned at session start and pushed at
-  every turn end, wherever the session runs. `references/store.md` → *The store repo*.
-- **The seats' official sources are off the default network allowlist.** Under `Trusted`, a seat
-  can't reach `vitest.dev`, `zod.dev`, `orm.drizzle.team` or the rest of `SOURCES.md`, and answers
-  from training data instead, which is the one thing this team exists to prevent. Wiring **context7
-  as a claude.ai connector** fixes it without touching the allowlist at all: connector traffic goes
-  through Anthropic's servers rather than the session's network.
+Muse imports kru as a third-party plugin: its skills are active as soon as the plugin is enabled, but its seats and hooks wait for review. `muse plugins approve kru` trusts them. A later install that changes the build returns them to review, so approve again after each one. `muse plugins inspect kru` shows what is waiting.
 
-## Requirements
-- **Claude Code 2.1.311 or newer.** An older CLI runs the seats but silently drops the newer settings they carry, and fires `SubagentStop` about twice a minute for a seat still running. The return-pass hook reads each of those as a return missing its `Return pass:` line.
-- **Recommended: the built-in *You should know* mod** (`claude plugin enable cc-plugin-you-should-know@builtin`, Claude Code 2.1.287+). A side agent flags what you or the lead missed while seats are still running; it needs telemetry on.
-- **`jq`**, for the hooks. Without it every hook fails open and the team still runs, ungated.
-- **The task tools switched on.** Newer models ship with them off, and the lead tracks its work in them.
-  A plugin can't turn them on for you, so add this to `~/.claude/settings.json` and restart:
-  ```json
-  { "env": { "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1" } }
-  ```
-- **Model access to `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5`.**
-- **The `chrome-devtools` MCP server**, for the visual and accessibility reviewers only; without it they audit from source.
-  ```
-  claude mcp add chrome-devtools --scope user -- npx chrome-devtools-mcp@latest --headless=true --screenshotFormat=webp --screenshotMaxWidth=1440
-  ```
-- **Optional, for generated image/video assets:** `GOOGLE_API_KEY` (Google AI Studio) and Node.js on PATH;
-  the image deps install themselves into the plugin's data dir on first use. Without them the designer library's gen-asset script reports what's missing instead of shipping a
-  placeholder. The same deps power `sharp` rasters for `brand-marks`; no key needed for cutouts or sharp-only runs.
+Other commands:
 
-## First run: `skills/setup/SKILL.md`
-In the repo you want the team to work on:
-
-```
-`skills/setup/SKILL.md`
+```bash
+bash scripts/build-muse.sh /tmp/kru-muse                          # build the plugin tree without installing
+bash scripts/build-muse.sh --no-hooks --root /path /tmp/kru-muse  # hooks-free bundle with a resolved plugin root
+bash scripts/build-muse.sh --install "$HOME" --no-hooks           # install without hooks
+bash scripts/build-muse.sh --check /tmp/kru-muse                  # offline checks verify runs on a build
+bash scripts/build-muse.sh --live-check /tmp/kru-muse             # validate it with the muse CLI and install it into a temp home
+bash scripts/verify.sh                                            # every check, standard and hooks-free builds included
 ```
 
-It reads the repo (stack, framework versions, conventions, test setup, design system) and writes the
-answers into that repo's `.claude/CLAUDE.md`, so later sessions don't re-derive them. Run it once per
-repo, again when the repo or the plugin moves. On an empty repo it grills the subject and the stack
-with you first.
+`--live-check` and `--verify` use `muse` from `PATH`, or the binary `MUSE_BIN` names. Without either, `--verify` runs the offline checks and says it skipped the Muse ones.
 
-Then just ask: *"add feature Y"*, *"fix Z"*, *"build a landing page for X"*. The lead picks the seats.
+## Use
 
-## What it does to your machine
-The team is opinionated about process, and it enforces that with five hooks. Each one fails open
-without `jq`, and each interruption below is one you can turn off: by the export shown, or, for the
-lead gate, the handoff check and the audit, by the matching option in `/plugin` → kru → Configure.
+- **127 skills**, run as `/skill plugin:kru:<name>`. Start with `/skill plugin:kru:lead`, which scopes the work and routes it to the right seat. The model can also load a skill itself with `read_skill`, except the 33 skills kru keeps manual-only (`reflect` and `text-fix` among them): Muse lists those as user-invocable only, so they run only when you call them by name.
+- **41 seats** as Agent Definitions named `kru/<seat>`, started with `subagent_spawn` and its `subagent_type` (`kru/test-writer`, `kru/code-reviewer`, …) and collected with `subagent_wait` and `subagent_read_result`. Each seat keeps its tool list, mapped to Muse tool names, and its effort. Muse offers `subagent_spawn` only in a trusted workspace; in an untrusted one the model starts seats from a `workflow` script, which the hooks do not see (`muse/PORTING.md`, *Not hooked*).
+- **kru's hooks** (optional via `--no-hooks`): the lead gate, the handoff check, the brainstorm lock, the dispatch log and the store sync, run through one adapter (`hooks/muse-adapter.sh`) that keeps the rules identical to kru and rewrites hook messages into Muse tool names and `/skill plugin:kru:` commands.
 
-| When | What happens | Turn it off |
-|---|---|---|
-| Session start | Warns once if the task tools are off | `export KRU_NO_TASKS_CHECK=1` |
-| First tool call of a session | Blocks once until the lead contract is loaded, so no build starts off-contract | `export KRU_NO_LEAD_GATE=1` |
-| Dispatching a seat | Refuses a handoff that carries stale line numbers, restates a rule the seat already has, or leaves a decision open, and logs the refusal | `export KRU_NO_GATE=1` |
-| End of a turn that dispatched seats | Blocks once to run the dispatch auditor over the session's routing | `export KRU_NO_AUDIT=1` |
-| After each dispatch | Appends one line to a session ledger the auditor reads | Always on |
+## Models
 
-The handoff check is a pre-tool hook. A runner that holds a dispatch for someone to approve
-ahead of the hooks meets the check only after releasing the call, so the refusal lands on a
-brief a person just approved. Such a runner gets the same verdict before the hold from
-`scripts/check-dispatch.sh`, which takes the hook's own payload on stdin, `cwd` included: exit 0
-when the gate would let the brief through, 2 with the gate's refusal on stderr, and 3 when the
-check itself could not run, which is not a pass. The script writes nothing to the store, so a
-brief it reads is never counted twice.
+Each seat is pinned to a Muse model tier in its `model:` line: the judgment and building seats run on `muse-wonder-full-1.0`, the bounded review, test and checklist seats on `muse-spark-1.3`. `ROSTER.md` in the build lists which seat runs on which. No Claude model ID is written into the build. See `muse/PORTING.md`, *Models*.
 
-On your own machine it writes outside your repo. Two things land inside it: `skills/setup/SKILL.md`, which edits
-that repo's `.claude/CLAUDE.md`, and, in a cloud session only, the plan store, which has nowhere
-else durable to go.
+## What is missing
 
-Every path below is resolved by `scripts/kru-store.sh`. `bash "$CLAUDE_PLUGIN_ROOT/scripts/kru-store.sh" where`
-prints where yours is when it isn't here.
+- kru's plugin settings screen has no counterpart, and Muse does not pass exported `KRU_*` variables to plugin hooks, so the hooks run with every switch off and no store repo. Use `--no-hooks` (or `muse plugins reject` on one hook) to turn hooks off.
+- The task-tools check has no Muse counterpart and is not built.
+- `skills/setup` writes the repo sheet to `.agents/rules/kru.md` and repo skills to `.agents/skills/`. Muse does not load `.agents/rules/kru.md` by itself, so `lead` reads it before planning and passes the relevant repo doc and skill paths to every seat it starts.
 
-- `~/.kru/management/<project>/`: briefs, plans, tickets, todos, issues. Kept at user
-  level on purpose: your repo stays clean, and the plan survives branch churn and a re-clone.
-  Beside `~/.claude`, never inside it — that directory is protected, and a store under it makes
-  every routine write of the team's a permission prompt no grant can silence. `skills/setup/SKILL.md` grants
-  it once, user-wide.
-- `~/.kru/inbox.md`, `patterns/`: preferences you bank with `skills/remember/SKILL.md`.
-- `~/.kru/refusals.jsonl`: dispatches the handoff gate refused, capped at 500 lines;
-  `skills/roster/SKILL.md` (scope in the invoking task: learn) reads it for misfires and drains it.
-- `~/.kru/audit/`, `lead-gate/`: per-session bookkeeping for the hooks above; audit
-  ledgers self-delete after 7 days.
-- `${TMPDIR}/kru-review/`: review reports, so an audit trail stays out of the conversation.
+## Keeping up with kru
 
-Four env vars move it: **`KRU_HOME`** relocates everything (default `~/.kru`),
-**`KRU_PROJECT`** names the project's store folder in place of the origin repo's name (the default
-slug); you need it only when two repos share a name or a repo has no origin (set it in the repo's
-`.claude/settings.json` `env`),
-**`KRU_PROJECT_STORE`** pins one project's plan store, and **`KRU_STORE_URL`** points the
-preference half at a published artifact's database instead of files, so `skills/remember/SKILL.md` reaches
-your other machines and your cloud sessions. `references/store.md` is the whole map.
+An hourly workflow (`.github/workflows/sync-upstream.yml`) keeps the fork current. It fetches kru's `main` and, if there is anything new, merges it, runs `scripts/verify.sh`, and pushes the merge to `main`. When the merge conflicts or verify fails, it pushes nothing, opens an issue titled `Upstream sync blocked` (or comments on the open one) with the upstream sha, the failed step and the last 80 lines of its output, and fails the run. The next successful sync closes that issue. To sync at once, run *sync-upstream* from the Actions tab.
 
-## Skills (for PM bots and cloud agents)
+To update a Muse install by hand, run the commands below.
 
-Slash commands still work in Claude Code; **the contract is the skill file** under `skills/`. The lead loads `skills/lead/SKILL.md` before building; everything else is a deliberate `Read` when the task calls for it.
+```bash
+git fetch upstream && git merge upstream/main
+bash scripts/verify.sh && bash scripts/build-muse.sh --install "$HOME" && muse plugins approve kru
+```
 
-**Getting started**
-- `skills/setup/SKILL.md` — derive the repo sheet when `.claude/CLAUDE.md` has no `<!-- kru v` stamp, or when the task says to derive, re-derive, or run the prose pass alone.
-- `skills/propagate/SKILL.md` — carry a release to set-up repos; push only when the task approves.
-- `skills/lead/SKILL.md` — orchestrate builds from the PM's task; finish with **Step 5 — Hand to PM for acceptance** (the PM verifies and accepts; the team reports evidence only).
+Of kru's own files, only this README and one line of `scripts/verify.sh` (the Muse build step) differ. `.gitattributes` keeps the README on merges; turn that on once per clone with `git config merge.ours.driver true`. Everything Muse-specific lives in `muse/`, `scripts/build-muse*.sh` and `hooks/muse-adapter*`, which upstream never touches.
 
-**Capture and planning**
-- `skills/brainstorm`, `brief`, `todo`, `issue`, `todos`, `issues`, `briefs` — grill, persist, or reconcile store artifacts; batch skills return picks for the next task.
-- `skills/copy-deck` — marketing page deck via `conversion-copywriter`.
-- `skills/remember/SKILL.md` — bank a cross-project preference when the task states what to remember.
-
-**Hygiene and look-back**
-- `skills/text-fix` (+ `comment-fix`, `prose-fix`, `doc-fix`) — text passes on a diff or path the task names.
-- `skills/reflect`, `reflect-design`, `landed`, `eval-review`: look-back (stack seats re-read their lanes; no separate code-review seats), a designer's look-back over its own mockups, post-merge sync, eval grader audit (paid eval runs need task approval).
-
-**Backlog loops**
-- `skills/issues-loop`, `todos-loop` — unattended backlog burn only when the task names one (`disable-model-invocation`; cap default 80 files).
-
-**Screen and growth passes**
-- In-build Step 4: builder verification (tests, lint, typecheck, edge cases, data/backend — including in-process checks) and the lead's comment pass on inline edits. No `code-reviewer` or `architecture-reviewer` unless the task names them. Product-visible checks are **PM acceptance** in Step 5 unless the task names another pass explicitly.
-- `skills/review-animations`, `improve-animations` — motion craft review and codebase roadmap when the task names that pass (`disable-model-invocation`).
-- `skills/explain-interface`: how a site, effect or animation on someone else's page was built, from a URL or a screenshot; explains, never judges (`disable-model-invocation`).
-
-## Stack
-- **UI**: React, Svelte 5, Web Components.
-- **Framework**: React Router 8, Next.js App Router, TanStack Start, SvelteKit, Go-served React, Python.
-- **Data**: Postgres, SQLite, Sanity.
-- **Auth, payments and accounting**: Better Auth, Stripe, PayPal, Chariot (DAF grants), NOWPayments (crypto), QuickBooks Online.
-- **Integrations**: Zapier.
-- **Platform**: Vercel, Cloudflare, Fly.io.
-- **Tooling**: Vite+ (`vp`), pnpm, Turborepo, Biome.
-- **Packages**: Vite plugins, MCP servers, small Node libraries.
-
-Design (flows, mockups, brand, assets) is done by a **separate designer** outside this roster. Engineering builds from the PM's approved spec and reviews after (correctness, structure, rendered UI, accessibility, UX). The seats behind each layer, and how to spawn one directly: `ROSTER.md`.
-
-A stack with no seat is a question the lead brings to you before it guesses.
-
-## Forking the team
-`skills/roster/SKILL.md` (hire a seat, author a skill, sweep banked preferences into the seats) and
-`skills/update/SKILL.md` (sweep what moved upstream) **edit the plugin's own files**. Run them in a clone
-of this repo, not against an installed copy. The install lives in a cache directory that the next
-plugin update overwrites.
-
-This repo's own `.claude/settings.json` turns the **synced** copy off (`"kru@synced": false`), so a
-session working in the clone isn't gated by the shipped version's hooks while you edit them. A
-marketplace install already outranks a synced one, so that line only starts mattering once you drop
-the local install and let the claude.ai copy sync in. To silence the installed copy here too, add
-`"kru@kru": false` beside it, at the cost of not dogfooding the hooks while you work on them.
-
-If you just want the team to learn your preferences, `skills/remember/SKILL.md` is the channel that
-works on an installed copy: it writes to your home directory, and the edits it feeds survive updates.
-
-How the team is structured and grown: `ROSTER.md`. What each stack's official source is: `SOURCES.md`.
-The preference loop: `PREFERENCES.md`. The plan store's file format: `TRACKER.md`.
+`muse/PORTING.md` has the full layout, every rewrite rule, the hook mapping and how each was checked against the Muse CLI.
 
 ## License
-MIT. See `LICENSE`. Vendored upstream skills keep their own licenses; see `NOTICE`.
+
+Same as kru: see `LICENSE` and `NOTICE`.
