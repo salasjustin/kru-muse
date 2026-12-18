@@ -493,7 +493,10 @@ def source_hooks():
                         die(f"hooks/hooks.json {event}: matcher tool {name!r} has no Muse counterpart; "
                             "add it to HOOK_MATCHER_TOOLS")
                     tools += [n for n in HOOK_MATCHER_TOOLS[name] if n not in tools]
-                matcher = "|".join(tools) or None
+                if not tools:
+                    die(f"hooks/hooks.json {event}: matcher {matcher!r} names no tool Muse has; "
+                        "add the hook to DROPPED_HOOKS")
+                matcher = "|".join(tools)
             for h in g.get("hooks", []):
                 m = re.fullmatch(r'bash "\$\{CLAUDE_PLUGIN_ROOT\}/hooks/([a-z0-9-]+)\.sh"((?: [^ ]+)*?)(?: "\$\{CLAUDE_PLUGIN_ROOT\}")?',
                                  h.get("command", ""))

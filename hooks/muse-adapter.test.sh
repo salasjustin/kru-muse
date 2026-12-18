@@ -339,6 +339,12 @@ lookback() { # <sid> <subagent_type> <subagent_id> [response as an object: obj]
        objective:"Re-read your lane. End your return with Look-back: <what you read> · <sources> · <found, or clean>."},
       tool_response:({status:"accepted", subagent_id:$id} | if $as == "obj" then . else tojson end)}')")"
 }
+run PostToolUse log-dispatch "$(payload PostToolUse r11 "$(jq -nc '{tool_name:"subagent_spawn", tool_use_id:"u9",
+  tool_input:{subagent_type:"kru/better-auth-specialist", objective:"wire it, then end with your Return pass: line"},
+  tool_response:({status:"accepted", subagent_id:"sub-r11"} | tojson)}')")"
+run SubagentStop log-return "$(stopsub r11 sub-r11 "all done" false)"
+printf '%s' "$out" | jq -e '.decision == "block" and (.reason | test("Return pass:"))' >/dev/null 2>&1 && ok=true || ok=false
+report "a build brief that names the Return pass: line does not count as the seat's line" "$ok" "exit $code [$out]"
 lookback r8 kru/test-writer sub-r8
 run SubagentStop log-return "$(stopsub r8 sub-r8 "all done" false)"
 printf '%s' "$out" | jq -e '.decision == "block" and (.reason | test("this is a look-back"))' >/dev/null 2>&1 && ok=true || ok=false

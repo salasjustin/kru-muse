@@ -296,6 +296,8 @@ if args[:2] == ["plugins", "inspect"]:
     if (tree / "hooks/hooks.json").is_file():
         hj = json.loads((tree / "hooks/hooks.json").read_text())
         hooks = [h for gs in hj["hooks"].values() for g in gs for h in g["hooks"]]
+        if mode == "missing-hook":
+            hooks = hooks[1:]
     emit({"agent_inventory": [{"candidate": {"scoped_definition_id": f"{args[2]}/{s}"}, "status": status} for s in seats],
           "plugin": {"capabilities": {"hooks": hooks}}})
 sys.exit(1)
@@ -317,6 +319,7 @@ live_fails "--live-check fails on a skills validate warning" skill-diag "muse sk
 live_fails "--live-check fails when a skill is missing from the list" missing-skill "kru skills, expected $want"
 live_fails "--live-check fails when a manual-only skill is listed as implicit" implicit-reflect "plugin:kru:reflect as 'on', expected 'user-invocable-only'"
 live_fails "--live-check fails when the seats are not enabled after approve" unapproved "seats not enabled after approve"
+live_fails "--live-check fails when muse registers fewer hooks than hooks.json carries" missing-hook "kru hooks, expected"
 caller="$sandbox/caller-home"; mkdir -p "$caller"
 MUSE_BIN="$stub" HOME="$caller" XDG_DATA_HOME="$caller/.local/share" bash "$build" --live-check "$out" >/dev/null 2>&1; c=$?
 check "--live-check never touches the caller's home" '[ "$c" -eq 0 ] && grep -q "^plugins install" "$STUB_LOG" && [ ! -e "$caller/.local/share/stub-plugins.json" ]' "exit $c"
