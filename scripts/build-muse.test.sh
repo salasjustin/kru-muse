@@ -205,6 +205,9 @@ check "a hook matcher changed upstream fails the build and names it" '[ "$c" -eq
 jq '(.hooks.PreToolUse[] | select(.matcher == "Agent")).matcher = "Agent|Task"' "$root/hooks/hooks.json" > "$src/hooks/hooks.json"
 msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
 check "a matcher tool with no Muse counterpart fails the build and names it" '[ "$c" -eq 1 ] && grep -qF "matcher tool '"'"'Task'"'"' has no Muse counterpart" <<< "$msg"' "exit $c [$msg]"
+jq '(.hooks.PreToolUse[] | select(.matcher == "Write|Edit|NotebookEdit|Bash")).matcher = "NotebookEdit"' "$root/hooks/hooks.json" > "$src/hooks/hooks.json"
+msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
+check "a matcher that names no Muse tool fails the build instead of matching every call" '[ "$c" -eq 1 ] && grep -qF "matcher '"'"'NotebookEdit'"'"' names no tool Muse has" <<< "$msg"' "exit $c [$msg]"
 jq '(.hooks.Stop[].hooks[] | select(.command | contains("store-sync"))).timeout = 45' "$root/hooks/hooks.json" > "$src/hooks/hooks.json"
 msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
 check "a hook timeout changed upstream fails the build" '[ "$c" -eq 1 ] && grep -qF "Stop store-sync stop (timeout 45) has no matching Muse entry" <<< "$msg"' "exit $c [$msg]"
@@ -298,6 +301,8 @@ if args[:2] == ["plugins", "inspect"]:
         hooks = [h for gs in hj["hooks"].values() for g in gs for h in g["hooks"]]
         if mode == "missing-hook":
             hooks = hooks[1:]
+    if mode == "missing-seat":
+        seats = seats[1:]
     emit({"agent_inventory": [{"candidate": {"scoped_definition_id": f"{args[2]}/{s}"}, "status": status} for s in seats],
           "plugin": {"capabilities": {"hooks": hooks}}})
 sys.exit(1)
@@ -320,6 +325,7 @@ live_fails "--live-check fails when a skill is missing from the list" missing-sk
 live_fails "--live-check fails when a manual-only skill is listed as implicit" implicit-reflect "plugin:kru:reflect as 'on', expected 'user-invocable-only'"
 live_fails "--live-check fails when the seats are not enabled after approve" unapproved "seats not enabled after approve"
 live_fails "--live-check fails when muse registers fewer hooks than hooks.json carries" missing-hook "kru hooks, expected"
+live_fails "--live-check fails when muse registers fewer seats than the tree carries" missing-seat "kru seats, expected $seats"
 caller="$sandbox/caller-home"; mkdir -p "$caller"
 MUSE_BIN="$stub" HOME="$caller" XDG_DATA_HOME="$caller/.local/share" bash "$build" --live-check "$out" >/dev/null 2>&1; c=$?
 check "--live-check never touches the caller's home" '[ "$c" -eq 0 ] && grep -q "^plugins install" "$STUB_LOG" && [ ! -e "$caller/.local/share/stub-plugins.json" ]' "exit $c"
