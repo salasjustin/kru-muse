@@ -207,7 +207,12 @@ msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
 check "a matcher tool with no Muse counterpart fails the build and names it" '[ "$c" -eq 1 ] && grep -qF "matcher tool '"'"'Task'"'"' has no Muse counterpart" <<< "$msg"' "exit $c [$msg]"
 jq '(.hooks.PreToolUse[] | select(.matcher == "Write|Edit|NotebookEdit|Bash")).matcher = "NotebookEdit"' "$root/hooks/hooks.json" > "$src/hooks/hooks.json"
 msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
-check "a matcher that names no Muse tool fails the build instead of matching every call" '[ "$c" -eq 1 ] && grep -qF "matcher '"'"'NotebookEdit'"'"' names no tool Muse has" <<< "$msg"' "exit $c [$msg]"
+check "a matcher that names no Muse tool fails the build instead of matching every call" '[ "$c" -eq 1 ] && grep -qF "matcher '"'"'NotebookEdit'"'"' names no tool Muse has; add ('"'"'PreToolUse'"'"', '"'"'brainstorm-guard'"'"') to DROPPED_HOOKS" <<< "$msg"' "exit $c [$msg]"
+cp "$src/scripts/build-muse.sh" "$sandbox/build-muse.sh.orig"
+sed -i 's/^DROPPED_HOOKS = {/&("PreToolUse", "brainstorm-guard"), /; /"brainstorm-guard", \[\], 10),$/d' "$src/scripts/build-muse.sh"
+msg=$(bash "$src/scripts/build-muse.sh" "$sandbox/dropped" 2>&1); c=$?
+check "a no-tool matcher hook moved to DROPPED_HOOKS builds without it" '[ "$c" -eq 0 ] && ! grep -qF brainstorm-guard "$sandbox/dropped/hooks/hooks.json"' "exit $c [$msg]"
+cp "$sandbox/build-muse.sh.orig" "$src/scripts/build-muse.sh"
 jq '(.hooks.Stop[].hooks[] | select(.command | contains("store-sync"))).timeout = 45' "$root/hooks/hooks.json" > "$src/hooks/hooks.json"
 msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
 check "a hook timeout changed upstream fails the build" '[ "$c" -eq 1 ] && grep -qF "Stop store-sync stop (timeout 45) has no matching Muse entry" <<< "$msg"' "exit $c [$msg]"

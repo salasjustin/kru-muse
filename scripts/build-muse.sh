@@ -493,16 +493,20 @@ def source_hooks():
                         die(f"hooks/hooks.json {event}: matcher tool {name!r} has no Muse counterpart; "
                             "add it to HOOK_MATCHER_TOOLS")
                     tools += [n for n in HOOK_MATCHER_TOOLS[name] if n not in tools]
-                if not tools:
-                    die(f"hooks/hooks.json {event}: matcher {matcher!r} names no tool Muse has; "
-                        "add the hook to DROPPED_HOOKS")
-                matcher = "|".join(tools)
+                no_tool, matcher = not tools, "|".join(tools)
+            else:
+                no_tool = False
             for h in g.get("hooks", []):
                 m = re.fullmatch(r'bash "\$\{CLAUDE_PLUGIN_ROOT\}/hooks/([a-z0-9-]+)\.sh"((?: [^ ]+)*?)(?: "\$\{CLAUDE_PLUGIN_ROOT\}")?',
                                  h.get("command", ""))
                 if not m:
                     die(f"hooks/hooks.json {event}: unreadable command {h.get('command')!r}; "
                         "update scripts/build-muse.sh to read it")
+                if (event, m.group(1)) in DROPPED_HOOKS:
+                    continue
+                if no_tool:
+                    die(f"hooks/hooks.json {event}: matcher {g['matcher']!r} names no tool Muse has; "
+                        f"add ({event!r}, {m.group(1)!r}) to DROPPED_HOOKS")
                 found.add((event, matcher, m.group(1), tuple(m.group(2).split()), h.get("timeout")))
     return found
 
@@ -511,7 +515,7 @@ def check_hook_list():
     # matcher, argument or timeout upstream stops the build until HOOKS or DROPPED_HOOKS follows it
     def show(e, m, h, a, s):
         return f"{e}{f' [{m}]' if m else ''} {' '.join((h,) + a)} (timeout {s})"
-    src = {k for k in source_hooks() if (k[0], k[2]) not in DROPPED_HOOKS}
+    src = source_hooks()
     ours = {(e, m, h, tuple(a), s) for e, m, h, a, s in HOOKS if h not in ADAPTER_HOOKS}
     for k in sorted(src - ours, key=repr):
         die(f"hooks/hooks.json: {show(*k)} has no matching Muse entry; update HOOKS or DROPPED_HOOKS")
