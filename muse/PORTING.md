@@ -2,7 +2,7 @@
 
 `scripts/build-muse.sh` generates a Muse Code plugin from this tree. Nothing it writes is committed, so the build cannot fall behind the Claude Code plugin: both come from the same skills, seat files and hook scripts. `scripts/verify.sh` builds into temp dirs and checks the result on every run.
 
-This file says what each part becomes, every rewrite rule, and what does not carry over. How to build and install it is in the root `README.md`. Muse ships as a binary with no published source, so each fact below comes from the installed CLI: its `--help` text, `muse schema`, `muse plugins validate` and `muse plugins inspect` output, and the tool calls and hook payloads of headless `muse exec` sessions with the plugin installed. They were read against Muse Code 1.5.0.
+This file says what each part becomes, every rewrite rule, and what does not carry over. How to build and install it is in the root `README.md`. Muse ships as a binary with no published source, so each fact below comes from the installed CLI: its `--help` text, `muse schema`, `muse plugins validate` and `muse plugins inspect` output, and the tool calls and hook payloads of headless `muse exec` sessions with the plugin installed. They were read against Muse Code 1.5.0 and rechecked against 1.5.1.
 
 ```
 scripts/build-muse.sh [--no-hooks] [--root <path>] <out-dir>  build the plugin tree
@@ -48,6 +48,8 @@ A plugin skill is listed as `plugin:kru:<name>`, and the user runs it with `/ski
 ### Manual-only skills
 
 Muse reads `disable-model-invocation: true` as it is: `muse skills list --source plugin --json` shows such a skill with `activation: "user-invocable-only"`, and every other kru skill with `activation: "on"`. So the 33 manual-only skills, `reflect` and `text-fix` among them, need no extra file. `--live-check` compares each skill's listed activation with its source.
+
+Headless runs cannot invoke one by name. `muse exec` has no slash-command step: a prompt (argument or `--prompt-file`) that opens with `/skill plugin:kru:text-fix` reaches the model as text, and the model's `read_skill` call then fails with `disabled-skill: skill is disabled: plugin:kru:text-fix`. The route that works is a file read: the prompt tells the exec session, or one seat it starts with `subagent_spawn` (which `--trust-workspace` makes available), to read the built tree's `skills/<name>/SKILL.md` with `read_file` and follow it, reading each standard it points at from the same tree. The plugin is found in the user Muse home it was installed into; `muse exec` takes no plugin-dir flag. The root `README.md` gives the command.
 
 ### Rewrite rules
 
@@ -207,6 +209,8 @@ What a live session sent, beyond the Claude Code fields the scripts read:
 `--live-check` (run by `--verify` when `muse` is on `PATH` or `MUSE_BIN` is set) runs `muse plugins validate` on the tree and `muse skills validate` on every skill and fails on any diagnostic, warnings included. It then installs the tree into a temp home, approves it, and reads back `muse skills list --source plugin` (127 `plugin:kru:*` skills, 33 of them `user-invocable-only`) and `muse plugins inspect kru` (41 `kru/<seat>` Agent Definitions, all `trusted_enabled`, and the expected hook count). Both standard and `--no-hooks` builds pass with zero diagnostics.
 
 Dispatch and the hook payloads above were read from headless `muse exec --json` sessions with a hooks-free build and a hook that records each payload, once in an untrusted workspace (the `workflow` route) and once with `--trust-workspace` (`subagent_spawn`, `subagent_wait`, `subagent_read_result`). In both, a `kru/test-writer` seat started on its tier and answered.
+
+The manual-only route in *Manual-only skills* was checked the same way on Muse 1.5.1, in a trusted workspace with the plugin installed in the user home. Two runs that opened with `/skill plugin:kru:text-fix`, one as the prompt argument and one by `--prompt-file`, both stopped at `disabled-skill: skill is disabled: plugin:kru:text-fix` and ran no pass. Runs whose prompt named a built tree's `skills/text-fix/SKILL.md` for `read_file` completed the pass read-only over the worktree's diff and reported its files, passes and verdict. Another had the exec session dispatch `kru/toolchain-engineer` with an objective naming the same file; the seat ran the pass and the session quoted its verdict. Neither passing run edited a file, as instructed.
 
 A third session ran the standard build in a trusted workspace and started `kru/toolchain-engineer` with `subagent_spawn`. What it showed:
 
