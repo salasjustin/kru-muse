@@ -43,6 +43,23 @@ bash scripts/verify.sh                                            # every check,
 - **41 seats** as Agent Definitions named `kru/<seat>`, started with `subagent_spawn` and its `subagent_type` (`kru/test-writer`, `kru/code-reviewer`, …) and collected with `subagent_wait` and `subagent_read_result`. Each seat keeps its tool list, mapped to Muse tool names, and its effort. Muse offers `subagent_spawn` only in a trusted workspace; in an untrusted one the model starts seats from a `workflow` script, which the hooks do not see (`muse/PORTING.md`, *Not hooked*).
 - **kru's hooks** (optional via `--no-hooks`): the lead gate, the handoff check, the brainstorm lock, the dispatch log and the store sync, run through one adapter (`hooks/muse-adapter.sh`) that keeps the rules identical to kru and rewrites hook messages into Muse tool names and `/skill plugin:kru:` commands.
 
+### Headless passes
+
+The manual-only skills (`reflect`, `text-fix`, and the other 31) also run headlessly, but not by name: `muse exec` treats a prompt that opens with `/skill plugin:kru:<name>` as plain text, and loading one with `read_skill` fails with `disabled-skill: skill is disabled: plugin:kru:<name>`. The working route hands the session the built skill file to read and follow. The plugin must already be installed in the user Muse home (see *Install*); there is no `--plugin-dir` flag to add.
+
+```bash
+bash scripts/build-muse.sh /tmp/kru-muse   # any built tree; an installed tree works too
+cat > /tmp/pass-prompt.txt <<'EOF'
+Read /tmp/kru-muse/skills/text-fix/SKILL.md with read_file and follow it over
+the diff in this worktree. Where it points at a standard under its plugin
+root, read the matching file under /tmp/kru-muse/. Report the files covered,
+each finding, and what you changed.
+EOF
+muse exec --workspace <worktree> --trust-workspace --prompt-file /tmp/pass-prompt.txt
+```
+
+`--trust-workspace` also lets the headless session start seats itself, so the prompt can instead name one seat to run the pass: dispatch it with `subagent_spawn` (`subagent_type: "kru/<seat>"`), with an objective that tells it to read the same built `SKILL.md` with `read_file`, then collect it with `subagent_wait` and `subagent_read_result`. Both forms were run read-only over a real diff on Muse 1.5.1; `muse/PORTING.md` records what each showed.
+
 ## Models
 
 Each seat is pinned to a Muse model tier in its `model:` line: the judgment and building seats run on `muse-wonder-full-1.0`, the bounded review, test and checklist seats on `muse-spark-1.3`. `ROSTER.md` in the build lists which seat runs on which. No Claude model ID is written into the build. See `muse/PORTING.md`, *Models*.
