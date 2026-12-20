@@ -1,6 +1,6 @@
 ---
 name: typescript
-description: TypeScript language + type system — tsconfig, module resolution, path aliases, project references, generics/conditional/mapped types, `.d.ts`, ESM/CJS, JS→TS migration, type-error and type-perf diagnostics. Use when a tsconfig, a cryptic type error or a gnarly type is in play. Not the linter.
+description: TypeScript language + type system — tsconfig, module resolution, path aliases, project references, generics/conditional/mapped types, `.d.ts`, ESM/CJS, JS→TS and 5.x→7 migration, type-error and type-perf diagnostics. Use when a tsconfig, a type error or a gnarly type is in play. Not the linter.
 user-invocable: false
 ---
 
@@ -13,6 +13,16 @@ Never answer tsconfig-option or type-system specifics from memory — compiler-o
 3. **Curated baseline** — Matt Pocock's **tsconfig cheat sheet** (`totaltypescript.com/tsconfig-cheat-sheet`) is the opinionated starting point for a *fresh* `tsconfig` (see the block below). Seed a new config from it, then verify each option against source #1; when extending a framework preset, apply only the deltas the preset doesn't already set.
 
 State which source you used and the TypeScript major you targeted. If you inferred a default instead of confirming it, say so.
+
+## TypeScript 7, the native compiler
+Read the installed version (`node_modules/typescript/package.json`) before any option below; a repo stays on its major until its owner moves it. Release notes live at `devblogs.microsoft.com/typescript`.
+- **7.x is the default for new work.** Since 7.0, `typescript` on npm installs the native port and its `tsc`; 7.1 is the current stable line.
+- **7.0 turned 6.0's deprecations into errors**: `target: "es5"`, `downlevelIteration`, `moduleResolution` `node`/`node10`/`classic` (use `nodenext` or `bundler`), `module` `amd`/`umd`/`system`/`none`, `baseUrl` (write `paths` relative to the project root), `esModuleInterop`, `allowSyntheticDefaultImports` or `alwaysStrict` set to `false`, the `module` keyword on a namespace, and import `asserts` (write `with`). `tsc` run in a directory that holds a `tsconfig.json` refuses file paths on its command line unless `--ignoreConfig` is passed.
+- **7.0 moved defaults**: `strict` is `true`, `module` is `esnext`, `rootDir` is `./`, `noUncheckedSideEffectImports` is `true`, and `types` is `[]`, so list every global types package (`"types": ["node"]`) or its globals vanish. Set any old default the config relied on explicitly.
+- **Move a 5.x repo through 6.0.** Fix 6.0's deprecation errors in the config rather than silencing them with `ignoreDeprecations`, and turn `stableTypeOrdering` on; per the 7.0 release, code that compiles cleanly on 6.0 with those settings compiles the same on 7. Then move to 7.x in its own commit.
+- **A tool on the compiler's JavaScript API can block the move.** 7.0 shipped no API; 7.1 adds one (`typescript/sync`, `typescript/async`, `typescript/ast`; the sync client loads no `tsconfig.json` by itself) and content mappers for Vue, Astro or CSS Modules files (`"contentMappers"` in tsconfig, run with `tsc --runExternalCode`). Confirm each checker the repo runs (`svelte-check`, `vue-tsc`, type-aware lint, a docs generator) supports the installed major. One that doesn't runs on `@typescript/typescript6` (its `tsc6`) beside 7 until the tool supports 7.
+- **7.1 can turn a green 7.0 check red**: regenerated DOM types in `lib.d.ts` and stricter distributive conditional types. Treat the new errors as real.
+- **The gate is the official `tsc`.** tsrs, a Rust port of the TypeScript compiler incubated in the Oxc toolchain, is an experimental release whose output still differs from upstream, diagnostic order included. Run it at most as a separate CI job that can't fail the build.
 
 ## tsconfig / compiler discipline
 - **Fresh-config baseline** (Matt Pocock's cheat sheet — seed a *new* tsconfig with this, then verify against the reference; when a framework preset exists, extend it and apply only the deltas):
