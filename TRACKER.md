@@ -78,7 +78,7 @@ The store only stays truthful if the plan moves **with** the code. There is no g
 - **Todo capture** → a pitched or discovered want, out of scope for the current slice, appends **one line** to `TODOS.md`. Zero-friction and pre-triage: no brief, no evidence, no ranking — just the line, plus the `value`/`effort` pair you can answer from what's already loaded and a `?` where you can't — and never derail the task to build it.
 - **Defect capture** → a bug that isn't being fixed in this slice gets **its own file** under `issues/` (below), not a line in `TODOS.md`. Fixed it in the slice instead? **Delete** its file in the same change.
 - **Todo closeout** → a slice that satisfies a parked want **deletes its line** from `TODOS.md`, same as a fix deletes its `issues/` file. The parking lot is what's still open.
-- **`notes/` is not swept** → no Step 4.5 sweep writes to it. The user writes it, and the lead when asked to keep something they thought out loud, plus one filing rule: a guard finding held back by the edge-case check (`${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md` → *Edge-case guards*) is filed there.
+- **`notes/` is not swept** → no Step 4.5 sweep writes to it. The user writes it, and the lead when asked to keep something they thought out loud, plus one filing rule: a finding held back by the edge-case and backup-path check (`${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md` → *Edge-case guards and backup paths*) is filed there.
 
 **`TODOS.md` — captured, untriaged.** A single flat file at the **store root**, deliberately outside `plan/` so it survives both a `brief.md` rewrite and the effort dir being archived. It is a lossless parking lot: raw wants don't pollute the current change's brief, and nothing is lost mid-task. Entry format:
 
@@ -109,7 +109,7 @@ The headline stays one line regardless. The rule is **cost, not usefulness**: co
 
 **A note is input, never authority.** This is the rule for reading the dir, and it is what keeps it safe to write in freely. Decisions live in `brief.md` (the current change) and in the working repo's own docs (the product); a note is a draft of thinking that may have been abandoned five minutes later. So: read `notes/` during a grill for material, cite it to the user as *"there's a note that says…"* rather than as settled, and never let a note override the brief, the repo's docs, or the user. An agent that treats stale brainstorming as a decision is the exact drift this store exists to prevent.
 
-Who writes it: the **user**, mostly, and the lead when the user thinks out loud and asks for it to be kept. Unlike `TODOS.md` and `issues/`, **there is no Step 4.5 sweep**, so nothing writes here automatically, except a guard finding the edge-case check held back (`${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md`). Store root, not `plan/`, so notes survive a brief rewrite and the effort dir being archived.
+Who writes it: the **user**, mostly, and the lead when the user thinks out loud and asks for it to be kept. Unlike `TODOS.md` and `issues/`, **there is no Step 4.5 sweep**, so nothing writes here automatically, except a finding the edge-case and backup-path check held back (`${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md`). Store root, not `plan/`, so notes survive a brief rewrite and the effort dir being archived.
 
 It also answers a recurring question: *where do I put private project notes?* Not the working repo — a gitignored `notes/` there is one `git add -f` or one forked `.gitignore` from being published, and it splits private thinking across two homes. The store is already outside every repo and every worktree.
 
@@ -158,8 +158,8 @@ The user's own framing from the grill, in their words. Not a business case.
 - risk: what breaks if this is wrong; what's irreversible
 
 ## Landing plan
-Default is **one PR, commits are the steps**. Split only on an environment boundary or a partial ship:
-- [ ] **PR 1 — <title>** · <why it's its own PR: needs to land in staging first / ships without the rest>
+Default is **one PR, commits are the steps**. Split only on an environment boundary or a partial ship. A change to existing behavior names its staging branch and the cutover merge, and lists what ships to the default branch early (`skills/brief/SKILL.md` → *Cadence is yours*):
+- [ ] **PR 1 — <title>** · <why it's its own PR: needs to land in a deployed environment first / ships without the rest>
   - [ ] `<commit 1>` — <step>
   - [ ] `<commit 2>` — <step>
 - [ ] **PR 2 — <title>** · follows PR 1 once <what PR 1 proved in the environment>

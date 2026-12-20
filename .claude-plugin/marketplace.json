@@ -8,7 +8,7 @@
     {
       "name": "kru",
       "description": "Your engineering department. Draft your team from a pool of skills and agents.",
-      "version": "0.290.0",
+      "version": "0.291.0",
       "source": "./",
       "author": {
         "name": "ap-justin"
