@@ -2,7 +2,7 @@
 
 ## Verify before shipping
 
-`bash scripts/verify.sh` is the gate CI runs on every pull request and push to `main`: bash syntax, the roster audit (`scripts/audit.sh`), every test below, JSON/YAML and frontmatter parsing, and version agreement. Run it before every commit.
+`bash scripts/verify.sh` is the gate CI runs on every push to `main` and on a manual run for a pull request branch (`gh workflow run verify.yml --ref <branch>`): bash syntax, the roster audit (`scripts/audit.sh`), every test below, JSON/YAML and frontmatter parsing, and version agreement. Run it before every commit.
 
 ## The unit tests
 
