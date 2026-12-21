@@ -1,11 +1,14 @@
+<!-- the stagger gaps defer to `choreography.md` (`emilkowalski/skills` sha 82d613b). The wrapper for a positioning transform (*Origin from the trigger*) and the closed panel leaving the focus order (*Exit animations*) are adapted from `jakubkrehel/make-interfaces-feel-better` (main, sha 2a1d3affe5ba207b68e084feef52b3254e9f7485) → `animations.md`, MIT © 2026 Jakub Krehel. Content visible at rest (*Enter animations*) is adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0. *Reveal on scroll* is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/motion.md`, MIT © 2026 Leonxlnx; its timings are not taken. -->
 # Enter and exit animations
 
 Recipes for staged entrances and the exits that follow them. For interactive state feedback see [transitions.md](transitions.md), and for icon swaps see [icon-transitions.md](icon-transitions.md).
 
 ## Enter animations
 
+Content is visible at rest; an entrance only enhances it. Never ship `opacity: 0` waiting for a script or an observer to reveal it: if that fails, the content never shows.
+
 1. **Split** into semantic groups such as title, description and actions.
-2. **Stagger** the groups `60ms` apart, within `30ms`–`80ms`.
+2. **Stagger** the groups `30ms`–`80ms` apart, the gap varied by each group's importance rather than one fixed step ([choreography.md](choreography.md)).
 3. **Split a short display headline** into words, staggered `50ms` apart, where it should read word by word.
 4. **Combine** `opacity`, `blur` and `translateY` for each group's enter.
 
@@ -39,7 +42,7 @@ function PageHeader() {
 }
 ```
 
-Recent Motion versions deprecate `staggerChildren` in favor of `delayChildren: stagger(0.06)`. Use the one the installed version documents.
+Recent Motion versions deprecate `staggerChildren` in favor of `delayChildren: stagger(0.06)`. Use the one the installed version documents; `stagger` also takes `from` and `ease`, which vary the gaps.
 
 ### CSS
 
@@ -57,7 +60,7 @@ The hidden state lives in the `from` keyframe, so an item whose animation never 
 }
 
 .stagger-item:nth-child(2) { animation-delay: 60ms; }
-.stagger-item:nth-child(3) { animation-delay: 120ms; }
+.stagger-item:nth-child(3) { animation-delay: 100ms; }
 
 @keyframes fade-in {
   from { opacity: 0; }
@@ -118,6 +121,17 @@ The closed state is the exit target, so it carries the `-12px` exit offset. A po
 
 `@starting-style` and discrete `display` transitions are Baseline 2024. `overlay` is Chromium only, and browsers without support show and hide instantly.
 
+## Reveal on scroll
+
+A reveal on scroll is an entrance that waits for the reader, so it carries the same promise: the page is whole if the reveal never runs, with no script, a script error, print, a crawler or a screenshot tool.
+
+- **The hidden state needs the script.** Put it only under a class the script sets on `<html>` once it runs (`html.motion-ready .reveal`). Without the class, every block sits in its finished place.
+- **What is already on screen stays put.** A block inside the viewport when the script starts keeps the state it was painted in. Hiding it to fade it back in is a flash on the first screen.
+- **A scroll-linked fade never starts invisible.** With `animation-timeline: view()` the reader can stop scrolling halfway through the range, so the first keyframe stays readable.
+- **Final figures are in the HTML.** A number that counts or a bar that fills on reveal has its end value in the markup, so the page without the script states the true figure.
+
+Under reduced motion, drop the travel and the clip; the block fades in on opacity alone. Whether a block should reveal at all is the [frequency question](../SKILL.md#how-often-it-is-seen-decides-whether-it-moves): a reveal on every section is not an authored moment. A section held while the page scrolls is [scroll.md](scroll.md).
+
 ## Origin from the trigger
 
 The popup scales from the side its trigger sits on. Positioning libraries publish that side as a variable, so the origin follows when the popup flips:
@@ -136,6 +150,8 @@ The popup scales from the side its trigger sits on. Positioning libraries publis
 
 Radix names the variable after the component, as in `--radix-dropdown-menu-content-transform-origin` and `--radix-tooltip-content-transform-origin`. Without a library, set it by hand, such as `transform-origin: top left` for a menu that opens below the left edge of its button.
 
+A positioning library that places the popup with `transform: translate(…)`, as Floating UI's `floatingStyles` does by default, loses that placement when the enter animation writes `transform: scale(…)` on the same element. Keep the positioning transform on a wrapper, and put the scale and its `transform-origin` on the element inside.
+
 ## Menus opened all day
 
 A context menu or a command menu opens and closes at once, with no transition in either direction. With Base UI, leave the starting and ending states unstyled, or zero them where a shared popup rule sets a transition:
@@ -150,6 +166,8 @@ A context menu or a command menu opens and closes at once, with no transition in
 A menu opened occasionally takes the standard enter above.
 
 ## Exit animations
+
+A panel that stays mounted at `opacity: 0` after closing still takes Tab and clicks. On close, set `inert` on it (cleared on reopen) or let the primitive manage focus, moving focus out first if it was inside. A panel that unmounts runs its exit through the library's presence API. Never hold a dismissal open, focus-trapped or blocking, to let a fade finish.
 
 ### Subtle exit
 

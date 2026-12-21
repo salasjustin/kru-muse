@@ -1,3 +1,4 @@
+<!-- zeugma, virtue words, the footer sign-off and name metaphor, "Most popular", the vocabulary and stock-line additions, the label-heading claim line and *Over-Correction* are adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/copy-tells.md`, `references/copy-moves.md`, `references/copy-voice.md` and the taste-copywriting `SKILL.md`, MIT © 2026 Leonxlnx. The "theater" dismissal is adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f) → `skill/reference/craft-floor.md`, Apache-2.0. -->
 # AI Tells: The Copy Blacklist
 
 Patterns that make marketing copy read as machine-written. Clients and buyers spot these fast, and a reader who decides a page was generated starts doubting its claims too.
@@ -30,6 +31,7 @@ Most of these are old human rhetoric. AI copy gives itself away by using them **
 - Build a Writer
 - Rewrite Rules
 - The Self-Check
+- Over-Correction
 - Sources
 
 ---
@@ -139,6 +141,12 @@ Calling the same thing a dashboard, an interface, a portal, and a hub in one pag
 
 **Rewrite:** Pick the word your customer uses and repeat it.
 
+### 14. One verb, two objects it doesn't fit (Ban)
+
+"We roast beans and your expectations." "Built to carry your gear and your ambitions." The verb is literal for one object and a pun on the other.
+
+**Rewrite:** Check that the verb fits each object on its own. Where it fits one, give the other its own verb or cut it.
+
 ---
 
 ## Openers, Closers, and Setups (Ban)
@@ -169,10 +177,13 @@ Calling the same thing a dashboard, an interface, a portal, and a hub in one pag
 | "The X you deserve" | The specific gap you close |
 | "The future of X is here" | What ships today |
 | "Built for teams who move fast" | The real customer and trigger: "For subscription teams past $1M ARR fighting failed payments" |
-| "Everything you need to X" / "all-in-one" | The 2–3 things buyers actually check for |
+| "Everything you need to X" / "all-in-one" / "one-stop shop" | The 2–3 things buyers actually check for |
+| "At your fingertips" / "X made simple" | The step, the screen, or the time it takes |
+| "Look no further" | Cut it; open with what the reader came to find |
 | "Effortless" / "in just a few clicks" | The real step count or time: "3 steps, about 4 minutes" |
 | "Join thousands of happy customers" | The real count, logos, or a named quote |
 | "Game-changer" / "this changes everything" | What changes, for whom, by how much |
+| A "Most popular" badge by default on the middle plan | Say "Most popular" only when sales data shows most buyers pick it; otherwise name who the plan fits ("For teams of 5+"). Readers discount the reflex badge |
 
 ---
 
@@ -180,11 +191,15 @@ Calling the same thing a dashboard, an interface, a portal, and a hub in one pag
 
 Swapping a banned word for a synonym just creates a new tell. Replace the word with the fact it was standing in for: "robust" → "99.99% uptime over two years"; "seamless" → "imports your Stripe data in about 90 seconds."
 
-**Ban:** delve, tapestry, testament to, realm, embark, beacon, multifaceted, paradigm, synergy, myriad, plethora, meticulous, intricate, utilize, leverage (as a verb), supercharge, turbocharge, game-changer, "ever-evolving landscape," "plays a crucial role"
+**Ban:** delve, tapestry, testament to, realm, embark, beacon, multifaceted, paradigm, synergy, myriad, plethora, meticulous, intricate, garner, nestled, unrivalled, utilize, leverage (as a verb), supercharge, turbocharge, game-changer, "ever-evolving landscape," "plays a crucial role"
 
 **Cap (two in a paragraph means rewrite it):** seamless, robust, streamline, empower, elevate, unlock, unleash, harness, foster, enhance, optimize, cutting-edge, innovative, revolutionary, transformative, holistic, comprehensive, pivotal, crucial, vital, powerful, next-level, world-class, best-in-class, landscape, navigate, ecosystem, journey (unless literal)
 
 **Cap (empty intensifiers):** truly, genuinely, incredibly, deeply, fundamentally, significantly, simply, actually, literally, quietly
+
+**Ban about the brand itself (virtue words):** honest, calm, thoughtful, careful, intentional, steady, dependable. A page that calls itself honest reads as the opposite. Show the virtue with an admission or a checkable fact ("Web only for now; the phone app ships in spring").
+
+A word that is literal for the trade stays: a climbing harness, bespoke tailoring, a seamless knit.
 
 Favored words drift as models change ("delve" peaked in 2024; "enhance," "showcase," "foster," and "align with" rose after). Treat the lists as current examples, and lean on the structural patterns and the tests below, which don't go stale.
 
@@ -215,7 +230,7 @@ Favored words drift as models change ("delve" peaked in 2024; "enhance," "showca
 - **Parallel bullet openers** (Cap): every bullet starting "Ensures... / Provides... / Enables..." Start bullets with the customer outcome and vary the grammar.
 - **Title Case Everywhere** (Cap): use sentence case unless the brand style guide says otherwise.
 - **Unicode decoration** (Ban): arrows, ×, 𝗯𝗼𝗹𝗱 letters in body copy.
-- **Label headings** (Cap): "What / Why / How" sections. Write headings that make a claim.
+- **Label headings** (Cap): "What / Why / How" sections. Write headings that make a claim, or keep a plain label ("Battery") with one claim line right under it.
 
 ---
 
@@ -232,6 +247,9 @@ These show up in copy that has already been de-slopped. The banned words and con
 | **Omniscient casual** (Cap) | A relaxed, chatty voice that knows every answer and never admits a limit | Casual tone plus total certainty reads as generated. Scope claims honestly and say who the product isn't for |
 | **Self-narration** (Ban) | "Here's why this matters." "This is where it gets interesting." "The takeaway is simple." | Sentences that comment on the copy itself. Delete them; if the point needs help, add a detail |
 | **Tidy closers** (Ban) | "Because your team deserves better." "The future of billing starts now." | A balanced, quotable last line that could close any page. End on a number, a named customer, the offer, or the CTA |
+| **The "theater" dismissal** (Ban) | "Most onboarding is productivity theater." "Security theater, not security." | A stock contrast move that waves a whole category away. Say what the thing fails to do, and what yours does instead |
+| **The footer sign-off** (Ban) | "Fired at 1,260 degrees since 2019." "Made with care in Lisbon." | A cute closing line in the footer. The footer is the legal and contact row; put a real fact where the page argues |
+| **The name's metaphor run into the ground** (Cap: once) | A brand called Kiln that "fires up" every section | Use the name's metaphor once, or never |
 | **Reflexive specificity** (Cap) | Every claim has a suspiciously round stat or a too-neat customer anecdote | Specificity copied as a style. Every number and story must be real and sourced; mark gaps `[NEED: proof]` instead of filling them |
 
 ---
@@ -287,8 +305,29 @@ Run this on every draft before delivering it:
 4. **Read it aloud.** Mark anywhere you'd sound like a press release or a LinkedIn post.
 5. **Apply the swap test** to the headline, subhead, and every section heading.
 6. **Scan for second-generation tells.** Check the last line of every section for a tidy closer, look for wisdom-shaped sentences, and compare section lengths. If they're all about the same, the draft has perfect balance.
+7. **Check for over-correction** (next section): the habit that replaced each one you removed.
 
 If a fix needs information you don't have (a number, a customer, a mechanism), flag it rather than writing around it.
+
+---
+
+## Over-Correction
+
+Each rule above, applied hard, breeds its own habit. After the fixes, read once more for the habit that took the old one's place.
+
+| Rule applied | Habit it breeds | Do instead |
+|---|---|---|
+| No contrast reveals | "rather than", "instead of", "without the" on every other line | Count them with the reveals; state the positive |
+| No em dashes | Comma splices, or full stops only | A colon, parentheses, or a semicolon where it reads naturally |
+| No hype words | Calm-word puffery: quietly, steady, honest, practical | A fact in place of the adjective |
+| Cap the threes | Everything in pairs | As many items as there are |
+| Be specific | Invented numbers and anecdotes | The supplied fact, a plainer line, or `[NEED: ...]` |
+| Cap fragments | Long sentences everywhere, or the drumbeat back in a new spot | Sentence length from the thought |
+| No tidy closers | A quip or a moral ending every paragraph | End on information |
+| Build a writer | A joke in every section | Humor in asides and microcopy, on a budget |
+| Avoid perfect balance | One huge and one tiny section on every page | Length follows the material |
+
+**Not tells, leave them alone:** perfect grammar; plain "is" and "has"; a transition word on its own; title case when it is the brand's house style; a narrow superlative the facts prove; a refrain repeated on purpose; copy the client wrote and asked to keep. Selling on a sales page is the genre; the test is whether it stands on facts.
 
 ---
 
@@ -304,6 +343,8 @@ Patterns and evidence drawn from, and rewritten in our own words:
 - Charlie Guo, [The Field Guide to AI Slop](https://www.ignorance.ai/p/the-field-guide-to-ai-slop)
 - Blake Stockton, [Don't write like AI: negation](https://www.blakestockton.com/p/dont-write-like-ai-1-101-negation)
 - Profound's `humanizer` and `improved-copywriting` skills and Wispr Flow's `writing` skill, published in [skills-marketing-library](https://github.com/retieedra-profound/skills-marketing-library) (MIT): the build-a-writer questions, human-writing traits, and second-generation tells
+- Paul Bakaus, [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0): the "theater" dismissal
+- Leonxlnx, [taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT): zeugma, virtue words, the footer sign-off, the name's metaphor, the "Most popular" badge, the trade-literal rule, and the over-correction table
 - Counter-view: [A case for the defense](https://robotsatemyhomework.substack.com/p/ai-writing-patterns) (devices are fine when chosen, not defaulted)
 
 For a broader word-level list used in content audits, see the seo-audit skill's references/ai-writing-detection.md.

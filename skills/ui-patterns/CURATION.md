@@ -51,7 +51,7 @@ Entries live in `reference/<group>.md`, several per file, `##`-headed:
 
 By **what the builder is about to build**, never by what kind of rule it is. Grouping by category (color rules, spacing rules) would force every build to load every file, which defeats the index.
 
-Four groups: `forms-and-mutations` · `lists-and-rows` · `text-and-icons` · `terminal-output`.
+Five groups: `forms-and-mutations` · `lists-and-rows` · `text-and-icons` · `terminal-output` · `ai-surfaces`.
 
 **`terminal-output`'s reader is not building a component**, which is why the second bar is worded *appearance* rather than *the token file*: a CLI has neither, so the test there is whether the entry survives the program choosing any palette. An entry naming a colour fails it exactly as a web entry naming a border would.
 

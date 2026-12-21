@@ -1,3 +1,4 @@
+<!-- the language-from-settings paragraph in *Locale formatting* is technique adapted from `vercel-labs/web-interface-guidelines` (main, sha 434b7f91364665f2f733b310ec54809bf8f37937) → `README.md`, MIT © 2025 Vercel Labs. -->
 # Copy patterns
 
 Templates for destructive flows and status copy, and recipes for plurals and locale formatting.
@@ -56,3 +57,5 @@ Never hand-build a number, date or list. Pass the user's locale to `Intl`:
 | List | `new Intl.ListFormat(locale, { type: "conjunction" })` | `Ana, Ben, and Cy` |
 
 `Intl.ListFormat` follows each locale's own comma and conjunction rules, so never join names with `", "` and `" and "` by hand.
+
+The locale comes from the reader's language settings (`Accept-Language` on the server, `navigator.languages` in the browser) with a visible way to change it, never from IP or GPS: a traveller, a VPN user or a bilingual region otherwise gets a language they didn't choose.

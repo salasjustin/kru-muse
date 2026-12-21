@@ -1,3 +1,4 @@
+<!-- the truth condition on the "Most Popular" badge is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/copy-tells.md`, MIT © 2026 Leonxlnx. -->
 # Page CRO Experiment Ideas
 
 Comprehensive list of A/B tests and experiments organized by page type.
@@ -67,7 +68,7 @@ Comprehensive list of A/B tests and experiments organized by page type.
 |------|------------|
 | Annual vs. monthly display | Highlight savings or simplify |
 | Price points | $99 vs. $100 vs. $97 psychology |
-| "Most Popular" badge | Highlight target plan |
+| "Most Popular" badge | Highlight target plan, only where sales data shows most buyers pick it; otherwise test an honest "Recommended for X" label |
 | Number of tiers | 3 vs. 4 vs. 2 visible options |
 | Price anchoring | Order plans to anchor expectations |
 | Custom enterprise tier | Show vs. "Contact Sales" |

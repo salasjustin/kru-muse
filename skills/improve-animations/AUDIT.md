@@ -2,9 +2,12 @@
 
 The eight audit categories, what to look for in each, and the exact target values to cite in findings and plans. Distilled from Emil Kowalski's design engineering philosophy ([emilkowal.ski](https://emilkowal.ski/)). Never approximate a value that appears here — copy it.
 
-<!-- Kru adaptation of `emilkowalski/skills` (sha 6bf2443) → `improve-animations/AUDIT.md`; edits: (1) the Motion `x`/`y`/`scale`
-     shorthand finding is dropped (independent transforms are hardware accelerated, motion.dev/docs/performance); (2) `will-change`
-     and Motion-library rules added from `skills/motion/` in categories 4, 5 and 6. The value set here is `motion`'s. -->
+<!-- Kru adaptation of `emilkowalski/skills` (sha 82d613b) → `improve-animations/AUDIT.md`; edits: (1) the Motion `x`/`y`/`scale`
+     shorthand finding is scoped to upstream's pre-14.2 versions, and from 14.2 Kru's correction holds (independent transforms are
+     hardware accelerated, motion.dev/docs/performance: never plan a `transform`-string rewrite); (2) `will-change` and Motion-library
+     rules added from `skills/motion/` in categories 4, 5 and 6; (3) the Radix origin variable stays (upstream dropped it;
+     `skills/motion/` still covers Radix); (4) category 5's first bullet keeps Kru's `filter` allowance; (5) `../choreograph/SKILL.md`
+     points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`; (6) the hover example moves a child, matching `motion`. The value set here is `motion`'s. -->
 
 
 ## 1. Purpose & frequency
@@ -38,7 +41,7 @@ Decision order for easing:
 --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* iOS-like drawer curve */
 ```
 
-Duration budgets — **UI animations stay under 300ms**:
+Duration budgets — **UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions** (modals and drawers up to 500ms; Sonner-style toasts use 400ms `ease`):
 
 | Element | Duration |
 | --- | --- |
@@ -48,7 +51,7 @@ Duration budgets — **UI animations stay under 300ms**:
 | Modals, drawers | 200–500ms |
 | Marketing / explanatory | Can be longer |
 
-Hunt for: `ease-in` anywhere, bare `ease`/`linear` on entrances, durations > 300ms on UI elements, tooltip delay + animation on every tooltip in a toolbar (after the first, they should be instant).
+Hunt for: `ease-in` anywhere, bare `ease`/`linear` on entrances (Sonner-style toasts excepted), durations > 300ms on UI elements other than modals, drawers, sheets, and toasts, tooltip delay + animation on every tooltip in a toolbar (after the first, they should be instant).
 
 ## 3. Physicality & origin
 
@@ -59,7 +62,7 @@ Hunt for: `ease-in` anywhere, bare `ease`/`linear` on entrances, durations > 300
   .popover { transform-origin: var(--transform-origin); }                       /* Base UI */
   ```
   **Modals are exempt** — they appear centered; `transform-origin: center` is correct there. Do not report it.
-- **Press feedback**: `transform: scale(0.97)` on `:active` with `transition: transform 160ms ease-out`. Keep it subtle (0.95–0.98).
+- **Press feedback**: `transform: scale(0.97)` on `:active` with `transition: transform 160ms var(--ease-out)`. Keep it subtle (0.95–0.98).
 
 Hunt for: `scale(0)`, pure-fade entrances with no initial transform, `transform-origin: center` (or none) on trigger-anchored elements, pressable elements with no press feedback.
 
@@ -80,13 +83,13 @@ Hunt for: `@keyframes` on toasts/toggles/rapidly-triggered UI, gesture handlers 
 
 - **Default to `transform` and `opacity` for movement.** `filter` (a short blur on exit or swap), `clip-path` reveals and one measured `height` are allowed, not findings. `width`/`margin`/`padding`/`top`/`left` trigger layout + paint + composite and are the finding.
 - **`transition: all`** animates unintended properties off-GPU — always a finding.
-- **Motion's `x`/`y`/`scale` shorthands are not a finding** — independent transforms are hardware accelerated, like `transform` (they run through WAAPI where eligible, [motion.dev/docs/performance](https://motion.dev/docs/performance)). Never plan a rewrite into a `transform` string.
+- **Motion's `x`/`y`/`scale` shorthands are not a finding from `motion` 14.2** — from that version independent transforms are hardware accelerated on HTML elements, like `transform` (they run through WAAPI where eligible, [motion.dev/docs/performance](https://motion.dev/docs/performance)). On 14.2+ never plan a rewrite into a `transform` string. **Before 14.2** they run on the main thread and drop frames under load. Target: upgrade to `motion` 14.2+; on older versions, the full transform string, `animate={{ transform: "translateX(100px)" }}`. Layout animations (`layout`, `layoutId`) still run on the main thread in every version.
 - **`will-change` on a transform property or `filter` makes the element the containing block of its `position: fixed` descendants.** Add it only after a stutter or a 1–2px shift is seen, naming the property, never `all`.
 - **Don't drive child transforms via a CSS variable on the parent** — it recalcs styles for all children. Set `transform` directly on the element.
 - CSS (and WAAPI) beat rAF-based JS under load — use CSS for predetermined motion, JS/springs for dynamic and gesture-driven motion.
 - Keep transition-time `filter: blur()` under 20px — heavy blur is expensive, especially in Safari.
 
-Hunt for: `transition: all`, animated layout properties, `will-change: all` or on an element that never animates, `setProperty('--x', …)` driving child transforms, rAF loops doing what CSS could.
+Hunt for: `transition: all`, animated layout properties, Motion shorthand props on busy pages (on versions before 14.2), layout animations on busy pages, `will-change: all` or on an element that never animates, `setProperty('--x', …)` driving child transforms, rAF loops doing what CSS could.
 
 ## 6. Accessibility
 
@@ -94,8 +97,9 @@ Hunt for: `transition: all`, animated layout properties, `will-change: all` or o
 @media (prefers-reduced-motion: reduce) {
   .element { animation: fade 0.2s ease; } /* keep opacity/color, drop movement */
 }
+@keyframes fade { from { opacity: 0; } }
 @media (hover: hover) and (pointer: fine) {
-  .element:hover { transform: scale(1.05); } /* touch fires false hovers on tap */
+  .element:hover .element-surface { transform: scale(1.05); } /* move a child, not the hovered box; touch fires false hovers on tap */
 }
 ```
 
@@ -109,7 +113,7 @@ Hunt for: movement with no `prefers-reduced-motion` handling, blur left running 
 
 - Motion should match the product's personality — playful can be bouncier, a dashboard stays crisp. Mismatched personality across components is a finding.
 - Curves and durations should live as shared tokens. Five hand-typed cubic-beziers that almost match is a consolidation finding.
-- Everything-at-once group entrances where a **30–80ms stagger** belongs. Stagger is decorative — it must never block interaction.
+- Everything-at-once group entrances where a **30–80ms stagger** belongs. Stagger is decorative — it must never block interaction. For group entrances, follow `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md` (one entrance per container, non-uniform delays).
 - A jarring crossfade that shows two overlapping states can be masked with subtle `filter: blur(2-4px)` during the transition.
 
 Hunt for: duplicated near-identical easings/durations, one bouncy component in a crisp app, list/grid entrances with no stagger, crossfades that visibly double-expose.
@@ -123,4 +127,4 @@ The additive category — places that don't animate but should:
 - Rare, high-emotion moments (first-run, success, celebration) rendered with none of the delight budget they're allowed.
 - `translate` percentages (`translateY(100%)` = element's own height) and `clip-path: inset()` reveals as tools for these — no hardcoded pixel offsets.
 
-Report at most a handful, grounded in actual UX seams you observed — not a wishlist.
+Report at most 4, grounded in actual UX seams you observed — not a wishlist.

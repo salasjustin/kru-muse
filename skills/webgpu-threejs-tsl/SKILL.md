@@ -12,7 +12,8 @@ user-invocable: false
      The rest of the 3D lane (core three, R3F, Threlte) is Context7-backed, not vendored — see SOURCES.md.
      Kept verbatim; re-sync: re-download SKILL.md + REFERENCE.md + docs/ + examples/ + templates/ from
      https://raw.githubusercontent.com/dgreenheck/webgpu-claude-skill/main/skills/webgpu-threejs-tsl/.
-     description trimmed locally — keep on re-sync. -->
+     description trimmed locally — keep on re-sync. The *Page embedding* line under Skill Contents and its file
+     `page-embedding.md` are local additions (adapted from `Leonxlnx/taste-skill`, sha bada7b7, MIT © 2026 Leonxlnx) — keep on re-sync. -->
 
 # WebGPU Three.js with TSL
 
@@ -55,6 +56,9 @@ material.colorNode = color(0xff0000).mul(oscSine(time));
 
 ### Reference
 - `REFERENCE.md` - Quick reference cheatsheet
+
+### Page embedding
+- `page-embedding.md` - Whether a scene belongs in a page, lazy mount, poster, pausing off-screen, pixel-ratio cap, budget, naming the canvas
 
 ## Key Concepts
 

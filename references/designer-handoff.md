@@ -2,6 +2,8 @@
 
 For the **designer** (standalone bot or human) using kru's design skills — the bundled Claude Code `design` skill (designer loads), `composition`, `design-system`, `design-gallery`, `landing-page`, `ux-principles`, `user-research`, `research-synthesis`, `ux-copy`, `ui-patterns`, `brand-marks`, `algorithmic-art`, gen-asset tooling (`scripts/asset/`), motion skills, and related references. The engineering lead does not run this workflow or dispatch design seats.
 
+<!-- *References are looked at, never remembered* is adapted from `emilkowalski/skills` (main, sha 82d613b) → `skills/ui-research/SKILL.md`, MIT © 2026 Emil Kowalski. -->
+
 `${CLAUDE_PLUGIN_ROOT}` below is the plugin's install dir: the directory above `references/`, when you `Read` this file rather than have it injected.
 
 ## Your output to the PM
@@ -26,6 +28,7 @@ Sweep every frame for these before the final message:
 - **Slop** — a label that repeats what the control or picture already says, duplicated information, decoration that carries nothing, a span drawn as a control, a stray or empty element, invented placeholder wording.
 - **The generic AI look** — the visual, type, layout and content defaults a model draws to "look designed", and a canvas that could be any product's: `${CLAUDE_PLUGIN_ROOT}/references/ai-tells-design.md`.
 - **The parts people notice** — stats, footers, graphics — get the best reference you can find and the real thing built: grouped, complete, illustrated. For a new screen, look before the first frame at how two or three strong products show the same job (on doop, `search_inspiration`; when it is not set up or finds nothing, open two or three named products' public pages with `view_website`) and note what each puts first; they inform the layout comparison below, and nothing is copied.
+- **References are looked at, never remembered** — a value or behaviour recalled from memory ("their menu opens in 150ms") is where to look, not a finding. For an interaction question, cover four kinds: two or three products known for this job, one from elsewhere with the same problem (the OS, a native app, a physical object), one open-source implementation for exact values and edge cases, and the WAI-ARIA APG pattern for keyboard and focus. Note each one's states, keys, motion and words, and how you know (measured with `getComputedStyle` or `document.getAnimations()`, read in source, documented, or seen). What everyone does is a convention to keep; where they split, follow the side whose constraint you share; take a detail's reason, not its look. End on one recommendation.
 - **Real data** — the main frames are drawn on the product's real records, and a list's rows together show every shape in the why list's data range, each designed to read as what it is (`${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md` → *What and why, before anything*).
 - **First read** — run `${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 1's structure measure and its first-read test on every frame, state frames (empty, error, loading, a sign-in step) included, before you call it drawn, not only in the final pass.
 - **Composition on every artboard** — run `composition` on every artboard before publish, on any canvas; load its values files only when choosing a palette, type or depth (bootstrap or system change).

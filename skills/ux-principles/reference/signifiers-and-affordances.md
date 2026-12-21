@@ -1,3 +1,4 @@
+<!-- the diagonal-submenu signal in *The clickable area is the whole thing that looks clickable* is technique adapted from `vercel-labs/web-interface-guidelines` (main, sha 434b7f91364665f2f733b310ec54809bf8f37937) → `README.md`, MIT © 2025 Vercel Labs. The entry-form signal in *Don't make the user do the system's bookkeeping* is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/sections-library.md`, MIT © 2026 Leonxlnx. -->
 # Signifiers & affordances
 
 Does the control announce what it does, before anyone clicks it? These are the highest-yield entries in the corpus: an affordance defect is almost always visible in the markup, which makes this the group with the most `STATIC` tiers.
@@ -70,7 +71,8 @@ Does the control announce what it does, before anyone clicks it? These are the h
   - a card or row rendered as clickable-looking while only its title text is inside the `<a>`/`<button>`
   - an icon button whose hit area is only the glyph's bounds, or that gets its hit area from visible padding or a fill around the glyph instead of an invisible overlay (a pseudo-element) on the control
   - a label rendered as a sibling of its input with no `htmlFor`/`for` association
-**Fix:** move the interactive element outward so it encloses the full visual affordance; grow an icon button's hit area with an invisible overlay (a pseudo-element) on the control, never with visible padding.
+  - a submenu closed on its parent item's `pointerleave`/`mouseleave` with no close delay and no safe triangle
+**Fix:** move the interactive element outward so it encloses the full visual affordance; grow an icon button's hit area with an invisible overlay (a pseudo-element) on the control, never with visible padding. A hover submenu stays open while the pointer travels toward it: a safe triangle from the pointer to the submenu's near edge, or a short close delay.
 **Applies when:** cards containing *multiple* independent destinations are the exception — nesting them inside one big link makes the inner ones unreachable. Use one primary link plus explicit secondary links.
 **Detect:** STATIC
 **Source:** *Laws of UX* (Fitts's law) · https://lawsofux.com/fittss-law/ (2020)
@@ -117,6 +119,7 @@ Does the control announce what it does, before anyone clicks it? These are the h
   - a confirmation or success screen that displays an identifier the user must copy to use on the next screen
   - a required field whose value is derivable from another field already submitted
   - a flow that re-asks for input after a validation failure instead of preserving what was entered
+  - a short entry form (dates, guests or plan in a hero) whose submit opens the full form blank, with no query parameter or state carrying the picks into it
 **Fix:** prefill from what's known, carry the value forward through the flow, or derive it — and preserve submitted input across a failed validation.
 **Detect:** HEURISTIC — needs knowledge of what the system already holds; confirm against the loader/session shape before reporting.
 **Source:** *About Face*, ch. 11 · https://www.nngroup.com/articles/ten-usability-heuristics/ (1994, rev. 2024)

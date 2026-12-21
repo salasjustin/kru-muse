@@ -1,6 +1,7 @@
+<!-- the guard in *Image reveal on scroll* and the true-pair line in *Comparison slider* are adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/motion.md`, `references/architecture.md`, MIT © 2026 Leonxlnx. -->
 # clip-path
 
-Recipes for animating with `clip-path`. It moves nothing, so it needs no layout and no extra DOM, and it runs on the compositor in most browsers. Hold, release and reveal timings follow [transitions.md](transitions.md).
+Recipes for animating with `clip-path`. It moves nothing, so it needs no layout and no extra DOM. Do not count on it being composited: support varies across browsers. Hold, release and reveal timings follow [transitions.md](transitions.md).
 
 ## The inset shape
 
@@ -52,8 +53,10 @@ A hold needs a keyboard and single-pointer path as well, which belongs to `acces
 
 ## Image reveal on scroll
 
-Start at `clip-path: inset(0 0 100% 0)`, hidden from the bottom, and animate to `inset(0 0 0 0)` when the element enters the viewport. Use an `IntersectionObserver`, or Motion's `useInView` with `{ once: true, margin: "-100px" }`. Under reduced motion, show the image with an opacity fade.
+Start at `clip-path: inset(0 0 100% 0)`, hidden from the bottom, and animate to `inset(0 0 0 0)` when the element enters the viewport. Use an `IntersectionObserver`, or Motion's `useInView` with `{ once: true, margin: "-100px" }`. Under reduced motion, show the image with an opacity fade. Apply the starting inset only under the class the script sets on `<html>`, and leave an image already on the first screen unclipped, so a failed script never leaves it hidden ([enter-exit.md](enter-exit.md#reveal-on-scroll)).
 
 ## Comparison slider
 
 Overlay two images and clip the top one with `clip-path: inset(0 50% 0 0)`. Set the right inset from the drag position. It needs no extra DOM and no layout work.
+
+Use it only for a true pair: the same subject in the same framing, before and after. A wipe between two different scenes reads as broken, not as a change.

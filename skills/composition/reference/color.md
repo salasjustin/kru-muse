@@ -8,6 +8,8 @@
      - Radix roles as `design-system` states them: borders on steps 6 to 8, focus ring on step 8 (upstream: ring on 7, hovered border on 8).
      - `token-naming.md` is not here: it is folded into `skills/design-system/audit.md` as checks.
      - upstream's `better-accessibility` and `better-ui` routes point at `accessibility-review`, `design-system` and `depth.md`; `reporting.md` is kept for a standalone review.
+     - *Section grounds change on purpose* is not upstream: technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → `references/scene.md`, `grounds.md`, `sections.md`, MIT © 2026 Leonxlnx;
+       its L* and screen-length thresholds are kit values and are left out, so a re-sync keeps the entry as written.
      re-sync: re-download the pinned folder from https://github.com/jakubkrehel/skills, diff against this copy, re-apply the adaptations above. -->
 
 # Color
@@ -61,6 +63,12 @@ A foreground is judged against the background it actually renders on, not the pa
 ## Pick a gradient's interpolation space
 
 The space is a look, not a correctness setting. Default to `in oklab`, and reach for `in oklch` when a two-hue gradient goes gray in the middle ([color/color-usage.md](color/color-usage.md)).
+
+## Section grounds change on purpose
+
+Every section after the hero stands on the page ground. A page takes one other ground at most (its opposite ground or the brand colour), for one run of neighbouring sections; grounds that alternate section by section chop the argument into slides. A short section between two of one ground takes that ground too. Between two grounds close in lightness, blend; between two far apart, cut hard at the section edge with no border rule, since a crossfade between far grounds passes through a muddy middle.
+
+The brand colour as a ground is spent small: one section of about a screen, whose content fills it, and only where the brand colour is muted; a saturated accent stays on buttons, links and one figure. Never put it under a form or under prices, where it drowns the one accent and makes fields and figures harder to read. The ink on it is a recorded pair like any other.
 
 ## Before you finish
 

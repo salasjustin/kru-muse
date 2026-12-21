@@ -1,3 +1,5 @@
+<!-- the copy button's write-confirmed success and timer rules are technique adapted from `jakubkrehel/make-interfaces-feel-better` (main, sha 2a1d3affe5ba207b68e084feef52b3254e9f7485) → `feedback.md`, MIT © 2026 Jakub Krehel. -->
+<!-- *A chevron on a nav item means it opens a menu* and *A notice is one still line* are technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/sections-library.md` and `sections.md`, MIT © 2026 Leonxlnx. -->
 # Text and icons
 
 ## A mark beside a label aligns to the label's first line
@@ -94,6 +96,13 @@
 **Why:** a character draws in whatever font the platform falls back to, so its size, weight and baseline differ per OS, and a screen reader reads it aloud ("rightwards arrow", "crown").
 **Applies when:** the repo has an icon set and the surface renders SVG. An email template (Gmail and Outlook strip inline SVG) or a repo with no set keeps the character, wrapped `aria-hidden` beside its label.
 
+## A chevron on a nav item means it opens a menu
+
+**Trigger:** a top-level item in a site or app nav, with or without a dropdown of child links.
+**Pattern:** draw a chevron only on an item that opens a menu. Where the item also has a page, the word is a real link to it and the chevron is a separate `<button aria-expanded>` that opens the menu; where it has no page, the whole item is that button.
+**Default it corrects:** a chevron on every item for symmetry, or an `<a href>` whose click is `preventDefault`ed to open the menu.
+**Why:** a chevron promises a menu, so on a plain link it is a press that does something else. A link that only opens a menu leaves its page unreachable by keyboard and touch, where there is no hover to fall back on.
+
 ## One thing takes one mark, from one table
 
 **Trigger:** a second place in the repo that maps the same concept to an icon — a payment rail, a status, a file type, an entity kind — because the view being built needs the mark and the existing map is somewhere less convenient.
@@ -157,7 +166,7 @@
 **Pattern:** for a block, an icon-only button in its top-right corner, inside the block's edge; for one value, an icon-only button directly after it. The same placement on every screen.
 **Default it corrects:** a text "Copy" button under the block, and a different spot on each screen, because each screen decided afresh.
 **Why:** a button inside the block shows what it copies, and one place becomes a habit.
-**Applies when:** always. The press reports its outcome on the button itself (`forms-and-mutations.md`), and its name states the target (`lists-and-rows.md`, per-row labels).
+**Applies when:** always. The press reports its outcome on the button itself (`forms-and-mutations.md`), and its name states the target (`lists-and-rows.md`, per-row labels). The check glyph appears only after `navigator.clipboard.writeText` resolves; a denied or failed write shows no success and leaves the value selectable for a manual copy. The button's name never flips to "Copied"; the outcome goes to the page's status region. A second press cancels the pending reset, a result from an older press is ignored, and the timer is cleared on unmount, so a quick double copy never ends with the icon reset early or stuck on the check.
 
 ## A control shows only where its promise is true
 
@@ -166,6 +175,14 @@
 **Default it corrects:** the phone's control shown on a desktop, because the screen was drawn once.
 **Why:** a control that cannot work there is a promise broken at the moment of the press.
 **Applies when:** the environment decides whether the act is possible. Name each such condition in the build spec's render conditions (`references/design-spec.md`).
+
+## A notice is one still line
+
+**Trigger:** a short notice a visitor must not miss: a delivery cut-off, changed or holiday hours, a closure.
+**Pattern:** one line of text that does not move, placed with the fact it changes (beside the hours, under the order button). Two notices are two lines, both shown.
+**Default it corrects:** a ticker or a rotating bar that cycles notices on a timer across the top of the page.
+**Why:** a rotating notice is gone before it is read, and the one a visitor needed may be the one off screen. A still line placed with its fact is read when the fact is.
+**Applies when:** the notice is short and true for everyone. A page-pushing banner's shift is `modern-css` → `reference/layout-shift.md`.
 
 ## Links in a footer or a list of links carry no underline
 

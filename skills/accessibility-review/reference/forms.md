@@ -1,3 +1,4 @@
+<!-- the non-credential autofill line in *Autocomplete and input types* is technique adapted from `vercel-labs/web-interface-guidelines` (main, sha 434b7f91364665f2f733b310ec54809bf8f37937) → `README.md`, MIT © 2025 Vercel Labs. -->
 # Forms
 
 Labels, error wiring, autocomplete, input types and submit behavior. The behavior rules live in `skills/ui-patterns/reference/forms-and-mutations.md`; this file keeps what that one lacks.
@@ -68,6 +69,8 @@ Correct `type` and `inputmode` pick the right mobile keyboard:
 | True numeric quantity | `type="number"` |
 
 Disable spellcheck on emails, codes and usernames: `spellcheck="false"`.
+
+Keep password managers off fields that aren't credentials. A search box, filter or promo-code field never takes a `name` or `id` like `password`, and sets the `autocomplete` token it is, or `off`, so no fill overlay covers it. A recommendation, not a criterion.
 
 Never block paste (no `onPaste` that prevents default, no `autocomplete="off"` on passwords): users paste passwords and one-time codes. A password or code field that blocks paste fails 3.3.8 Accessible Authentication (Minimum); elsewhere it is a recommendation.
 

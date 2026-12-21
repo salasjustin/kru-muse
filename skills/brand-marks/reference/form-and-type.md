@@ -1,3 +1,5 @@
+<!-- *On a web page, the name is live text* is technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `subskills/brand-mark/SKILL.md`, MIT © 2026 Leonxlnx. -->
+
 # Form, wordmarks and lockups
 
 ## Choosing the form
@@ -33,5 +35,6 @@ The product owner's house rule, not the books'. It applies to a symbol only (`SK
 - **Symbol height = the name block**, from the first line's cap top to the last line's baseline: a two-line name gets a two-line-tall symbol, and further lines hang below without the symbol growing (Identify, Library of Congress; Conservation International; National Geographic; Smithsonian; MBTA).
 - **A secondary name is set apart by one contrast** — smaller and lighter, aligned to the name's edge rather than the symbol's (Identify, Merck; Hearst), or the same size in another colour or italic (Identify, Grey; Harvard Maintenance; Smithsonian; National Geographic).
 - **Symbol and wordmark also stand apart.** A lockup too crowded for a space is split, not shrunk (Identify, Mobil; Beehouse).
+- **On a web page, the name is live text.** When the lockup's name is set from a face the page loads, put it in the markup as selectable text and mark the inline symbol beside it `aria-hidden="true"`. A hand-tuned wordmark is an image named with the brand name. A home link that shows only the mark gets an accessible name (`aria-label="Brand home"`). A name drawn into the SVG can't be selected, searched or translated, and a screen reader reads an unnamed mark as nothing.
 - **Ship each colour positive and reversed in a box**, as a set (Identify, Showtime; El Mall).
 - **The app icon** takes the symbol, or its shorthand where the master can't hold at that size (`SKILL.md` §4), and spans most of the safe area in width and height (§3). A wordmark fits the tile only if it stays legible at tile size (Wheeler p. 75), and at the smallest icon sizes it doesn't, so a wordmark-only kit's icon is always the wordmark's non-letter device. When it has none, ask the product owner in your return's open questions: no letter, no invented symbol (house rule). For an initials mark, ask the same way, unless the brief asks for a letter icon.

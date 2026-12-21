@@ -57,6 +57,8 @@ For a pattern this skill doesn't cover, Modern Web Guidance has vanilla HTML/CSS
 ## Defaults that break on real content
 `reference/defensive.md` — CSS that renders right on the content it was written against and breaks on production's — overflow, viewport units, zoom, RTL, colour mixing. Read it when laying out a page, a card grid or a scroller, or when reviewing CSS for overflow.
 
+`reference/layout-shift.md` — the causes of content that moves when the user didn't move it (fonts, images, async data, skeletons, numbers, labels that change, scrollbars, hydration, scroll position, third-party slots), each with its fix. Read it when a page jumps while loading or after a click.
+
 ## Full curated list
 `reference/baseline.md` — the exhaustive CSS feature tables, grouped by capability (selectors · layout · color · units & math · animation · scroll/perf · effects · typography · custom properties), each row carrying its Baseline year (`BL`) and a one-line description. Jump to the category that matches the task; consult it when you need the specific property/selector/function name, not just the judgment above.
 

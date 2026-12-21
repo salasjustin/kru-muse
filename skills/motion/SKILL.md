@@ -5,13 +5,13 @@ user-invocable: false
 ---
 
 <!-- vendored from `jakubkrehel/skills` (main, sha 0a657eaee0c43cbc6ec32ccb92abe9a946c972a6) → `skills/better-motion/`, adapted, with
-     three sections of `emilkowalski/skills` (main, sha 6bf2443) → `skills/emil-design-eng/`: two upstreams, one value set (Emil Kowalski's,
+     three sections of `emilkowalski/skills` (main, sha 82d613b) → `skills/emil-design-eng/`: two upstreams, one value set (Emil Kowalski's,
      as `skills/review-animations/STANDARDS.md` states it).
      Base: `jakubkrehel/skills` → `skills/better-motion/`, MIT © 2026 Jakub Krehel
        (`LICENSE` in this directory, verbatim). SKILL.md and every reference file (`reference/`: `transitions`, `enter-exit`,
        `layout-animation`, `icon-transitions`, `drag`, `performance`, `slow-motion`, `reporting`) come from it, adapted.
        Left upstream: `agents/openai.yaml` (Codex listing metadata).
-     Added: `emilkowalski/skills` (main, sha 6bf2443) → `skills/emil-design-eng/`, MIT (`LICENSE-emilkowalski`, verbatim).
+     Added: `emilkowalski/skills` (main, sha 82d613b; was 6bf2443) → `skills/emil-design-eng/`, MIT (`LICENSE-emilkowalski`, verbatim).
        From it: the frequency table, the easing decision order and curves, the duration table (*Values*), the clip-path recipes
        (`reference/clip-path.md`), the gesture physics (`reference/drag.md` → *Gesture physics*), the performance notes
        (`reference/performance.md` → *Performance notes*) and the Before / After / Why finding shape. Dropped: the course plug
@@ -23,11 +23,18 @@ user-invocable: false
        drag and playful surfaces; a tween everywhere else), stagger, and a control used all day (no animation, not close-only).
        Neither author cites measurements, so the tie went to the set `review-animations`, `improve-animations` and
        `find-animation-opportunities` already review against.
-     - correction the other way: Emil's note that Motion's `x` / `y` / `scale` shorthands skip the GPU is out of date
-       (motion.dev/docs/performance: independent transforms are hardware accelerated, like `transform`); upstream's use of
-       `x` / `y` stays and the note is not carried.
+     - correction the other way: Motion's `x` / `y` / `scale` are hardware accelerated (motion.dev/docs/performance), and
+       Emil's 82d613b note agrees from `motion` 14.2; `reference/performance.md` carries that bound and the main-thread list,
+       and never rewrites `x` / `y` into a `transform` string on 14.2+.
      - sibling routes: `better-accessibility` → `accessibility-review`, `better-ui` → `ui-polish`, `better-layout` → `composition`;
        `better-interface`'s orchestration is dropped from `reference/reporting.md`.
+     - adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f, Apache-2.0), not upstream, so a re-sync keeps them: one authored moment per page
+       (How often it is seen); hover moving a child, content visible at rest, unseen loops pausing and interrupted-gesture
+       cleanup in `reference/transitions.md`, `enter-exit.md`, `performance.md` and `drag.md`.
+     - adapted from `Leonxlnx/taste-skill` (main, sha bada7b7, MIT © 2026 Leonxlnx), no values taken: `reference/scroll.md`, the
+       scroll-reveal guard, one loop in view and the true-pair wipe in `enter-exit.md`, `performance.md` and `clip-path.md`.
+     Also from `emilkowalski/skills` (main, sha 82d613b): `skills/choreograph/` → `reference/choreography.md` +
+       `choreography-recipes.md`, and `skills/gestures/` → `reference/gestures.md`, vendored (their headers list the edits).
      re-sync: re-download the pinned upstream folders (https://github.com/jakubkrehel/skills, https://github.com/emilkowalski/skills),
      diff against this copy, re-apply the adaptations above. -->
 
@@ -56,6 +63,8 @@ The reduced-motion requirement, pause controls and the single-pointer alternativ
 
 Never animate a keyboard-initiated action. A tab's indicator may still travel between tabs. See [transitions.md](reference/transitions.md#high-frequency-motion).
 
+A page gets one authored motion moment at most; the same fade-and-rise on every section is not one. A section held while the page scrolls: [scroll.md](reference/scroll.md).
+
 A menu people open many times a day opens and closes at once. A context menu and a command menu count, and a menu on a settings page does not. Reserve expressive motion for the rare moments.
 
 Every animated state change also leaves a static cue in the form of a color, icon or label. Motion is never the only feedback channel.
@@ -66,14 +75,15 @@ Drive interactive state changes with CSS transitions or a motion library's sprin
 
 ## Duration follows size
 
-Small elements move fast and large ones take longer. UI animations stay under `300ms`:
+Small elements move fast and large ones take longer. UI animations stay under `300ms`, except modals, drawers, sheets and toasts:
 
 | Element | Enter |
 | --- | --- |
 | Button press feedback | `100ms`–`160ms` |
 | Tooltips and small popovers | `125ms`–`200ms` |
 | Dropdowns, menus and selects | `150ms`–`250ms` |
-| Modals, drawers and panels | `200ms`–`500ms`, over `300ms` only for a full-screen surface |
+| Modals, drawers and panels | `200ms`–`500ms`; a small floating drawer stays near `200ms` |
+| Toasts | `400ms` with `ease`, as Sonner does |
 | Marketing and explanatory motion | Can be longer |
 
 An exit runs shorter than its enter, so a dropdown that opens in `250ms` closes in `150ms`. A `180ms` dropdown feels more responsive than a `400ms` one.
@@ -82,7 +92,7 @@ An exit runs shorter than its enter, so a dropdown that opens in `250ms` closes 
 
 | The element | Easing |
 | --- | --- |
-| Enters or exits | `ease-out` |
+| Enters or exits | `ease-out`, except a toast, which takes `ease` |
 | Moves or morphs on screen | `ease-in-out` |
 | A hover or color change | `ease` |
 | Constant motion such as a marquee, a progress bar or a spinner | `linear` |
@@ -133,7 +143,7 @@ A pressed button scales to `0.97` over `160ms` with `ease-out`, and a disabled o
 
 ## Stagger infrequent entrances by 30ms to 80ms
 
-Where sequence communicates hierarchy in a staged entrance, split the content into semantic chunks such as title, description and actions. Stagger them `30ms` to `80ms` apart, each entering with opacity, `4px` of blur and `12px` of `translateY` over `250ms` with `ease-out`. Longer delays make the interface feel slow. Never stagger routine interactions, and never block interaction while a stagger plays. See [enter-exit.md](reference/enter-exit.md).
+Where sequence communicates hierarchy in a staged entrance, split the content into semantic chunks such as title, description and actions. Stagger them `30ms` to `80ms` apart, each entering with opacity, `4px` of blur and `12px` of `translateY` over `250ms` with `ease-out`. Longer delays make the interface feel slow. Never stagger routine interactions, and never block interaction while a stagger plays. See [enter-exit.md](reference/enter-exit.md). Where several elements move on one event, give each a role, animate one entrance per container and vary the delays; see [choreography.md](reference/choreography.md).
 
 ## Exits are shorter and smaller than enters
 
@@ -179,11 +189,11 @@ A row that snaps open and closed sets `dragMomentum={false}`, so it lands on a s
 
 A dismissal that is not a snap, such as a toast or a drawer, commits on velocity as well as distance. Past an edge the element slows with friction and never hits a wall, a drag captures the pointer, and a second finger is ignored once a drag has begun. The recipes are in [drag.md](reference/drag.md#gesture-physics).
 
-Prefer Motion's gesture props over hand-wired pointer events. `whileTap` also fires on the Enter key, and `whileHover` ignores touch. The table is in [drag.md](reference/drag.md#gesture-props).
+Prefer Motion's gesture props over hand-wired pointer events. `whileTap` also fires on the Enter key, and `whileHover` ignores touch. The table is in [drag.md](reference/drag.md#gesture-props). While the finger is down the element tracks it 1:1, with no spring or transition; on release a spring seeded with the gesture's velocity finishes it. Sheets, linked values, holds and the touch checklist are in [gestures.md](reference/gestures.md).
 
 ## Reveal with clip-path
 
-`clip-path: inset()` reveals, wipes and fills without moving the element, so it animates on the compositor and needs no extra DOM. It carries a tab bar's color change, a hold-to-confirm fill, an image reveal on scroll and a comparison slider. The recipes are in [clip-path.md](reference/clip-path.md).
+`clip-path: inset()` reveals, wipes and fills without moving the element, so it needs no layout and no extra DOM. It carries a tab bar's color change, a hold-to-confirm fill, an image reveal on scroll and a comparison slider. The recipes are in [clip-path.md](reference/clip-path.md).
 
 ## Gate motion behind the reduced-motion preference
 
@@ -216,7 +226,7 @@ Speed hides flaws. Replay every animation you built or changed at a tenth of its
 | `transition-all` or `transition: all` | Name the changing properties |
 | `animation:` set on `:hover`, `.open` or another toggled class | A transition on the same properties |
 | `ease-in` on a UI element | `ease-out`, or `ease-in-out` for on-screen movement |
-| A duration over `300ms` on a UI element | `150ms`–`250ms` |
+| A duration over `300ms` on a UI element other than a modal, drawer, sheet or toast | `150ms`–`250ms` |
 | `active:scale-90`, `scale-95` or `whileTap` below `0.95`, in a project with no single press value | `0.97` |
 | `:active` scale with no `:disabled` exclusion | `:not(:disabled):active`, or `enabled:active:` on an element that is never a link |
 | An animation on a keyboard action, or on a menu opened all day | Remove it |
@@ -226,7 +236,7 @@ Speed hides flaws. Replay every animation you built or changed at a tenth of its
 | A modal or panel entering from a `scale` below `0.97` | `0.97` |
 | A popup anchored to a trigger with no `transform-origin`, or `origin-center` | The library's origin variable |
 | An exit with the same duration and distance as its enter | `150ms` and a fixed `12px` |
-| A stagger over `80ms` between items, or none on a staged entrance | `30ms`–`80ms` |
+| A stagger over `80ms` between product-UI items, or none on a staged entrance | `30ms`–`80ms` |
 | `opacity: 0` in a base rule that only an `animation` reveals | Hidden state in the `from` keyframe, `animation-fill-mode: both` |
 | `translate`, `filter`, `motion.*`, `m.*` or an entrance or exit `scale` with no `prefers-reduced-motion`, `motion-safe:`, `MotionConfig` or global guard | Gate it and cross-fade opacity under reduced motion |
 | A `motion.*` or `m.*` element whose only guard is a stylesheet reset | `MotionConfig reducedMotion="user"` |

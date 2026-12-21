@@ -4,6 +4,7 @@ description: Landing page structure — which sections a marketing page gets, in
 user-invocable: false
 ---
 
+<!-- the working-form hero action is technique adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0. The join test in step 3 is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/story.md`, MIT © 2026 Leonxlnx. -->
 # landing-page — which structure the page gets, and what earns a place on it
 
 `${CLAUDE_PLUGIN_ROOT}/skills/copywriting/references/copy-frameworks.md` holds eighteen section types and five page templates. It is a menu. Nothing in it says which template this page takes, which sections earn a place, or what order they go in — so a deck assembled off a template is complete and arbitrary: every section renders, and none of them had to be there.
@@ -48,6 +49,7 @@ A page is a chain of assertions, and a claim lands only if the claims it depends
 1. List the claims the CTA needs accepted, in dependency order — *this problem costs me something* → *it is solvable* → *solvable this way* → *by this product* → *for someone like me* → *at acceptable risk*. Drop the links this visitor already grants (step 1 told you which).
 2. Against each claim, name the objection that blocks it and the **one** piece of evidence that clears it.
 3. That ordering is the section order. A claim with no dependants and no objection is not a section.
+4. **The join test.** Read the headings alone, in order; a plain label heading is read as the claim line under it. Between each pair one word must fit: *so*, *but*, *then*, *which means*. Where only *and* fits, the two are a list, not an argument: reorder, merge, or give the second a reason to follow the first.
 
 **The proof sits in the section that asserts the claim**, not in a proof block elsewhere on the page. A logo bar at position 2 backs no claim — nothing has been asserted yet — and a testimonial three sections downstream of the benefit it evidences arrives after the reader already decided. `cro` → *5. Trust Signals and Social Proof* carries the types and the one-clause placement rule; this is the rule underneath it.
 
@@ -68,13 +70,15 @@ What moves the budget:
 - **risk carried by the buyer** — irreversible, public, or touching their customers' data. Raises length *and* moves risk reversal up the page, out of the final CTA section.
 - **traffic temperature** — a most-aware visitor on a free, reversible action needs hero, one proof, CTA; every further section is pure labor. Cold traffic pays for the whole chain.
 
+Where the action is something the visitor can start on the page (a route-and-dates search, open appointment slots, an add-to-cart), the hero carries that action in its working form, not a link to a later page that has it. A visitor who arrived to do that thing spends nothing to begin.
+
 Where price and risk are unknown, they are given facts that did not arrive: name them as gaps and write to the shortest defensible budget rather than padding against the uncertainty.
 
 ### 5. Return the deck
 
 The output is a **SECTION deck**: an ordered, closed set of sections, each carrying its id, its job, the claim it asserts, the proof attached to that claim, the verbatim copy, and its CTA where it has one. Shape, field meanings, gap format and a worked example: `reference/section-contract.md`.
 
-**Done when** every claim in the chain has a section, every section has one claim, every claim carries its proof or a named gap, and the section count matches the budget the price, risk and temperature set.
+**Done when** every claim in the chain has a section, every section has one claim, every claim carries its proof or a named gap, the headings pass the join test, and the section count matches the budget the price, risk and temperature set.
 
 ## What the deck leaves out
 

@@ -1,3 +1,4 @@
+<!-- *Clean up an interrupted drag* is adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0; the rest of this file is credited in `../SKILL.md`'s header. -->
 # Drag and gestures
 
 Recipes for a drag that snaps, actions revealed by distance, the physics of a gesture and Motion's gesture props. The single-pointer alternative every drag needs belongs to `accessibility-review`.
@@ -109,6 +110,8 @@ if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
 **Damp at a boundary.** Where the user drags past the natural edge, such as a drawer pulled up when it is already at the top, move the element less the further they go. Real things slow down before they stop. Allow the over-drag with rising friction and never put an invisible wall there. `dragElastic` does this for a Motion drag.
 
 **Capture the pointer.** Once a drag starts, set the element to capture all pointer events, so the drag continues when the pointer leaves the element's bounds.
+
+**Clean up an interrupted drag.** On `pointercancel`, `lostpointercapture` or a window `blur`, clear the drag state and release capture, so the next drag works without a reload.
 
 **Ignore a second touch.** After a drag begins, ignore additional touch points. Without this, switching fingers mid-drag makes the element jump to the new position.
 

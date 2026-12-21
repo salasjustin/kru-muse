@@ -1,3 +1,4 @@
+<!-- the SVG `<g>` and scale-a-wrapper notes in *Performance notes* are technique adapted from `vercel-labs/web-interface-guidelines` (main, sha 434b7f91364665f2f733b310ec54809bf8f37937) → `README.md`, MIT © 2025 Vercel Labs. The unseen-loop note is adapted from `pbakaus/impeccable` (sha ba1ff6f, Apache-2.0); its one-loop-in-view sentence from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/interactions.md`, `references/motion.md`, MIT © 2026 Leonxlnx. -->
 # Performance
 
 Recipes for transition specificity, compositing hints, performance notes and loading Motion in parts.
@@ -69,7 +70,9 @@ The same promotion can also move the element by `1px`–`2px` on the first or la
 
 **Animate `transform` and `opacity`.** They skip layout and paint and run on the compositor. Animating `padding`, `margin`, `height` or `width` triggers all three rendering steps. Measured height is the one exception worth making.
 
-**Motion's `x`, `y` and `scale` are fine.** Motion's performance docs state that independent transforms are hardware accelerated, like animating `transform` directly, and that Motion runs on WAAPI where an animation is eligible. Write `animate={{ x: 100 }}` and never rewrite it into a `transform` string for speed. See [motion.dev/docs/performance](https://motion.dev/docs/performance).
+**Motion's `x`, `y` and `scale` are fine from `motion` 14.2.** Motion's performance docs state that independent transforms are hardware accelerated, like animating `transform` directly, and that Motion runs on WAAPI where an animation is eligible. From 14.2 that holds for `x`, `y`, `scale` and `rotate` on HTML elements, so write `animate={{ x: 100 }}` and never rewrite it into a `transform` string for speed. Before 14.2 they run on `requestAnimationFrame` on the main thread and drop frames under load: upgrade, or use the full `transform` string. See [motion.dev/docs/performance](https://motion.dev/docs/performance).
+
+**Some Motion animations stay on the main thread in every version:** layout animations (`layout`, `layoutId`), animations with `onUpdate` or `transformTemplate`, inertia (drag momentum), and values driven every frame by a motion value (drag, `useTransform`).
 
 **A CSS variable on a parent recalculates every child.** Changing a custom property on a container makes the browser recalculate styles for all its descendants. In a drawer with many items, updating `--swipe-amount` on the container is expensive. Set `transform` on the element that moves.
 
@@ -81,7 +84,7 @@ element.style.setProperty('--swipe-amount', `${distance}px`);
 element.style.transform = `translateY(${distance}px)`;
 ```
 
-**CSS beats JS while the main thread is busy.** A CSS animation runs off the main thread, so it stays smooth while the page loads, runs scripts or paints. An animation driven from JavaScript on every frame drops frames then. Use CSS for predetermined motion, and JavaScript or a spring for motion that is dynamic or interruptible. A shared layout animation on a tab bar that drops frames during page loads is a case for a CSS transition.
+**CSS beats JS while the main thread is busy.** A CSS animation of `transform` and `opacity` runs on the compositor, off the main thread, so it stays smooth while the page loads, runs scripts or paints. An animation driven from `requestAnimationFrame` on every frame, a Motion layout animation included, drops frames then. Use CSS for predetermined motion, and JavaScript or a spring for motion that is dynamic or interruptible. A shared layout animation on a tab bar that drops frames during page loads is a case for a CSS transition.
 
 **WAAPI is CSS performance with JavaScript control.** `element.animate()` is hardware accelerated, interruptible and needs no library:
 
@@ -93,7 +96,13 @@ element.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)'
 });
 ```
 
+**A loop nobody sees stops.** Pause a nonessential loop when it leaves the viewport (`IntersectionObserver`) or the tab is hidden (`visibilitychange`); otherwise it burns battery and main-thread time for nothing. Of the loops in view, one plays; the rest wait for the reader to press play, since two moving pictures split attention and neither gets read. A loop plays inside the frame it explains, with its pause control in that frame's corner.
+
 **Keep blur under `20px`.** A heavy blur is expensive, most of all in Safari.
+
+**Rotate or scale part of an SVG through a `<g>`.** Put the transform on a `<g>` wrapper with `transform-box: fill-box; transform-origin: center`. Without it the origin is the SVG viewport's corner, so a spinning icon orbits instead of spinning.
+
+**Scale a wrapper, not the text.** Scaling a text node mid-animation changes its anti-aliasing, so the glyphs shimmer or go soft. Animate a wrapper around the text; if it still shimmers, give that wrapper `will-change: transform` for the duration only.
 
 ## Lazy Motion
 

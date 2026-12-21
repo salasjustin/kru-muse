@@ -1,3 +1,4 @@
+<!-- the `theme-color` paragraph in *Choosing the switching mechanism* is technique adapted from `vercel-labs/web-interface-guidelines` (main, sha 434b7f91364665f2f733b310ec54809bf8f37937) → `README.md`, MIT © 2025 Vercel Labs. -->
 # Palette generation
 
 Producing the values once the structure is decided. For which ramps to build and what each step is for, see [palette-structure.md](palette-structure.md).
@@ -106,3 +107,5 @@ Use one mechanism throughout:
 ```
 
 A media query setting some tokens and a class setting others gives a half-themed interface the moment a user overrides their system preference.
+
+`<meta name="theme-color">` takes the page's background colour, one tag per `media="(prefers-color-scheme: …)"` when there is a dark theme, so the phone's address bar continues the page instead of framing it in another colour. With a theme toggle, the script that sets the class rewrites the single `theme-color` tag's `content` too.

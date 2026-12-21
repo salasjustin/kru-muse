@@ -19,6 +19,8 @@ disable-model-invocation: true
      - kept from the earlier copy: measured evidence through `local-browser`, static audits marking rendered
        criteria not verified, the tracker wiring through `TRACKER.md`, and the builders carrying `ark-ui`.
      - `reference/reporting.md` is the Output template, which the `accessibility-reviewer` seat copies verbatim.
+     - two upstream additions from sha 2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a are carried ahead of a full re-sync: `outline-hidden`
+       in the ring-removal row and the scroll-container row, here and in `reference/focus-and-keyboard.md`.
      re-sync: re-download the pinned folder from https://github.com/jakubkrehel/skills, diff against this copy, re-apply the adaptations above. -->
 
 # Accessibility review
@@ -121,10 +123,12 @@ Text must survive 200% resize (1.4.4), and the page must reflow at 320px width w
 
 | Pattern | Fix |
 | --- | --- |
-| `outline: none` or `outline-none` with no `focus-visible` replacement nearby | Restore the browser ring or add the design's focus token |
+| `outline: none`, `outline-none` or `outline-hidden` with no `focus-visible` replacement nearby | Restore the browser ring or add the design's focus token |
 | `<div onClick` or `<span onClick` | Use `<button>`, or `<a href>` when it navigates |
 | `role="button"` or `role="tab"` with no `onKeyDown` | Use the native element, or implement the APG key map |
 | `tabIndex={1}` or any positive `tabindex` | Fix the DOM order and use `0` |
+| A container that scrolls (`overflow`, `overflow-x` or `overflow-y` set to `auto` or `scroll`, and its content overflows) with no focusable child | `tabindex="0"`, `role="region"` and an accessible name (2.1.1) |
+| A press-and-hold action (`:active` fill, a `pointerdown` timer) with no other path | Give it a path with no hold: one press of Space or Enter, or one screen-reader click, opens a confirm step. A held key is itself a timing requirement (2.1.1) |
 | `disabled={!isValid}` on a submit button (a recommendation, never `HIGH`) | Keep it enabled and validate on submit |
 | `{msg && <div role="status">`, region mounted with its text | Render the empty region first and update its text |
 | `aria-live="assertive"` on a success toast | `role="status"` |

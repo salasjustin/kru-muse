@@ -1,3 +1,4 @@
+<!-- the zig-zag line in *Who reads it* is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/gate.md` and `references/layouts.md`, MIT © 2026 Leonxlnx. -->
 # section-contract — the deck two agents mount
 
 The output shape of `SKILL.md` → *5. Return the deck*.
@@ -6,6 +7,8 @@ The output shape of `SKILL.md` → *5. Return the deck*.
 
 - **the designer** (standalone session, not the engineering lead) draws mockups around these strings. It needs the real copy, at real length, in final order — a wireframe drawn around lorem sizes to a different page.
 - **the UI builder** mounts the strings verbatim into components.
+
+The deck's order is not a layout. Three or more sections in a row drawn as text beside a picture, swapping sides, is the template zig-zag; the designer changes a section's form before the third (a full-width picture, a list, a quote, a change in width).
 
 Neither consumer reads for taste — the designer may be a person, but the deck is machine input. The deck therefore carries no rationale, no annotations and no alternatives — `copywriting` → *Output Format* produces those for a person, and they belong in the return's prose, outside the deck. Two headline options in a deck is a decision handed to an agent that has no basis to make it.
 

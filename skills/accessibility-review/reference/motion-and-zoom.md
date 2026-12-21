@@ -1,3 +1,4 @@
+<!-- the *Scrolling stays the reader's* bullet is technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/motion.md`, MIT © 2026 Leonxlnx. -->
 # Motion and zoom
 
 `prefers-reduced-motion`, timed UI, zoom and reflow.
@@ -13,7 +14,7 @@ Wrap animations in `@media (prefers-reduced-motion: no-preference)`, so users wh
 }
 @media (prefers-reduced-motion: no-preference) {
   .card {
-    transition: transform 200ms ease-out;
+    transition: transform 200ms var(--ease-out);
   }
 }
 ```
@@ -39,6 +40,10 @@ Reduced motion targets vestibular triggers, not feedback.
 - **Explicit dismissal over timers.** Auto-dismissal suits low-stakes confirmations and nothing else. A toast carrying an action or an error stays until dismissed.
 - **Pause on attention.** Where a toast must time out, give it at least 5 seconds, and pause the timer while it is hovered or focused.
 - **Never put critical information only in a timed element.** A vanished toast with the only link to an undo action is data loss on a schedule.
+
+## Scrolling
+
+- **Scrolling stays the reader's.** A page never captures the wheel, touch or scroll keys to step a stage or snap between sections. Scroll-jacking that swallows the scroll keys so content can't be reached fails 2.1.1; otherwise it is a recommendation, since it still breaks find-in-page and magnifier panning. A held stage falls back to stacked sections under reduced motion (`motion` → `reference/scroll.md`).
 
 ## Zoom and reflow
 

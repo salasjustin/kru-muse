@@ -12,7 +12,10 @@ metadata:
      that ships in the build, NOT channels/campaigns. Kept verbatim; cross-skill mentions (marketing-psychology/
      ab-testing) point at unvendored marketing skills and degrade gracefully.
      re-sync: re-download SKILL.md + references/* from the raw source.
-     description trimmed locally — keep on re-sync. -->
+     description trimmed locally — keep on re-sync.
+     Local additions, keep on re-sync: the zeugma check, *Page-Level Checks* and *Cold Read and Sameness*
+     are adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/writing.md`,
+     `references/copy.md`, `references/copy-moves.md` and `references/copy-voice.md`, MIT © 2026 Leonxlnx. -->
 
 # Copy Editing
 
@@ -49,6 +52,7 @@ Edit copy through seven sequential passes, each focusing on one dimension. After
 - Jargon or insider language
 - Ambiguous statements
 - Missing context
+- One verb serving two objects it doesn't fit ("We roast beans and your expectations"): check the verb against each object alone
 
 **Common clarity killers:**
 - Sentences trying to say too much
@@ -369,6 +373,12 @@ Use these for faster reviews when a full seven-sweep process isn't needed.
 - Logical flow between paragraphs
 - White space for scannability
 
+### Page-Level Checks
+
+- **Headings read alone.** Read every heading in order with nothing else. They should make the argument (the join test in `landing-page`); a plain label heading is read as the claim line under it. Two headings never share a key phrase, neighbours never share a noun, and they don't all have one shape.
+- **One wording per fact.** An opening time, a price or an address has one value and one wording everywhere it repeats. Two wordings read as two facts, and one of them goes stale.
+- **Superlatives are attributed or proved.** "Best" or "favorite" only in a named source's words, quoted as written, or narrow and proved by the line beside it.
+
 ### AI-Tell Check
 
 Run this on every edit, after the sweeps. A reader who spots an AI tell tends to doubt the claims around it. The shape of a sentence gives it away more than any word does.
@@ -391,7 +401,14 @@ Run this on every edit, after the sweeps. A reader who spots an AI tell tends to
 
 **Leave these alone:** FAQ questions, a single "No card required" by the CTA, a list of three when there really are three features, and a clause after a comma that adds a new fact ("Imports run nightly, keeping your existing IDs").
 
-For the full blacklist with examples, use the **copywriting** skill's AI-tells reference.
+For the full blacklist with examples, use the **copywriting** skill's AI-tells reference. After the fixes, check its *Over-Correction* table for the habit that replaced each tell.
+
+### Cold Read and Sameness
+
+The writer can't see their own tics, so end with a reader who has none of the context.
+
+- **Cold read.** Give a fresh reader (a subagent when you have one) only the page's text, no brief, and ask: what is this, who is it for, why this over the alternative, what does it cost, what would make you hesitate, and which three lines sound like any website. Without one, answer the six yourself from the hero and headings alone. Fix what it finds.
+- **Sameness.** When one session wrote several pages, read their first headings side by side. A shared cadence or joke is a tic: break it.
 
 ---
 

@@ -1,3 +1,5 @@
+<!-- *At 16 px* is technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `subskills/brand-mark/SKILL.md`, MIT © 2026 Leonxlnx. -->
+
 # The construction board
 
 One board per kit that shows how the master is built. A wordmark-only kit, or initials set from a face, skips the board and its checks, and the return says why in one line.
@@ -32,6 +34,11 @@ Measure the master against the system in `SKILL.md` §3.
 
 ## Prove it
 Render the board to PNG and read it. Check that nothing runs off the board, that arcs sit on the logo's edges (on the stroke centre-lines, in a line-built mark), that the tiers are distinct, that every label is legible and clear of the mark, and that the logo still leads. Fix what you find and render once more. The board lands beside the master as `brand/construction.svg` + `.png`.
+
+## At 16 px
+Every symbol, new or kept, is rendered at 16 CSS px on a light and a dark ground before the return, whether or not the kit gets a board.
+- **The opening that identifies the mark keeps about 2 px clear at 16 px.** Measure a diagonal cut across its sides, at right angles to them, not along the horizontal, which overstates the gap. Below that, antialiasing fills the opening and the mark closes into a blob at favicon size. Widen it as an optical correction (`SKILL.md` §3), named in the return, when the change stays small; an opening that needs more is a rebuild on another step of the series.
+- **A part that shrinks to a lone dot at 16 px goes**, under *One silhouette* in `SKILL.md` §3.
 
 ## Return
 List the base radius r in the master's units, then every circle with its radius as r·φⁿ or the Fibonacci unit and its centre (for a kept mark with no r, the measured radius). Then list each named corner with the two circles or edges that meet there, each finding that remains from *Check the system*, and each optical correction by name and size.

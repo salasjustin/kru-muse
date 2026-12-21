@@ -1,5 +1,7 @@
 <!-- the entries from *Order on the page is order in the source* to *Room for translated text* are technique adapted from `jakubkrehel/skills` (main, sha 0a657eaee0c43cbc6ec32ccb92abe9a946c972a6) → `skills/better-layout/`, MIT © 2026 Jakub Krehel.
-     Left out: the adaptivity half (`modern-css` → `reference/defensive.md` has it), and the grouping, shared-edge and logical-property recipes this file already holds. -->
+     Left out: the adaptivity half (`modern-css` → `reference/defensive.md` has it), and the grouping, shared-edge and logical-property recipes this file already holds.
+     The container inner-padding and viewport-edge values are adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f) → its anti-pattern registry, Apache-2.0.
+     *The first screen ends on a clean cut* is technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → `references/layout-v4.md` and `CHANGELOG.md`, MIT © 2026 Leonxlnx. -->
 
 # Layout
 
@@ -36,7 +38,7 @@
 ## A container matches the group it contains
 
 **Default it corrects:** a card drawn around a layout slot rather than a unit of meaning — related items split across two cards, or unrelated ones sharing one because they happened to sit side by side.
-**Check:** each surface on the artboard maps to one node of the pass's tree.
+**Check:** each surface on the artboard maps to one node of the pass's tree. Text inside a bordered or filled container keeps at least one step of the space ladder from its edge (where the system sets none, 8px minimum, 12–16px as the norm), or the edge collides with the glyphs.
 
 ## An element takes the width its content needs
 
@@ -71,7 +73,13 @@
 
 **Default it corrects:** a header on one inset and the page on another (40px against 20px), a section nudged to one side, a bleed that drags the margin with it.
 **Rule:** the left and right margins match at every width, and the navigation shares them with the content. On 97 recent Awwwards Sites of the Day the two sides agree to a few pixels, and no strong page sits off-centre (taste-skill v2.1's study). A bleed is deliberate and starts from a margin: a row running off the right edge begins on the left one. Asymmetry lives inside the frame: an off-centre anchor line on symmetric margins.
-**Check:** at every artboard width, the left and right content edges of the nav and of every section measure equal.
+**Check:** at every artboard width, the left and right content edges of the nav and of every section measure equal, and body text keeps the page margin token from the viewport edge (with none, at least 16px; 12px at 480px and under), or in a centred block with a `max-width`.
+
+## The first screen ends on a clean cut
+
+**Default it corrects:** a hero sized without checking where the viewport ends, so the next section's heading or button shows half-cut, or the fold slices through a card or a control; a half-cut heading reads as broken.
+**Rule:** the first screen's bottom edge falls in a gap, through a picture, or through a peek the design chose; never through a heading, a line of text, a control or a card by accident. On a short phone, the hero's main action is on the first screen, since that action is what the screen is for.
+**Check:** at every artboard width, and on a short phone such as 375×667, look at what the bottom edge crosses.
 
 ## Empty space is closed by something, or it is a hole
 

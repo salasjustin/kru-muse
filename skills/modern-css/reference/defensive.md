@@ -1,3 +1,4 @@
+<!-- the *rubber-band*, *touch-action* and *native select* entries are technique adapted from `vercel-labs/web-interface-guidelines` (main, sha 434b7f91364665f2f733b310ec54809bf8f37937) → `README.md`, MIT © 2025 Vercel Labs. Re-sync: compare the README at a newer sha and adapt only new rules. The *overlay escapes a clipping ancestor* entry, the product-screen line on fluid type and the two RTL exceptions are adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f) → `plugin/skills/impeccable/reference/`, Apache-2.0. The *fixed-size child in a flex row* and *sideways scroll* entries are adapted from `jakubkrehel/skills` (main, sha 2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a) → `skills/better-layout/` and `skills/viewport-audit/`, MIT © 2026 Jakub Krehel. -->
 # Defensive CSS
 
 CSS that renders right on the content it was written against and breaks on what production sends: a long name, a phone, 200% zoom, an RTL locale. Each entry names the default that breaks, then the fix. Every fix runs in all four engines with no fallback; the newer replacements, each with its fallback, are in `SKILL.md` → *What this replaces*.
@@ -6,6 +7,9 @@ CSS that renders right on the content it was written against and breaks on what 
 
 **A flex or grid child shrinks below its content only when told to.**
 Default it corrects: a child holding a long word, a `<pre>` or a table that won't shrink, pushing the row past the viewport. Fix: `min-width: 0` on the child — `min-width: auto` is the default that causes it. The same on the block axis: a column's middle wrapper that must scroll takes `min-block-size: 0`.
+
+**A fixed-size child in a flex row says it never shrinks.**
+Default it corrects: an icon, avatar, checkbox or icon button left at `flex-shrink: 1`, so a tight row squashes a circle into a capsule and a glyph into a sliver. Fix: `flex-shrink: 0` on the flex item itself (the wrapper, where there is one), and `min-width: 0` on the text beside it, which is the child that gives way. Detect: a `border-radius: 50%`, `rounded-full` or `<svg>` flex child with no `flex-shrink: 0` / `shrink-0`.
 
 **An auto-fit track's minimum is capped at the container.**
 Default it corrects: `repeat(auto-fit, minmax(16rem, 1fr))`, which overflows any container narrower than 16rem. Fix: `minmax(min(100%, 16rem), 1fr)`.
@@ -27,8 +31,17 @@ Default it corrects: `container-type: inline-size` on a shrink-to-fit element (a
 **Cutting off overflow is `overflow: clip`.**
 Default it corrects: `overflow: hidden`, which makes a scroll container — a `position: sticky` descendant stops sticking, and focus moving into hidden content scrolls it into view. Fix: `clip`. `hidden` stays where a script scrolls the box.
 
+**Sideways scroll is fixed at the element that forces it.**
+Default it corrects: `overflow-x: hidden` on the root or a page wrapper, which cuts off content that used to be reachable by scrolling, and the same cover-up by `display: none` on what doesn't fit, smaller text, or `zoom` / `transform: scale()`. Fix: find the deepest element that forces the width (remove children until `document.documentElement.scrollWidth === clientWidth`) and repair its constraint. On a root that already hides overflow, compare that root's own `scrollWidth` with its `clientWidth` to find what it hides.
+
+**An overlay escapes a clipping ancestor.**
+Default it corrects: a dropdown, tooltip or menu rendered inside an `overflow: hidden`, `auto` or `clip` box, cut off at its edge. Fix: render it in the top layer (`popover`, `<dialog>`), or through a portal with `position: fixed`.
+
 **An inner scroller contains its own overscroll.**
 Default it corrects: a dialog body, drawer or carousel whose scroll, once it hits the end, scrolls the page behind it. Fix: `overscroll-behavior: contain` on the inner scroller.
+
+**Removing the page's rubber-band is scoped to a fine pointer.**
+Default it corrects: `html { overscroll-behavior: none }` for every device, which also kills pull-to-refresh and swipe-back on touch. Fix: wrap it in `@media (pointer: fine)`, and test a touch laptop before shipping it. On a desktop it still disables trackpad swipe navigation; use `overscroll-behavior-y` where only the vertical bounce should go.
 
 **A sticky header sets the page's scroll padding.**
 Default it corrects: anchor links and keyboard focus landing under the header, which fails WCAG 2.4.11 (Focus Not Obscured). Fix: `html { scroll-padding-block-start: <header height> }`, from the same token the header's height uses.
@@ -41,6 +54,9 @@ Default it corrects: `100vh` on a phone, which is the height with the browser to
 **An edge-to-edge page pads by the safe area.**
 Default it corrects: a fixed bottom bar under the home indicator, or a header under the notch, once the viewport meta carries `viewport-fit=cover`. Fix: `padding-block-end: max(var(--space), env(safe-area-inset-bottom, 0px))`, and the same at the top.
 
+**A control pressed in quick succession sets `touch-action: manipulation`.**
+Default it corrects: a stepper, +/− pair or keypad where iOS reads two fast taps as a double-tap zoom. Fix: `touch-action: manipulation` on the control. Pinch-zoom still works, which is why it is this value and not `none`.
+
 ## Text
 
 **User-supplied text breaks anywhere.**
@@ -50,10 +66,10 @@ Default it corrects: a URL, email or long name blowing a card's width. `overflow
 Default it corrects: a 14px input that iOS Safari zooms into on focus, leaving the page zoomed. Fix: `font-size: max(16px, 1rem)` on `input`, `select`, `textarea`.
 
 **Fluid type is `rem` plus `vw`, and its max is at most 2.5× its min.**
-Default it corrects: `font-size: 4vw`, or a clamp whose middle term is `vw` alone — viewport units ignore browser zoom, failing WCAG 1.4.4 (Resize Text). Fix: `clamp(min, Xrem + Yvw, max)` with bounds in rem. The slope is (max − min) / (wide − narrow): `Yvw` is slope × 100, `Xrem` is min − slope × narrow. Past 2.5× apart, zoom can't reach 200%.
+Default it corrects: `font-size: 4vw`, or a clamp whose middle term is `vw` alone — viewport units ignore browser zoom, failing WCAG 1.4.4 (Resize Text). Fix: `clamp(min, Xrem + Yvw, max)` with bounds in rem. The slope is (max − min) / (wide − narrow): `Yvw` is slope × 100, `Xrem` is min − slope × narrow. Past 2.5× apart, zoom can't reach 200%. Fluid type is for marketing and display text; a dense product screen keeps fixed rem steps and responds by reflowing, so its type doesn't shift with the window.
 
 **A shipped RTL locale means logical sides.**
-Default it corrects: `padding-left`, `margin-right`, `left: 0`, `text-align: left`, all of which stay on the wrong side when `dir="rtl"`. Fix: `padding-inline-start`, `margin-inline-end`, `inset-inline-start`, `text-align: start`. Applies when the product ships an RTL locale; otherwise follow the repo.
+Default it corrects: `padding-left`, `margin-right`, `left: 0`, `text-align: left`, all of which stay on the wrong side when `dir="rtl"`. Fix: `padding-inline-start`, `margin-inline-end`, `inset-inline-start`, `text-align: start`. Applies when the product ships an RTL locale; otherwise follow the repo. Two exceptions: `left: 50%; transform: translateX(-50%)` centring is direction-agnostic and breaks if converted, and direction comes from `dir`, never from `lang` alone.
 
 ## Colour and theme
 
@@ -65,3 +81,6 @@ Default it corrects: `color-mix(in oklch, <lab colour> N%, transparent)` on a se
 
 **A theme toggle sets `color-scheme`, never the tokens.**
 Default it corrects: every `light-dark()` token restated under `[data-theme="dark"]`, which is a second palette to drift. Fix: `:root[data-theme="dark"] { color-scheme: dark }` (and `light`); every `light-dark()` value flips with it.
+
+**A native `<select>` sets both its background and its text colour.**
+Default it corrects: a `<select>` that sets one of the two. In Windows dark mode the option list inherits the other from the system, and the options turn unreadable. Fix: set `background-color` and `color` together on `select`.

@@ -1,3 +1,6 @@
+<!-- the *one input focuses it on desktop only* and *idempotency key* entries are technique adapted from `vercel-labs/web-interface-guidelines` (main, sha 434b7f91364665f2f733b310ec54809bf8f37937) → `README.md`, MIT © 2025 Vercel Labs. -->
+<!-- the stacked labels that hold the control's width are technique adapted from `jakubkrehel/make-interfaces-feel-better` (main, sha 2a1d3affe5ba207b68e084feef52b3254e9f7485) → `feedback.md`, MIT © 2026 Jakub Krehel. -->
+<!-- *A count the person knows is a number field* and *A sticky action bar on a phone* are technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/interactions.md`, `sections.md` and `system.md`, MIT © 2026 Leonxlnx. -->
 # Forms and mutations
 
 Every entry here is the behavior the stack has to produce; the API that produces it lives in the framework seat's own prompt.
@@ -19,6 +22,22 @@ Every entry here is the behavior the stack has to produce; the API that produces
 **Why:** the first invalid field is often several screens above the button that was just pressed, so from where the user is standing the page looks unchanged and the submit looks broken. One focus move does three jobs at once: it scrolls the field into view, it announces the error to a screen reader, and it puts the caret in the control that has to be edited. A summary at the top of the form supplements this; it doesn't replace it, because a summary still leaves the user to find the field.
 **Applies when:** every validated form. On a server round trip the error map comes back with the render, and the focus move is the component's to make.
 
+## A screen whose job is one input focuses it on desktop only
+
+**Trigger:** a screen built around a single field — search, a one-field create, a command palette.
+**Pattern:** autofocus that field when the pointer is fine (`matchMedia('(pointer: fine)')`); on touch, leave focus alone. A form that is one part of a larger page never autofocuses.
+**Default it corrects:** `autofocus` everywhere, which on a phone opens the keyboard and shifts the layout before the reader has seen the screen; or no focus on desktop, where the reader must click into the only thing the screen is for.
+**Why:** on desktop the focused field saves a click and costs nothing; on touch the keyboard covers half the screen the reader came to look at.
+**Applies when:** the screen has one obvious first input. A dialog's initial focus is `accessibility-review`'s (*Focus trapping and restoration*).
+
+## A create or pay submit carries an idempotency key
+
+**Trigger:** a form whose submit creates something or moves money.
+**Pattern:** generate one idempotency key when the form instance mounts, send it with the submit, and reuse it on every retry of that instance; the server answers a repeat with the first result.
+**Default it corrects:** relying on the held button alone, so a double press before the hold lands, a "Try again" after a timeout that had in fact succeeded, or a resent request writes twice.
+**Why:** the client can't know whether a timed-out request reached the server; only a key the server recognises makes the retry safe.
+**Applies when:** the write is not naturally idempotent. The server side is `api-design` → `reference/writes.md`.
+
 ## The control that caused the mutation reports its outcome
 
 **Trigger:** a submit button, a per-row Save, a toggle that writes, a load-more button, an inline action — anything the user presses that then succeeds or fails, including one that only adds rows to the page.
@@ -32,6 +51,17 @@ Every entry here is the behavior the stack has to produce; the API that produces
 </button>
 ```
 The held state is `aria-disabled` and the handler ignores the press. `disabled` blurs the button, so focus lands on `<body>` and the label change the button just made is announced to nobody.
+
+Swapping the text changes the button's width, which pulls a neighbour such as Cancel out from under the pointer. Stack every label in one grid cell so the widest one, at its longest translation, sets the width, and hide the inactive ones:
+```html
+<button class="stack">            <!-- display: inline-grid; place-items: center -->
+  <span>Save</span>               <!-- every span: grid-area: 1 / 1 -->
+  <span class="off">Saving…</span> <!-- an inactive label: visibility: hidden -->
+  <span class="off">Saved</span>
+  <span class="off">Try again</span>
+</button>
+```
+`visibility: hidden` takes the inactive labels out of the accessible name, so only the current one is read. Let the label wrap at narrow widths. A failure message longer than the label goes beside the button, not inside it.
 **Applies when:** the outcome lands on the screen the control is on. Cross-screen outcomes are the next entry. A failure that needs the person to do something else (fix a field, sign in again) still renders as an error at the control's field, not only in the button's label; the in-place failure above is for a retry of the same press that the person has a reason to make, such as after going offline. A failure the person didn't cause and can't fix, such as a page of results that fails because pagination is broken, gets no UI: the control goes away, what already loaded stays, and the failure goes to the repo's error reporting. Neither this failure nor the in-place retry gets a mockup: the build spec carries a build note that hides the control for the first, and lists the control's state for the second. Where the repo's design system settles error appearance in writing, it wins on looks; this entry decides placement and behavior.
 
 ## A toast is for an outcome that lands on a different screen
@@ -202,6 +232,14 @@ The held state is `aria-disabled` and the handler ignores the press. `disabled` 
 **Why:** a mark is read before the word, and a native `<option>` cannot draw one.
 **Applies when:** the options have real marks to show. A list of plain words keeps the native select.
 
+## A count the person knows is a number field or a select, never a slider
+
+**Trigger:** asking for a whole count: guests, seats, tickets, nights, people in a party.
+**Pattern:** a number field with steppers, or a select of the allowed counts, labelled inside the form it feeds.
+**Default it corrects:** a range slider, often beside the story rather than in the form, because it looks interactive.
+**Why:** the person already knows the number; a slider makes them hunt for it by drag, hides the value under the thumb, and needs a press per step on a keyboard.
+**Applies when:** the value is an exact count. A slider fits a value the person tunes by eye along a range (a price band in a filter, volume).
+
 ## A choice of one is not a choice, and draws no chooser
 
 **Trigger:** a picker, select, radio group, accordion or framed box that resolves to exactly one option at the moment it renders — one payment rail offered, one shipping method available, one account to post from.
@@ -225,6 +263,14 @@ The held state is `aria-disabled` and the handler ignores the press. `disabled` 
 **Default it corrects:** two equal buttons side by side, or a primary labelled with the state it leads to.
 **Why:** the person is finishing one errand; one obvious press answers "what now".
 **Applies when:** the buttons answer one question. A panel with two independent tasks is two panels. A design system that settles button rank in writing wins.
+
+## A sticky action bar on a phone never doubles or covers what it repeats
+
+**Trigger:** a bar fixed to the bottom of a phone screen carrying the page's main action (book, order, call).
+**Pattern:** it shows only once the hero's own button has scrolled out of view, and it is hidden and `inert` while any button for the same action is on screen. It never lies over text, labels or links, it stays put while focus is inside it, and the page's end is padded by its height so the last line clears it.
+**Default it corrects:** a bar fixed from the first paint under the hero's identical button, covering the footer's last line, and sliding away on scroll while a keyboard user is on it.
+**Why:** a fixed copy beside the button it repeats is a second press competing for the same job; a bar over the last line hides content no scroll reaches; a bar that hides with focus inside drops the keyboard user's place.
+**Applies when:** a page repeats its main action in a fixed bar. How many copies one action gets per screen is `composition` → `reference/hierarchy.md`.
 
 ## An add step asks only what the item can't exist without
 

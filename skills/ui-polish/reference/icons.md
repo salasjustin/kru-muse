@@ -1,3 +1,4 @@
+<!-- the sprite paragraph in *One SVG, recolored per state* is technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `CHANGELOG.md`, MIT © 2026 Leonxlnx. -->
 # Icons
 
 Icon stroke weight, sizing, state colors, variants and RTL mirroring.
@@ -49,12 +50,21 @@ Draw every icon with `currentColor` and let CSS state drive the color. Strip har
 
 ```html
 <!-- Tailwind, with the project's token names -->
-<button class="text-icon-muted hover:text-icon-strong aria-pressed:text-icon-active disabled:text-icon-disabled">
+<button aria-label="Bookmark" class="text-icon-muted hover:text-icon-strong aria-pressed:text-icon-active disabled:text-icon-disabled">
   <BookmarkIcon />
 </button>
 ```
 
 The hover rule belongs inside `@media (hover: hover)` in plain CSS (see [SKILL.md](../SKILL.md)). The disabled step is the design's, never an opacity that shifts with the surface behind it.
+
+An icon drawn from a sprite with `<use href="#icon-name">` renders its paths in a shadow copy that page selectors can't reach, so a rule like `.icon path { stroke: … }` never applies and the icon falls back to black. Put `stroke="currentColor"` (or `fill`) on the paths inside the `<symbol>` itself, and set `color` on the outer `<svg>` or its button.
+
+```html
+<symbol id="icon-bookmark" viewBox="0 0 24 24">
+  <path stroke="currentColor" fill="none" d="…" />
+</symbol>
+<button class="icon-button" aria-label="Bookmark"><svg width="20" height="20" aria-hidden="true"><use href="#icon-bookmark" /></svg></button>
+```
 
 ## Outline default, fill active
 

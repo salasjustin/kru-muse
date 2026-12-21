@@ -1,3 +1,4 @@
+<!-- the minimum-visible timing in *How much feedback an operation needs* is technique adapted from `vercel-labs/web-interface-guidelines` (main, sha 434b7f91364665f2f733b310ec54809bf8f37937) → `README.md`, MIT © 2025 Vercel Labs. The empty-state causes and the modal scope line are adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f) → `plugin/skills/impeccable/reference/clarify.md` and `craft-floor.md`, Apache-2.0. The stale-while-refreshing signal is adapted from `jakubkrehel/make-interfaces-feel-better` (main, sha 2a1d3affe5ba207b68e084feef52b3254e9f7485) → `feedback.md`, MIT © 2026 Jakub Krehel. The zero-fallback signal is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `subskills/operations/SKILL.md`, MIT © 2026 Leonxlnx. -->
 # States & feedback
 
 Loading, empty, error, success, system status — does the interface say what's happening, or does silence stand in for an answer? This is the group where a *missing* branch is the finding: code that never renders a state is a defect, not an absence of evidence, which makes it unusually rich in `STATIC` tiers.
@@ -13,7 +14,8 @@ Loading, empty, error, success, system status — does the interface say what's 
   - a submit button with no held state or spinner tied to the request in flight — same label, same clickable state before, during, and after; and a button held with `disabled`, which drops focus to `<body>`
   - a data hook (`useQuery`/`useMutation`, a framework's own async-state rune/store) whose `isLoading`/`pending` field is destructured and never referenced again
   - pending *reported* but not *enforced* — `aria-busy`, a swapped label, or a spinner on a control that stays submittable, with no held control (`aria-disabled` and a handler that ignores the press) tied to the same boolean. The user is told it's working and can still fire it twice; if a redirect is what actually stops the double-submit, the button isn't doing the job.
-**Fix:** gate the trigger on a pending boolean and hold the control — `aria-disabled` with the handler ignoring the press, not `disabled` — with a spinner, and clear it in a `finally`. The control that caused the mutation reports its outcome: `ui-patterns` → `reference/forms-and-mutations.md` → *The control that caused the mutation reports its outcome*.
+  - a refetch that unmounts results which still apply, e.g. `isFetching ? <Skeleton/> : <List/>`, so every refresh blanks the page the user was reading
+**Fix:** gate the trigger on a pending boolean and hold the control — `aria-disabled` with the handler ignoring the press, not `disabled` — with a spinner, and clear it in a `finally`. The control that caused the mutation reports its outcome: `ui-patterns` → `reference/forms-and-mutations.md` → *The control that caused the mutation reports its outcome*. A refresh keeps the current results on screen, marked stale (dimmed or labelled), and the region carries `aria-busy` while it runs; a skeleton is for a first load only and stays `aria-hidden`.
 **Detect:** STATIC
 **Source:** *10 Usability Heuristics* (visibility of system status), Nielsen · https://www.nngroup.com/articles/ten-usability-heuristics/ (1994, rev. 2024)
 
@@ -27,7 +29,9 @@ Loading, empty, error, success, system status — does the interface say what's 
   - `.map()`/`.forEach()`/a loop rendering list items with no sibling branch for `data.length === 0`
   - a table whose body has no fallback row, or a list/grid component wrapping children with no `empty`/`fallback` prop ever passed
   - an empty-state component that exists in the codebase (`Empty`, `NoResults`, `ZeroState`) but isn't imported by this particular list
-**Fix:** add a length check that renders a stated empty state — what's missing and, where relevant, the action that fills it.
+  - one empty state for every cause, or a failed fetch rendered as "Nothing here"
+  - a figure that falls back to zero while it loads or after its fetch fails (`data?.total ?? 0`, `count || 0`), so pending, stale, unavailable and a real zero render the same
+**Fix:** add a length check that renders a stated empty state — what's missing and, where relevant, the action that fills it. Each cause gets its own copy and next action: first use, cleared by the user, no results, filtered to nothing, no permission. A failed first load is an error, shown in the failing region with the rest of the page still usable, never an empty state; a failed later page follows `ui-patterns` → *The control that caused the mutation reports its outcome*. A single figure has four states of its own: pending, stale, unavailable and zero each look different, and only a real zero prints `0`.
 **Detect:** STATIC
 **Source:** *10 Usability Heuristics* (visibility of system status), Nielsen · https://www.nngroup.com/articles/ten-usability-heuristics/ (1994, rev. 2024)
 
@@ -70,7 +74,7 @@ Loading, empty, error, success, system status — does the interface say what's 
   - one `isLoading` boolean driving the same indeterminate spinner for every async call in a file, used identically for a cache-hit lookup and a report/export/upload endpoint
   - a long-running operation (bulk import, file/video upload, report generation) with no count, step or elapsed-time readout, only a spinner
   - a request with no staged messaging — nothing in the UI distinguishes a 2s wait from a 20s one
-**Fix:** replace the single spinner with tiered feedback — nothing under ~1s, a lightweight indicator up to ~10s, beyond it a count or step the engine reports, or elapsed time where it reports none.
+**Fix:** replace the single spinner with tiered feedback — nothing under ~1s, a lightweight indicator up to ~10s, beyond it a count or step the engine reports, or elapsed time where it reports none. Once shown, an indicator stays at least about 300–500ms, so a medium answer doesn't flash; the held control and its pending label start at once (*Every async action needs a pending state*).
 **Applies when:** the operation's actual duration isn't stated in source — weigh this against the endpoint's known cost (payload size, batch size, an external API call), and report it as a question, not an assertion, when that's not conclusive from the code.
 **Detect:** HEURISTIC — the code shows what feedback exists, not how long the operation actually runs.
 **Source:** Jakob Nielsen, "Response Times: The 3 Important Limits" · https://www.nngroup.com/articles/response-times-3-important-limits/ (1993)
@@ -114,8 +118,9 @@ Loading, empty, error, success, system status — does the interface say what's 
   - a `confirmingId === row.id` / `pendingDelete` branch swapping a row's button for "Are you sure?" in place with focus left behind on the list — an in-place confirm held in URL state that moves focus to the panel as a named group is the house pattern (`ui-patterns` → *A confirmation step held in the URL*), not this signal
   - a toast/snackbar carrying the affirmative action for an operation the data model can't reverse
   - a hand-rolled overlay `<div>` with no `<dialog>`, `role="alertdialog"`, focus trap, or focus restored on close — an overlay that doesn't hold focus isn't modal
+  - a `<dialog>` or modal holding a settings form, a list or a read-only view that no decision interrupts
 **Fix:** render a real dialog: focus trapped, defaulted to the safe choice, returned to the trigger on dismiss.
-**Applies when:** only for actions that earned a confirm under the two entries above — a modal on a reversible action is the more common defect, and its fix is deletion, not relocation. An in-place confirm built to `ui-patterns`' URL-held pattern also breaks the motor sequence — focus leaves the trigger for a named panel — and passes. The focus-trap signals overlap `accessibility-review`; cite it rather than re-auditing.
+**Applies when:** only for actions that earned a confirm under the two entries above — a modal on a reversible action is the more common defect, and its fix is deletion, not relocation. The same holds past confirms: a modal is for work that needs interruption or protected focus; anything else runs inline or on its own page. An in-place confirm built to `ui-patterns`' URL-held pattern also breaks the motor sequence — focus leaves the trigger for a named panel — and passes. The focus-trap signals overlap `accessibility-review`; cite it rather than re-auditing.
 **Detect:** STATIC
 **Source:** NN/g, "Modal & Nonmodal Dialogs: When (& When Not) to Use Them" · https://www.nngroup.com/articles/modal-nonmodal-dialog/ (2017)
 

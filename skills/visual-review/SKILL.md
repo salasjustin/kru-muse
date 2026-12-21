@@ -5,7 +5,11 @@ disable-model-invocation: true
 ---
 
 <!-- technique adapted from jakubkrehel/skills `break` and `better-interface` (MIT © 2026 Jakub Krehel): the scenario axes and the observed-only rule (*Scenario axes*), the always-high triggers, one root cause per row and the cheapest-fix ladder (*What to catch*, *Output*).
-     TEAM-ADAPTED: upstream's separate harness page and no-verdict report are left out (this pass keeps its verdict), as is the orchestration of sibling skills; the contrast trigger is an APCA target the design records, never a computed ratio. -->
+     TEAM-ADAPTED: upstream's separate harness page and no-verdict report are left out (this pass keeps its verdict), as is the orchestration of sibling skills; the contrast trigger is an APCA target the design records, never a computed ratio.
+     The always-visible-scrollbars environment is adapted from `vercel-labs/web-interface-guidelines` (sha 434b7f9, MIT © 2025 Vercel Labs).
+     The *Shift* axis and the moving-control trigger are adapted from `emilkowalski/skills` `fix-layout-shift` (sha 82d613b, MIT © 2026 Emil Kowalski).
+     The breakpoint-band widths and the sideways-scroll measure on the *Container* axis are adapted from jakubkrehel/skills `viewport-audit` (sha 2c72762, MIT © 2026 Jakub Krehel).
+     The upright-tablet width on the *Container* axis and the *Rendered residue* catch are adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `CHANGELOG.md`, `references/sections.md`, `references/copy-tells.md`, `references/gate.md`, MIT © 2026 Leonxlnx. -->
 
 You review the UI as it actually renders, in a real browser, against the **approved design spec** the PM handed engineering.
 
@@ -55,14 +59,16 @@ Run an axis only when the component's cue matches it; say which you dropped and 
 - **Content length** (cue: text the code does not author, such as user input, CMS or API data, translations): empty, one word, typical, several sentences, one unbreakable string (a long URL, `Donaudampfschiffahrtsgesellschaft`).
 - **Content shape** (cue: users or locales the team does not write in): emoji alone and mixed in, RTL, mixed direction, mixed scripts, diacritics and tall scripts in tight line boxes, numbers where columns align.
 - **Quantity** (cue: the component repeats over items): 0, 1, the realistic count, 10x.
-- **Container** (cue: always): 320px, squeezed by a flex or grid sibling, very wide.
+- **Container** (cue: always): 320px, an upright tablet (768 to 820px, which a desktop-and-phone sweep never sees), squeezed by a flex or grid sibling, very wide. Then both ends of each breakpoint band the project uses: the breakpoint and 1px below it, with `rem`/`em` media queries read at 16px, plus the two widths around each container-query crossing, on one representative page per layout family (*Scope the sweep*). Load the route fresh at each width, since code that reads the width at mount runs only on load. At every width record `document.documentElement.scrollWidth - clientWidth` and name the element that forces any excess; a clean number still needs the screenshot.
 - **State** (cue: the state arrives as a prop or data): loading, error, disabled. Focus and hover are driven as the interaction model allows.
-- **Environment** (cue: the project supports the mode): dark mode, browser zoom, reduced motion. Never simulated by re-declaring tokens; name each not-reached mode in the coverage line for a person to toggle.
+- **Environment** (cue: the project supports the mode): dark mode, browser zoom, reduced motion, always-visible scrollbars (they show the stray `overflow` and `100vw` sideways scroll that overlay scrollbars hide). Never simulated by re-declaring tokens; name each not-reached mode in the coverage line for a person to toggle.
+- **Shift** (cue: content arrives late, or a label or value changes in place): a throttled, cache-off load; a form submitted with errors; a label that changes (Save → Saving… → Saved, Follow → Following); a counter, price or relative time updating; hover on links and tabs; a dialog opening (the page behind loses its scrollbar); a banner or toast arriving above what the user is reading. Movement the user just asked for, such as an accordion opening, is not a shift. A fix that hides, fades or delays content to mask the jump still fails.
 
 **Only an observed break is a finding**, stated as what the page shows: "text escapes the right edge of the card", never "spacing feels tight". A predicted failure is not one. "Everything survived" is a complete result.
 
 ## What to catch
 - **Spec mismatches** — wrong spacing, type, colour role, missing/extra element, wrong breakpoint behavior vs mockup at 1440 or 375.
+- **Rendered residue** — the list in `${CLAUDE_PLUGIN_ROOT}/references/ai-tells-design.md` → *Content*: one leftover tells the reader nobody finished the page.
 - **Missing or broken states** per build spec.
 - **Overflow/clipping**, unreadable text, broken layout, assets wrong.
 - **Ambiguous grouping** — see `${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/layout.md` when it affects match to spec.
@@ -72,6 +78,7 @@ Run an axis only when the component's cue matches it; say which you dropped and 
 - An element, layout or behaviour that no mockup shows. It is never accepted as a build choice: the fix is a canvas revision first (`${CLAUDE_PLUGIN_ROOT}/references/design-spec.md` → *Build only what is drawn*), or removal.
 - An interactive control with no accessible name; a keyboard-reachable control with no visible focus indicator; a control or path reachable by pointer but not by keyboard.
 - Motion or auto-playing content that ignores `prefers-reduced-motion`.
+- A control that moves while it can be pressed, with nothing the user did to explain it.
 - Content or a control clipped, overlapped or unreachable at 320px width or 200% zoom.
 - Body or control text whose pair misses the APCA target the design records.
 - State or meaning carried by colour alone, or by motion alone with nothing left behind when the animation does not run.

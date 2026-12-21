@@ -1,3 +1,4 @@
+<!-- the step-numbering rule, the close that says something new, real-only urgency and the FAQ form are adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/sections.md`, `references/copy.md`, `references/copy-moves.md` and `references/sections-library.md`, MIT © 2026 Leonxlnx. -->
 # Copy Frameworks Reference
 
 Headline formulas, page section types, and structural templates.
@@ -127,13 +128,13 @@ These are starting points. Fill every slot with specifics, and check the result 
 - Each: headline + explanation + proof if available
 
 **How It Works**
-- 3-4 numbered steps
+- 3-4 steps, numbered only when each one needs the one before
 - Reduces perceived complexity
 - Each step: action + outcome
 
 **Final CTA Section**
-- Recap value proposition
-- Repeat primary CTA
+- A heading that adds something new: a fact the page earned, a time or a price, a low-pressure exit, or the hero's promise back with that new fact. Never only the button's own words, and never the heading above it; saying the same thing twice says nothing
+- Primary CTA
 - Risk reversal (guarantee, free trial)
 
 ---
@@ -164,6 +165,7 @@ These are starting points. Fill every slot with specifics, and check the result 
 
 **FAQ Section**
 - Address common objections
+- Questions in the buyer's words, short enough to scan (about 60 characters); each answer opens with the answer and stays short (under about 50 words). Readers scan for one question and read one line
 - Good for SEO
 - Reduces support burden
 - 5-10 most common questions
@@ -289,7 +291,7 @@ Addresses enterprise buyer concerns.
 4. Before/after comparison
 5. Early testimonials
 6. Launch pricing or early access offer
-7. CTA with urgency
+7. CTA, with urgency only if it is real (a launch price with an end date the business set)
 ```
 
 Good for ProductHunt, launches, or announcements.
@@ -321,7 +323,7 @@ For each benefit, include:
 ### How It Works Section
 
 Each step should be:
-- **Numbered**: Creates sense of progress
+- **Numbered only when order is real**: number steps when each depends on the one before. Independent features are not steps; numbers, arrows between cards, stair-stepped cards and oversized numerals claim an order they don't have
 - **Simple verb**: "Connect," "Set up," "Get"
 - **Outcome-oriented**: What they get from this step
 

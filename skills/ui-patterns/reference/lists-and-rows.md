@@ -1,3 +1,4 @@
+<!-- *A tab set that advances itself*, *A price switch shows the total*, *A total under a filter*, *"Open now"* and *Days that share hours* are technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/interactions.md`, `sections.md`, `sections-library.md`, `compose.md` and `subskills/operations/SKILL.md`, MIT © 2026 Leonxlnx. -->
 # Lists and rows
 
 ## A repeated control names its own row to assistive tech, not on screen
@@ -29,9 +30,11 @@
 **Why:** two renderings are two DOMs to keep true, doubling the markup, the a11y surface and every later edit; a scroller keeps the columns readable and the DOM singular. And the squeeze is usually self-inflicted — `overflow-wrap: anywhere` on an ancestor drops min-content to one character, so the table *can* shrink and does — check what destroyed the minimum before reaching for a breakpoint.
 **Shape:**
 ```html
-<div style="overflow-x: auto"><table>…</table></div>
+<div style="overflow-x: auto" tabindex="0" role="region" aria-labelledby="invoices-caption">
+  <table><caption id="invoices-caption">Invoices</caption>…</table>
+</div>
 ```
-The frame scrolls; the page never does.
+The frame scrolls; the page never does. When the table holds no focusable control, the frame takes `tabindex="0"`, `role="region"` and a name from the table's caption or heading so a keyboard user can scroll it; a table with links or buttons gets no `tabindex` on its frame (`accessibility-review`'s *tabindex rules*).
 
 ## A per-row boundary is a margin that adds to the grid gap
 
@@ -147,6 +150,43 @@ The focus ring moves to the card, since the link's own box is just the title.
 **Default it corrects:** every tab its own rounded pill, so the strip reads as separate buttons with notches at each join.
 **Why:** one outer shape reads as one control. The tint carries the state; the weight stays put (*A row's active or open state never changes the label's width*).
 **Applies when:** the tabs are views. A choice between two outcomes is two buttons (`forms-and-mutations.md`). A design system that settles the strip's look in writing wins.
+
+## A tab set that advances itself stops for good once the reader picks a tab
+
+**Trigger:** feature tabs or a showcase strip that steps to the next tab on a timer.
+**Pattern:** the first press, click or arrow key on a tab ends the timer for the rest of the visit; it never resumes on mouse-out or after a delay.
+**Default it corrects:** a timer that only pauses on hover and picks up again, so the panel the reader chose moves away mid-sentence.
+**Why:** a reader who picked a tab is reading it; taking the panel away punishes the one act that showed interest.
+**Applies when:** the strip advances by itself. Its pause control for moving content is `accessibility-review`'s.
+
+## A price switch shows the total that is charged
+
+**Trigger:** a monthly and yearly toggle beside plan prices.
+**Pattern:** beside a monthly figure billed yearly, show the yearly sum the card is charged. A stated saving is computed from the two prices on screen. What every plan includes is said once, above or below the plans, not repeated in each. The switcher's box keeps the height of its tallest state, so a toggle moves nothing below it (`modern-css` → `reference/layout-shift.md`, the carousel row).
+**Default it corrects:** "$12/mo" on the yearly side with the $144 charge left to small print, a "Save 20%" badge typed by hand that the prices don't bear out, and a plan list that grows or shrinks when the toggle flips.
+**Why:** the charge the reader meets at checkout is the figure they decide on; hiding it reads as a trap once found, and a saving the prices don't bear out is a false claim. A toggle that changes height shifts the page under the pointer.
+
+## A total under a filter is the sum of the filtered rows, rounded once
+
+**Trigger:** a total, average or rate shown above or under a list or table the reader can filter.
+**Pattern:** recompute every total and rate from the filtered rows' raw counts, then round the result once, at display.
+**Default it corrects:** the unfiltered total from the API left beside filtered rows, a rate averaged from per-row percentages, or a sum of values already rounded for display.
+**Why:** the reader checks a total against the rows they can see; one that doesn't add up makes every figure on the screen suspect. Rounding before summing drifts by a unit per row, and an average of rates weights a row of 3 like a row of 3,000.
+**Applies when:** the figure describes the rows on screen. A figure scoped to all records says so in its label (`text-and-icons.md`, *A figure's scope rides in its label*). How a summary words its figures is `ux-copy`'s.
+
+## "Open now" is computed in the business's time zone
+
+**Trigger:** an open or closed status, a countdown to closing, or today marked in a list of opening hours.
+**Pattern:** compute the status from the current time in the business's own time zone (`Intl.DateTimeFormat` with `timeZone`), on the client at view time. A page with no client script (an email, a static export) can't compute it, so it shows the hours alone.
+**Default it corrects:** `new Date().getHours()` compared to the hours in the visitor's own zone, or a status baked into a static page at build time.
+**Why:** a visitor in another zone, or reading a cached page, is told a closed shop is open, and the status is a fact they travel on.
+
+## Days that share hours print as one range
+
+**Trigger:** opening hours, office hours or a delivery schedule listed by day.
+**Pattern:** join consecutive days with the same hours into one line (`Mon-Fri 8:00-18:00`), and give each day that differs its own line. Ranges take a hyphen.
+**Default it corrects:** seven rows, five of them identical.
+**Why:** the reader looks for today and for the exception; seven near-identical rows hide the one that differs.
 
 ## A control sits next to what it acts on, and siblings share one gap
 

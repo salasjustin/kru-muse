@@ -13,7 +13,11 @@ metadata:
      ab-testing) point at unvendored marketing skills and degrade gracefully.
      re-sync: re-download SKILL.md + references/* from the raw source.
      description trimmed locally — keep on re-sync. `references/ai-tells.md`'s pointer to the unvendored seo-audit
-     skill's ai-writing-detection file is un-backticked for the path check — keep on re-sync. -->
+     skill's ai-writing-detection file is un-backticked for the path check — keep on re-sync.
+     Local additions, keep on re-sync: superlatives from others, real-only urgency and caveats, the hero
+     budget, section headings, the close row, the about page, the humour budget and the voice pairs are
+     adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/copy.md`,
+     `references/copy-moves.md`, `references/copy-voice.md` and `references/copy-tells.md`, MIT © 2026 Leonxlnx. -->
 
 # Copywriting
 
@@ -117,6 +121,8 @@ a written guarantee policy, a certification, a citable study or dataset.
 A declined claim with an unlock path is an action item for the client;
 without one it's a dead end.
 
+**Superlatives come from others or from a checkable fact.** Write "best", "fastest" or "favorite" inside a named source's words, attributed (the critic and outlet, the customer and company), or as a narrow superlative the next line proves ("The only ferry to the island in winter"). Quote a real quote as written, rough edges included. A self-awarded broad superlative is discounted, and a polished quote reads as invented.
+
 ---
 
 ## Writing Style Rules
@@ -128,7 +134,7 @@ without one it's a dead end.
 3. **Active over passive**: "We generate reports" not "Reports are generated"
 4. **Confident over qualified**: Remove "almost," "very," "really"
 5. **Show over tell**: Describe the outcome instead of using adverbs
-6. **Honest over sensational**: Fabricated statistics or testimonials erode trust and create legal liability
+6. **Honest over sensational**: Fabricated statistics or testimonials erode trust and create legal liability. No deadline, stock count or "today only" that the brief didn't supply, and never cut a legal, medical or financial caveat for rhythm: a cut caveat turns a true line into a misleading one
 
 ### Quick Quality Check
 
@@ -192,7 +198,7 @@ A question in the reader's voice followed by what to do is fine (see Be Direct).
 Analogies make abstract concepts concrete and memorable.
 
 ### Pepper in Humor (When Appropriate)
-Puns and wit make copy memorable when they fit the brand and don't cost clarity.
+Puns and wit make copy memorable when they fit the brand and don't cost clarity. Point the joke at yourselves, never at the customer. Spend it in asides and microcopy, not at the end of every paragraph. On a serious purchase (money, health), keep it out of the hero, the prices, the FAQ and every error: a joke near someone's money worry costs trust.
 
 ---
 
@@ -226,6 +232,8 @@ Puns and wit make copy memorable when they fit the brand and don't cost clarity.
 - Action-oriented button text
 - Communicate what they get: "Start Free Trial" > "Sign Up"
 
+**Hero budget (working default, not a gate):** a headline of about 2-7 words (past about 11 it is a paragraph), a subheadline of about 18 words, and the whole hero, terms included, around 32 words. It carries one hard fact from the brief: a number, a place, a price or a date. A stranger should know what is sold, and to whom, in about five seconds.
+
 ### Core Sections
 
 | Section | Purpose |
@@ -235,7 +243,16 @@ Puns and wit make copy memorable when they fit the brand and don't cost clarity.
 | Solution/Benefits | Connect to outcomes (3-5 key benefits) |
 | How It Works | Reduce perceived complexity (3-4 steps) |
 | Objection Handling | FAQ, comparisons, guarantees |
-| Final CTA | Recap value, repeat CTA, risk reversal |
+| Final CTA | Say one new thing (a fact the page earned, a time or price, a low-pressure exit), the CTA, risk reversal |
+
+The close's heading never only restates its own button, and never repeats the heading above it.
+
+### Section Headings
+
+- Two headings on a page never share a key phrase, and neighbours never share a noun: an echo reads as a list.
+- Mix the shapes (a claim, a verb and its object, a real figure, a plain label with a claim line under it). Headings that all share one shape read as a form.
+- Questions belong in the FAQ, the close, or once as a set-up for a short answer; never a run of them.
+- Read the headings alone, in order: they should make the argument. A plain label heading is read as the claim line under it. The join test is in `landing-page` → *3. Attach proof to the claim it clears*.
 
 **For detailed section types and page templates**: See [references/copy-frameworks.md](references/copy-frameworks.md)
 
@@ -285,9 +302,14 @@ Examples:
 - Clear path to try or buy
 
 ### About Page
-- Tell the story of why you exist
-- Connect mission to customer benefit
-- Still include a CTA
+- Every moment, anecdote, name and number comes from the brief; a missing one is `[NEED: founder story]`, never written
+- Start in a moment (the first market stall, the day the oven arrived), not a thesis
+- Anecdotes or a timeline, never value pillars: "Our values: quality, community, passion" is the weakest about page there is
+- Keep failure and luck in when the brief has them
+- Founders as people (a trait, a habit), not titles, and only the names supplied
+- Values as behaviors with numbers ("We pay growers twice the market price")
+- End in a modest present tense, not a vision
+- Say how to reach you, and still include a CTA
 
 ---
 
@@ -304,6 +326,8 @@ Before writing, establish:
 - Playful or serious?
 - Bold or understated?
 - Technical or accessible?
+
+**Write the voice as two "X, not Y" pairs** ("exact, not cold; sure, not loud"). Then picture it on nine businesses in other trades. If it would suit any of them, push it further toward this client: a voice that fits everyone is the generated default.
 
 Maintain consistency, but adjust intensity:
 - Headlines can be bolder
