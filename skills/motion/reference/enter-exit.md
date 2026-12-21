@@ -1,4 +1,5 @@
 <!-- the stagger gaps defer to `choreography.md` (`emilkowalski/skills` sha 82d613b). The wrapper for a positioning transform (*Origin from the trigger*) and the closed panel leaving the focus order (*Exit animations*) are adapted from `jakubkrehel/make-interfaces-feel-better` (main, sha 2a1d3affe5ba207b68e084feef52b3254e9f7485) → `animations.md`, MIT © 2026 Jakub Krehel. Content visible at rest (*Enter animations*) is adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0. *Reveal on scroll* is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/motion.md`, MIT © 2026 Leonxlnx; its timings are not taken. -->
+<!-- *Streaming text* and *Exits a primitive unmounts* adapt techniques from `Jakubantalik/transitions.dev` (main, sha c9e195088f3d7018d29f859e0e6d1d7d8634355a), in our own words; no recipe is copied (its license bars redistributing the collection). The Radix behavior is checked against radix-ui.com's animation guide and component pages. -->
 # Enter and exit animations
 
 Recipes for staged entrances and the exits that follow them. For interactive state feedback see [transitions.md](transitions.md), and for icon swaps see [icon-transitions.md](icon-transitions.md).
@@ -121,6 +122,10 @@ The closed state is the exit target, so it carries the `-12px` exit offset. A po
 
 `@starting-style` and discrete `display` transitions are Baseline 2024. `overlay` is Chromium only, and browsers without support show and hide instantly.
 
+## Streaming text
+
+Animate only the chunk that just arrived. Text already on screen never animates again. Key each chunk by its offset in the message so the next token's render doesn't remount and replay the earlier ones, and never re-split the whole message per token. An opacity fade on the new chunk is enough. Movement or blur per word makes the line the reader is on shimmer. When the reply completes, render it as plain text.
+
 ## Reveal on scroll
 
 A reveal on scroll is an entrance that waits for the reader, so it carries the same promise: the page is whole if the reveal never runs, with no script, a script error, print, a crawler or a screenshot tool.
@@ -168,6 +173,15 @@ A menu opened occasionally takes the standard enter above.
 ## Exit animations
 
 A panel that stays mounted at `opacity: 0` after closing still takes Tab and clicks. On close, set `inert` on it (cleared on reopen) or let the primitive manage focus, moving focus out first if it was inside. A panel that unmounts runs its exit through the library's presence API. Never hold a dismissal open, focus-trapped or blocking, to let a fade finish.
+
+### Exits a primitive unmounts
+
+Radix keeps closed content mounted only while a CSS animation runs on it, so a transition-only exit gets no time and snaps. Give a Radix exit `@keyframes` on `[data-state="closed"]`; shadcn's `animate-out` classes are already keyframes. This is the one place an exit takes keyframes over a transition. Two parts need more than that:
+
+- **Checkbox indicator.** Radix's `Checkbox.Indicator` renders only while checked or indeterminate, and its closed state is `unchecked`, not `closed`, so an uncheck transition never runs. A check toggles back and forth, so pass `forceMount` and transition it from `data-state` rather than giving it a keyframe exit.
+- **Collapsible and Accordion content.** Animate `height` with keyframes between `0` and `var(--radix-collapsible-content-height)` (`--radix-accordion-content-height` for Accordion), with `overflow: hidden`.
+
+With a JS animation library, `forceMount` hands mounting to that library's presence API.
 
 ### Subtle exit
 

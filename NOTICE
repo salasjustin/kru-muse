@@ -27,6 +27,7 @@ copies deviate from upstream — is in `SOURCES.md` → *Vendored resources*.
 | `flohoeller/affectui` | MIT | techniques adapted into `skills/ui-patterns/reference/ai-surfaces.md`, no files vendored |
 | `uizze/uizze` (`skills/anti-ui-slop`, itself adapted from `pbakaus/impeccable`) | Apache-2.0 | techniques adapted into `references/ai-tells-design.md`, no files vendored |
 | `jakubkrehel/make-interfaces-feel-better` | MIT | techniques adapted, no files vendored; each home carries a provenance comment (list in `SOURCES.md`) |
+| `Jakubantalik/transitions.dev` | Transitions.dev License (use and modify; the collection is not redistributed) | techniques adapted into `skills/motion/`, no recipe copied; each home carries a provenance comment |
 | `henkisdabro/wookstar-claude-plugins` | MIT (`skills/testing/reference/LICENSE-henkisdabro`) | `skills/testing/reference/pruning.md` (team-adapted, not verbatim) |
 | `dgreenheck/webgpu-claude-skill` | MIT per the upstream README; no license file upstream | `skills/webgpu-threejs-tsl/` |
 

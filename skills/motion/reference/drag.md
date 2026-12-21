@@ -1,4 +1,5 @@
 <!-- *Clean up an interrupted drag* is adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0; the rest of this file is credited in `../SKILL.md`'s header. -->
+<!-- *Reorder a list* adapts a technique from `Jakubantalik/transitions.dev` (main, sha c9e195088f3d7018d29f859e0e6d1d7d8634355a), in our own words; the `Reorder` API is from motion.dev/docs/react-reorder. -->
 # Drag and gestures
 
 Recipes for a drag that snaps, actions revealed by distance, the physics of a gesture and Motion's gesture props. The single-pointer alternative every drag needs belongs to `accessibility-review`.
@@ -91,6 +92,12 @@ A status dot that appears after the action completes scales from its own corner:
   )}
 </AnimatePresence>
 ```
+
+## Reorder a list
+
+Use the library's reorder before hand-rolling one. In Motion, `Reorder.Group` takes `axis`, `values` and `onReorder`, and each row is a `Reorder.Item` with its `value`. It lifts the dragged row with a `z-index`, which a static element ignores, so give rows `position: relative`.
+
+Hand-rolled, move rows with transforms during the drag and change the DOM order once, on drop. Clear the inline transforms in that same frame, or every moved row jumps by its offset a second time. The keyboard path to reorder belongs to `accessibility-review`.
 
 ## Gesture physics
 

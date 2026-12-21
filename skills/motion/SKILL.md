@@ -33,6 +33,8 @@ user-invocable: false
        cleanup in `reference/transitions.md`, `enter-exit.md`, `performance.md` and `drag.md`.
      - adapted from `Leonxlnx/taste-skill` (main, sha bada7b7, MIT © 2026 Leonxlnx), no values taken: `reference/scroll.md`, the
        scroll-reveal guard, one loop in view and the true-pair wipe in `enter-exit.md`, `performance.md` and `clip-path.md`.
+     - `Jakubantalik/transitions.dev` (sha c9e1950), techniques only: comments atop `transitions.md`, `enter-exit.md`,
+       `drag.md`; the focus-ring and spinner clauses.
      Also from `emilkowalski/skills` (main, sha 82d613b): `skills/choreograph/` → `reference/choreography.md` +
        `choreography-recipes.md`, and `skills/gestures/` → `reference/gestures.md`, vendored (their headers list the edits).
      re-sync: re-download the pinned upstream folders (https://github.com/jakubkrehel/skills, https://github.com/emilkowalski/skills),
@@ -151,13 +153,13 @@ Exit with opacity, `4px` of blur and a fixed `-12px` `translateY` over `150ms` w
 
 ## Skip state animations on first render
 
-Set `initial={false}` on an `AnimatePresence` that wraps a state swap, so the default state does not animate in on mount. Never set it around an intentional entrance such as a staggered hero. See [transitions.md](reference/transitions.md#skip-animation-on-page-load).
+Set `initial={false}` on an `AnimatePresence` that wraps a state swap, so the default state does not animate in on mount. Never set it around an intentional entrance such as a staggered hero. See [transitions.md](reference/transitions.md#skip-animation-on-page-load). A swapped result set, rows a virtual list mounts and a reset also snap: [transitions.md](reference/transitions.md#changes-nobody-caused-snap).
 
 ## Cross-fade contextual icons with exact values
 
 Where an icon swaps on an infrequent state change, such as play to pause or copy to copied, cross-fade it. Scale runs `0.9` to `1`, opacity `0` to `1` and blur `4px` to `0px`, over `200ms` with `ease-out`. Without a motion library, keep both icons in the DOM and cross-fade them with the same values.
 
-A tab's icon swap and the actions a row reveals on hover fall under **How often it is seen decides whether it moves**. Both recipes are in [icon-transitions.md](reference/icon-transitions.md).
+A tab's icon swap and the actions a row reveals on hover fall under **How often it is seen decides whether it moves**. Both recipes are in [icon-transitions.md](reference/icon-transitions.md). A number or word changing in place: [transitions.md](reference/transitions.md#changing-numbers-and-words).
 
 ## One layoutId per shared element
 
@@ -197,7 +199,7 @@ Prefer Motion's gesture props over hand-wired pointer events. `whileTap` also fi
 
 ## Gate motion behind the reduced-motion preference
 
-`accessibility-review` owns the requirement. Where a recipe in the reference files shows only the full-motion form, add this gate when you use it. A global reduced-motion reset in the project's stylesheet counts as the gate for CSS transitions and animations, provided it leaves opacity running. It never reaches a Motion component, which needs `MotionConfig` or `useReducedMotion()`. Run movement, blur and entrance or exit scale only under `prefers-reduced-motion: no-preference`. Under reduced motion, replace them with an opacity cross-fade rather than removing the element instantly: reduced motion means gentler, never zero. A global reset such as `transition-duration: .01ms !important` is zero, and it kills that cross-fade, so gate the transform and blur parts in `@media (prefers-reduced-motion: reduce)` and leave opacity alone. `MotionConfig reducedMotion="user"` disables every Motion transform animation, the press scale included, and keeps opacity and color, so a Motion press gets an opacity or color change as its gentler feedback. Recipes for CSS, Tailwind and Motion are in [transitions.md](reference/transitions.md#reduced-motion-fallback).
+`accessibility-review` owns the requirement. Where a recipe in the reference files shows only the full-motion form, add this gate when you use it. A global reduced-motion reset in the project's stylesheet counts as the gate for CSS transitions and animations, provided it leaves opacity running. It never reaches a Motion component, which needs `MotionConfig` or `useReducedMotion()`. Run movement, blur and entrance or exit scale only under `prefers-reduced-motion: no-preference`. Under reduced motion, replace them with an opacity cross-fade rather than removing the element instantly: reduced motion means gentler, never zero. A loading spinner keeps turning: it is the only sign of work. A global reset such as `transition-duration: .01ms !important` is zero, and it kills that cross-fade, so gate the transform and blur parts in `@media (prefers-reduced-motion: reduce)` and leave opacity alone. `MotionConfig reducedMotion="user"` disables every Motion transform animation, the press scale included, and keeps opacity and color, so a Motion press gets an opacity or color change as its gentler feedback. Recipes for CSS, Tailwind and Motion are in [transitions.md](reference/transitions.md#reduced-motion-fallback).
 
 ## Suppress transitions on theme switch
 
@@ -205,7 +207,7 @@ Disable every transition for the theme swap, force a style flush and restore tra
 
 ## Transition only what changes
 
-Name the exact properties, as in `transition-property: scale, opacity`, and never `all`. Animate `transform`, `opacity`, `filter` and `clip-path`, which skip layout. Measured height is the one layout property worth animating. Set a transform directly on the element and never through a CSS variable on a parent, which recalculates every child. See [performance.md](reference/performance.md).
+Name the exact properties, as in `transition-property: scale, opacity`, and never `all`. Keep `outline` and a `box-shadow` focus ring out of every such list, or the ring lags a fast Tab. Animate `transform`, `opacity`, `filter` and `clip-path`, which skip layout. Measured height is the one layout property worth animating. Set a transform directly on the element and never through a CSS variable on a parent, which recalculates every child. See [performance.md](reference/performance.md).
 
 ## will-change fixes a jump you have seen
 
