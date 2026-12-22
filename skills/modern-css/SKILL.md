@@ -55,7 +55,7 @@ This snapshot covers Baseline 2023–2025 plus the 2026 rows read on 2026-11-14.
 For a pattern this skill doesn't cover, Modern Web Guidance has vanilla HTML/CSS/JS guides with Baseline status and fallbacks: `npx -y modern-web-guidance@latest search "<2–5 word query>"`, then `retrieve "<id>"` (`SOURCES.md` → *Client-side web platform*).
 
 ## Defaults that break on real content
-`reference/defensive.md` — CSS that renders right on the content it was written against and breaks on production's — overflow, viewport units, zoom, RTL, colour mixing. Read it when laying out a page, a card grid or a scroller, or when reviewing CSS for overflow.
+`reference/defensive.md` — CSS that renders right on the content it was written against and breaks on production's — overflow, viewport units, zoom, RTL, colour mixing. Read it when laying out a page, a card grid, a scroller, a popup or anything sticky, or when reviewing CSS for overflow.
 
 `reference/layout-shift.md` — the causes of content that moves when the user didn't move it (fonts, images, async data, skeletons, numbers, labels that change, scrollbars, hydration, scroll position, third-party slots), each with its fix. Read it when a page jumps while loading or after a click.
 

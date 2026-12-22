@@ -36,7 +36,7 @@ Where a native element is truly impossible, the full polyfill is `role="button"`
 - `<header>`, `<nav>`, `<aside>` and `<footer>` map to landmarks screen-reader users jump between.
 - Multiple landmarks of the same type need distinguishing labels: `<nav aria-label="Primary">`, `<nav aria-label="Breadcrumbs">`.
 - Headings are structure, not styling. Style a heading level with CSS instead of picking the tag by size.
-- `<title>` matches the current context, most specific first: `Billing · Settings · Acme` (2.4.2).
+- `<title>` matches the current context, most specific first: `Billing · Settings · Harbor Dental` (2.4.2).
 
 ## Accessible names
 

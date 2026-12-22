@@ -199,7 +199,13 @@ Prefer Motion's gesture props over hand-wired pointer events. `whileTap` also fi
 
 ## Gate motion behind the reduced-motion preference
 
-`accessibility-review` owns the requirement. Where a recipe in the reference files shows only the full-motion form, add this gate when you use it. A global reduced-motion reset in the project's stylesheet counts as the gate for CSS transitions and animations, provided it leaves opacity running. It never reaches a Motion component, which needs `MotionConfig` or `useReducedMotion()`. Run movement, blur and entrance or exit scale only under `prefers-reduced-motion: no-preference`. Under reduced motion, replace them with an opacity cross-fade rather than removing the element instantly: reduced motion means gentler, never zero. A loading spinner keeps turning: it is the only sign of work. A global reset such as `transition-duration: .01ms !important` is zero, and it kills that cross-fade, so gate the transform and blur parts in `@media (prefers-reduced-motion: reduce)` and leave opacity alone. `MotionConfig reducedMotion="user"` disables every Motion transform animation, the press scale included, and keeps opacity and color, so a Motion press gets an opacity or color change as its gentler feedback. Recipes for CSS, Tailwind and Motion are in [transitions.md](reference/transitions.md#reduced-motion-fallback).
+`accessibility-review` owns the requirement. Where a recipe in the reference files shows only the full-motion form, add this gate when you use it. Run movement, blur and entrance or exit scale only under `prefers-reduced-motion: no-preference`. Under reduced motion, replace them with an opacity cross-fade rather than removing the element instantly: reduced motion means gentler, never zero.
+
+A global reduced-motion reset in the project's stylesheet counts as the gate for CSS transitions and animations only when it leaves opacity running. One that zeroes every duration, such as `transition-duration: .01ms !important`, kills the cross-fade, so replace it with a gate on the transform and blur parts alone. No stylesheet reset reaches a Motion component, which needs `MotionConfig` or `useReducedMotion()`.
+
+A loading spinner keeps turning, because it is often the only sign of work. A design system's written decision for a motionless spinner wins where something else on screen still says work is going on, such as a "Saving…" label or a moving count.
+
+`MotionConfig reducedMotion="user"` disables every Motion transform animation, the press scale included, and keeps opacity and color, so a Motion press gets an opacity or color change as its gentler feedback. Recipes for CSS, Tailwind and Motion are in [transitions.md](reference/transitions.md#reduced-motion-fallback).
 
 ## Suppress transitions on theme switch
 

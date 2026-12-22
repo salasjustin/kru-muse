@@ -120,7 +120,7 @@
 ## A modal's actions sit outside its scrolling body
 
 **Default it corrects:** a dialog taller than the viewport whose Save scrolls away with the form, or hides behind the on-screen keyboard.
-**Rule:** the dialog caps at `max-height: 100dvh`, the body scrolls, and the action row sits outside the scroll area in stable chrome (a footer with safe-area padding). A primary action never sits where resize, zoom or scrolling can clip it.
+**Rule:** the dialog caps at `max-height: 100dvh`, the body scrolls, and the action row sits outside the scroll area in stable chrome (a footer with safe-area padding). A primary action never sits where resize, zoom or scrolling can clip it. A menu, select list or nav panel caps at the space left on its side of the trigger: `modern-css` → `reference/defensive.md` → *A popup caps at the space it has, and scrolls*.
 **Check:** at 200% zoom and phone landscape, the actions stay visible with the body scrolled to either end.
 
 ## Room for translated text

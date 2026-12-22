@@ -37,7 +37,7 @@ Group focus styles with `:focus-within` when a wrapper should light up while an 
 
 ## Focus not obscured
 
-Pad the scroll container with `scroll-padding-block-start` for a sticky header and `scroll-padding-block-end` for a sticky footer or cookie banner. The recipe is `modern-css` → `reference/defensive.md` → *A sticky header sets the page's scroll padding*.
+Pad the scroll container on the edge where something is pinned: `scroll-padding-block-start` for a sticky header or a card pinned under it, `scroll-padding-block-end` for a sticky footer or cookie banner, `scroll-padding-inline-start` for a sticky first column. The recipe is `modern-css` → `reference/defensive.md` → *A scroller pads by whatever is pinned in it*. Focus moving backwards is where a pinned header or card hides it, so walk the page with Shift+Tab too, at phone size.
 
 ## Skip link
 

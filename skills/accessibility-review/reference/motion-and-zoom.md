@@ -30,7 +30,7 @@ Reduced motion targets vestibular triggers, not feedback.
 
 | Disable entirely | Replace | Keep |
 | --- | --- | --- |
-| Parallax scrolling | Slide/scale/zoom transitions → opacity cross-fade | Loading spinners and progress |
+| Parallax scrolling | Slide/scale/zoom transitions → opacity cross-fade | Loading spinners and progress (a still spinner: `motion` → *Gate motion behind the reduced-motion preference*) |
 | Autoplaying video, GIFs, looping decoration | Smooth scrolling → instant jump | Instant state changes (hover color, focus ring) |
 | Spinning, large-scale movement across the screen | Auto-rotating carousels → start paused | Brief functional feedback (button press) |
 

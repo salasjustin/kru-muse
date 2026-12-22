@@ -51,7 +51,7 @@ Style `:focus-visible`, not bare `:focus`. Keyboard users get a ring and mouse u
 
 A custom ring is the project's focus token (the design's ring, Radix step 8), never a hard-coded colour. Judge it present and visible in every state, with nothing suppressing, clipping or covering it; whether its colours reach any ratio is the design's. Never use `outline: none` without a replacement, and preserve system colors in forced-colors mode.
 
-A focused element must never sit fully hidden behind a sticky header, footer or banner (2.4.11). Pad the scroller by the sticky chrome's height; the fix is `modern-css` → `reference/defensive.md` → *A sticky header sets the page's scroll padding*. Recipes are in [reference/focus-and-keyboard.md](reference/focus-and-keyboard.md).
+A focused element must never sit fully hidden behind anything pinned (2.4.11): a page header, footer or banner, or a card, toolbar or table column that sticks inside the content. Tab forwards and backwards past each one. The fix is `modern-css` → `reference/defensive.md` → *A scroller pads by whatever is pinned in it*. Recipes are in [reference/focus-and-keyboard.md](reference/focus-and-keyboard.md).
 
 ## Full keyboard support
 
@@ -95,7 +95,7 @@ Status needs a redundant cue: an icon or text alongside the color (1.4.1). Only 
 
 ## Honor prefers-reduced-motion
 
-Wrap movement, scale and blur in `@media (prefers-reduced-motion: no-preference)` so they are opt-in. Opacity fades, loading spinners, instant state changes and a brief press scale stay outside it. Under reduced motion, replace slides and scales with opacity cross-fades, and kill parallax and autoplay entirely. See [reference/motion-and-zoom.md](reference/motion-and-zoom.md).
+Wrap movement, scale and blur in `@media (prefers-reduced-motion: no-preference)` so they are opt-in. Opacity fades, loading spinners, instant state changes and a brief press scale stay outside it. Under reduced motion, replace slides and scales with opacity cross-fades, and kill parallax and autoplay entirely. A spinner that stands still under the preference passes only on the terms in `motion` → *Gate motion behind the reduced-motion preference*. See [reference/motion-and-zoom.md](reference/motion-and-zoom.md).
 
 ## Nothing the user needs runs on a timer
 
