@@ -6,11 +6,11 @@ disable-model-invocation: true
 
 Four classes of text, four standards, and a real target almost always carries more than one. **One target, one read, every class that fires — each still under its own standard, none of them restated here.**
 
-**Every hunk in the resulting diff is text** — a comment line, a string the user reads, human doc prose, or agent-doc prose. No code moves, nothing reformats, no imports churn, and no frontmatter `name` or invocation changes. That's the completion criterion, and it's checkable: read `git diff` at the end, and revert anything else the passes or a formatter touched.
+**Every hunk in the resulting diff is text** — a comment line, a string the user reads, human doc prose, or agent-doc prose — or what a cut string leaves empty (`prose-fix` step 3). No other code moves, nothing reformats, no imports churn, and no frontmatter `name` or invocation changes. That's the completion criterion, and it's checkable: read `git diff` at the end, and revert anything else the passes or a formatter touched.
 
 ## Do
 
-1. **Resolve the target** from the invoking task, by the table at `${CLAUDE_PLUGIN_ROOT}/skills/comment-fix/SKILL.md` → step 1 — the four-row one, and the bound under it that a *diff* target audits what the change wrote while a *path* target means whole files. That bound is what keeps four passes from becoming four sweeps.
+1. **Resolve the target** from the invoking task, by the table at `${CLAUDE_PLUGIN_ROOT}/skills/comment-fix/SKILL.md` → step 1 — the four-row one, and the bound under it that a *diff* target audits what the change wrote while a *path* target means whole files. That bound is what keeps four passes from becoming four sweeps. The task picks the target, and what it leaves out stays out. It can't lower a standard: inside the target, a fix a pass's own file calls required stays required even where the task calls it optional.
 
 2. **Classify every file the target resolved to.** A file firing more than one pass is the normal case, not an edge:
 

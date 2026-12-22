@@ -36,6 +36,8 @@ Work down this list and stop at the first match:
 3. **Non-urgent, not tied to a control**, such as a toast, "Saved", a result count or a loading state: `role="status"`. It equals `aria-live="polite"` plus `aria-atomic="true"` and waits for a pause.
 4. **Urgent and not tied to a control**, such as a form-level failure or session expiry: `role="alert"`. It equals `aria-live="assertive"` plus `aria-atomic="true"` and interrupts at once.
 
+In cases 3 and 4, where the screen shows the change but no visible text says it (a row gone, a total changed), the announcement is visually hidden text, never an added visible line (`ui-patterns` → `reference/text-and-icons.md` → *A line earns its place against the rest of its screen*).
+
 ## Live regions
 
 Rules for reliable announcements:

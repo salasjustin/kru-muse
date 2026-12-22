@@ -14,6 +14,7 @@ disable-model-invocation: true
        is an invisible overlay (a pseudo-element), so upstream's "44px box" alternative is dropped.
      - forms: `reference/forms.md` points at `ui-patterns` → `reference/forms-and-mutations.md` for every rule that entry owns,
        and keeps the `autocomplete` and `inputmode` tables, never blocking paste, `novalidate` and labels.
+     - announcements: a change the screen shows without text is announced in visually hidden text, never an added visible line (`reference/screen-readers.md`).
      - sibling routes: upstream's `better-*` skills are pointed at this team's owners (`ux-copy`, `composition`,
        `design-system`, `review-animations` / `motion`, `visual-review`) or dropped.
      - kept from the earlier copy: measured evidence through `local-browser`, static audits marking rendered

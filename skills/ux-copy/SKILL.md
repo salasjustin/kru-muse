@@ -87,7 +87,7 @@ A multi-step flow uses one vocabulary throughout: "Get started" to enter, either
 
 ## Prose the flow already says
 
-*House rule:* no prose where the flow already says it. A line describing what the screen already demonstrates, a caption naming what the picture shows and a tooltip restating its label are cut, not reworded: `ui-patterns` → `reference/text-and-icons.md` → *Explanatory prose enters on request*. Empty states, errors, confirms and refusals stay, because nothing on screen says what happened or what to do next.
+*House rule:* no prose where the flow already says it. A line describing what the screen already demonstrates, a caption naming what the picture shows and a tooltip restating its label are cut, not reworded: `ui-patterns` → `reference/text-and-icons.md` → *Explanatory prose enters on request*. An empty state, an error, a confirm or a refusal is held to the same test and keeps only what the rest of its screen doesn't say, so where a heading already says what happened, an error's text starts at what to do next: same file → *A line earns its place against the rest of its screen*.
 
 ## Address the reader directly
 
