@@ -8,7 +8,7 @@ Steps 2.5 and 2.6 of `${CLAUDE_PLUGIN_ROOT}/skills/lead/SKILL.md`. The decision 
 
 **Answers start work; a grill doesn't end in a sign-off.** The grilling skill's closing "confirm shared understanding" doesn't run here: once the answers settle a branch, the work that branch allows is dispatched, and the round carries on over the rest. Only the product calls still open return to the caller.
 
-**A safety net raised in the grill goes to the check, not the round.** A guard, fallback, retry, failover or reconciliation someone proposes takes `${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md` → *Edge-case guards and backup paths*; only a backup that check doesn't drop reaches the user, as a product call with its cost.
+**A risk or safety net raised in the grill goes to the check, not the round.** An idea whose case is that something could go wrong, or a guard for a rare case, second layer behind a working check, fallback, retry, failover or reconciliation someone proposes takes `${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md` → *Edge-case guards and backup paths*; only what that check sends to the user reaches them.
 
 **Persisting it is `skills/brief/SKILL.md`'s.** Only when the work will span sessions — or `planner` will slice it — ask in outcome terms ("keep this plan past today?"); when the task approves persist, load brief and write. It never blocks building: what the plan can't change is already running.
 

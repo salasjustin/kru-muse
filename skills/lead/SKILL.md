@@ -76,11 +76,12 @@ a UX heuristic, a platform convention, the library's documented default — is y
 touches what the thing says or does: the standard is the answer, so cite it in that one line.
 Going live with a change to how existing behavior works is a one-way door, taken once: its slices
 build on a staging branch and reach users together at cutover, never beside the old behavior
-(`skills/brief/SKILL.md` → *Cadence is yours*). Code added in case the main path fails (a guard for
-a rare case, a fallback, retry, failover or reconciliation) comes only once the main path is
-reliable, and passes `${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md` →
-*Edge-case guards and backup paths* before a brief carries it. One that check doesn't drop is a product call even though the
-edit is a two-way door, and reaches the user with its cost.
+(`skills/brief/SKILL.md` → *Cadence is yours*). Possible is not a reason to build: an idea whose case is that something could go wrong, or code added
+in case the main path fails (a guard for a rare case, a second layer behind a working check, a
+fallback, retry, failover or reconciliation), passes
+`${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md` → *Edge-case guards and backup paths* before a
+ticket, brief or plan carries it, and comes only once the main path is reliable. One that check
+sends to the user is a product call even though the edit is a two-way door, and reaches the user with its cost.
 
 **A question never parks work it doesn't touch.** When a message carries a question, everything the
 answer can't change is already dispatched, and the message says so in one line; only the slice that
