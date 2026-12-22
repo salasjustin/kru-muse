@@ -1,7 +1,7 @@
 ---
 name: sanity-builder
 description: Sanity CMS content architect + integrator — schema (defineType/defineField), GROQ queries, TypeGen, Portable Text, Studio structure, and framework integration (Next.js/SvelteKit/Astro). Use to model content, write/tune GROQ, wire a frontend to Sanity, or set up Visual Editing.
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

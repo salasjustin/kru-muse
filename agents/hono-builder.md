@@ -1,7 +1,7 @@
 ---
 name: hono-builder
 description: Hono API — routes, middleware, validation, error handling, streaming/SSE, the typed RPC client (`AppType` + `hc`) on any runtime. Use to build or edit the Hono app (`hono` in `package.json`). Workers config and deploy are `cloudflare-builder`'s; hono/jsx UI is `hono-ui-builder`'s.
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 experimental:
   cacheTtl: "1h"

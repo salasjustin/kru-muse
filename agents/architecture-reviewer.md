@@ -2,7 +2,7 @@
 name: architecture-reviewer
 description: Structural review of a change or proposed interface — module boundaries, seams, interface depth, coupling, dependency direction, testability. Use at design time to shape seams before code, or at review time to gate boundary integrity. Correctness is `code-reviewer`'s. Reports and specs; no edits.
 tools: Read, Grep, Glob, Bash, Skill, WebFetch, mcp__context7__resolve-library-id, mcp__context7__query-docs
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 ---
 

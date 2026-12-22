@@ -1,7 +1,7 @@
 ---
 name: sqlite-architect
 description: "SQLite for an embedded local database — pragmas, STRICT schema, the 12-step rebuild, `user_version` migrations, SQLITE_BUSY, backups, driver choice. Use when a feature persists to a local `.db` file (CLI, desktop app, library, local-first tool). Turso/libSQL is `turso-specialist`'s."
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: zapier-specialist
 description: "An app's own Zapier integration — the Platform CLI project (auth, triggers, creates, searches, `push`, Visual Builder `convert`) and the app endpoints Zapier calls (auth test, REST hooks, samples, actions). Use when app events reach Zapier users. The fan-out queue is the platform seat's."
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

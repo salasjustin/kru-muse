@@ -1,7 +1,7 @@
 ---
 name: web-components-builder
 description: Vanilla custom elements with a shadow root — a widget embedded in pages you don't control, or a design system several stacks consume — and UI in a plain TypeScript app that drives the DOM with no framework. Owns its API (attributes in, events out), styling and a11y. Use when no framework renders the UI; UI in a React app is `react-ui-builder`'s.
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 experimental:
   cacheTtl: "1h"

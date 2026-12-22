@@ -1,7 +1,7 @@
 ---
 name: extension-builder
 description: "TypeScript code another program loads or calls, shipped as its own small Node package (a Vite plugin, stdio MCP server, Claude Code channel or small library) with its own pnpm/TS/Biome/Vitest setup. Use to scaffold, fix or publish one. A CLI, script or worker a person runs is `node-developer`'s."
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

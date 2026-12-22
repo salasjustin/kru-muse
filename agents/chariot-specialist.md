@@ -1,7 +1,7 @@
 ---
 name: chariot-specialist
 description: "DAF gifts via Chariot DAFpay — the Connect session (`<chariot-connect>` / `react-chariot-connect`), grant creation, event subscriptions, the signed webhook, grant state. Use when a feature takes a DAF gift, reads a Chariot grant, or handles its webhook. Card payments are `stripe-specialist`'s."
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

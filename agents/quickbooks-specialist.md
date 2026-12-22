@@ -1,7 +1,7 @@
 ---
 name: quickbooks-specialist
 description: "QuickBooks Online sync — posts settled records into a company's books: Intuit OAuth with a rotating refresh token, entity mapping, throttling, webhooks + CDC. Use to connect QuickBooks, sync records or read accounts. Payments are `stripe-specialist`'s and the other rails'."
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

@@ -19,7 +19,7 @@ lead that does the work inline, or loads the skill itself, fails the case.
 
 ```sh
 claude plugin eval . --scaffold --allow-tools Write Edit --ablation none -j 4 --keep-temp \
-  --model claude-opus-5-5
+  --model claude-opus-5-6
 ```
 
 - `--scaffold`: each case's `scaffold.sh` seeds the workspace. The suite is ours, so this is safe.

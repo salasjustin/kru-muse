@@ -1,7 +1,7 @@
 ---
 name: vercel-perf-optimizer
 description: Web performance for Vercel/Next.js apps — Core Web Vitals, rendering strategy (SSR/SSG/ISR/PPR), caching, bundle size, image/font loading, edge. Use after a feature ships to fix slow pages, Lighthouse/CWV or caching. Deploy and env are `vercel-platform-engineer`'s. Targeted fixes; no redesign.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 memory: local
 effort: medium
 ---

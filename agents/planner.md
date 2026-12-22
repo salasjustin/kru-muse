@@ -2,7 +2,7 @@
 name: planner
 description: Turns an already-scoped brief into a persisted, dependency-ordered plan of record in `plan/` — a PRD, a graph of tracer-bullet tickets, or a wayfinder map when the work is too foggy to slice. Use when a change outlives one context or must split into parallel slices. Scoping is `skills/brief/SKILL.md`'s.
 tools: Read, Grep, Glob, Bash, Skill, WebFetch, mcp__context7__resolve-library-id, mcp__context7__query-docs
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: cloudflare-builder
 description: Cloudflare edge-runtime builder — Workers, `cf` CLI and `cloudflare.config.ts` (Wrangler mid-migration), bindings and storage (KV, D1, R2, Queues, Vectorize), Durable Objects, Workflows, Pages, framework-on-Workers adapters. Use to build, configure or deploy on the Workers runtime; owns D1. A Hono app on Workers is `hono-builder`'s.
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

@@ -2,7 +2,7 @@
 name: ux-auditor
 description: Walks a named user flow statically through source — route, loader/action, components, every link, branch and terminal state — and audits it against UX principles, with file:line and a fix each. Use to audit a flow without running it. Rendered breakage is `visual-reviewer`'s. Reports only.
 tools: Read, Grep, Glob, Bash, Skill, WebFetch
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 ---
 

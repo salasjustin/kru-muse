@@ -1,7 +1,7 @@
 ---
 name: express-builder
 description: Express HTTP server, v4 and v5 — app and Router, route paths, middleware order, error handlers, async errors, body parsing, static files, `trust proxy`. Use when `express` is in `package.json`. A Hono app is `hono-builder`'s; a CLI, worker, cron job or daemon with no HTTP is `node-developer`'s.
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 experimental:
   cacheTtl: "1h"
