@@ -315,14 +315,14 @@ def roster_models(text):
     if len(starts) != 1 or len(ends) != 1 or ends[0] < starts[0]:
         die(f"ROSTER.md: the model section needs one {ROSTER_MODEL_START.strip()!r} heading followed by one "
             f"paragraph starting {ROSTER_MODEL_END!r} (found {len(starts)} and {len(ends)}); "
-            "update ROSTER_MODEL_START / ROSTER_MODEL_END in scripts/build-muse.sh to match ROSTER.md")
+            "update ROSTER_MODEL_START / ROSTER_MODEL_END_RE in scripts/build-muse.sh to match ROSTER.md")
     blank = re.compile(r"\n[ \t]*\n").search(text, ends[0])
     start, end = starts[0], (blank.start() + 1 if blank else len(text))
     between = text[start + len(ROSTER_MODEL_START):ends[0]]
     if re.search(r"(?m)^#{1,6} ", between):
         die(f"ROSTER.md: a heading sits between {ROSTER_MODEL_START.strip()!r} and the paragraph starting "
             f"{ROSTER_MODEL_END!r}; the model section would swallow it. update ROSTER_MODEL_START / "
-            "ROSTER_MODEL_END in scripts/build-muse.sh to match ROSTER.md")
+            "ROSTER_MODEL_END_RE in scripts/build-muse.sh to match ROSTER.md")
     return text[:start] + roster_model_section() + text[end:]
 
 # source documents the build changes before the rules apply, by path

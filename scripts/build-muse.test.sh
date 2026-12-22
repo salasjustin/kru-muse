@@ -182,6 +182,14 @@ roster_anchor_fails() { # <label> <sed edit of ROSTER.md>
 }
 roster_anchor_fails "a source ROSTER.md without the closing paragraph fails the build and says so" 's/^Fable [0-9.]* is the premium tier/The premium tier/'
 roster_anchor_fails "a source ROSTER.md without the model heading fails the build and says so" 's/^## Model tiers$/## Models/'
+# the closing anchor takes any Fable version, not only the one upstream names today
+sed 's/^Fable [0-9.]* is the premium tier/Fable 6 is the premium tier/' "$root/ROSTER.md" > "$src/ROSTER.md"
+if cmp -s "$src/ROSTER.md" "$root/ROSTER.md"; then report "a closing paragraph naming another Fable version is swapped out" false "the version edit left ROSTER.md as the source has it"
+else
+  rm -rf "$rout"; bash "$src/scripts/build-muse.sh" "$rout" >/dev/null 2>&1; c=$?
+  check "a closing paragraph naming another Fable version is swapped out" '[ "$c" -eq 0 ] && grep -qF "\`muse-wonder-full-1.0\`" "$rout/ROSTER.md" && ! grep -q "premium tier" "$rout/ROSTER.md"' "exit $c"
+  rm -rf "$rout"
+fi
 cp "$root/ROSTER.md" "$src/ROSTER.md"
 # an unmatched REWORDS anchor fails the build instead of silently shipping Claude wording
 sed 's/your stack is Claude Code itself/your stack is something else/' "$root/skills/lead/SKILL.md" > "$src/skills/lead/SKILL.md"
