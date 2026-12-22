@@ -53,7 +53,7 @@ check "no Claude model name is anywhere in the build" '[ "$scan" -eq 1 ]' "grep 
 mkdir -p "$sandbox/planted"; printf 'pin claude-opus-5-5\n' > "$sandbox/planted/id"; printf 'ask Sonnet\n' > "$sandbox/planted/word"
 check "the Claude model scan finds a planted model id and a planted model word" 'grep -rEl "$model_re" "$sandbox/planted" | wc -l | grep -q "^ *2$"'
 check "the built ROSTER.md carries the generated Muse tier table" 'grep -F "\`code-reviewer\`," "$out/ROSTER.md" | grep -qF "\`muse-wonder-full-1.0\`" && ! grep -qE "premium tier|Why full model IDs" "$out/ROSTER.md"'
-check "a Claude id in a source skill reads as a Muse tier in the built one" 'grep -qE "claude-opus-[0-9]+-[0-9]+" "$root/skills/roster/hire.md" && grep -qF "muse-wonder-full-1.0" "$out/skills/roster/hire.md"'
+check "a Claude id in a source skill reads as a Muse tier in the built one" 'grep -qE "claude-opus-[0-9]+-[0-9]+" "$root/skills/roster/hire.md" && grep -qF "\`muse-wonder-full-1.0\` for code/judgment seats" "$out/skills/roster/hire.md"'
 
 check "reflect ships a Muse-native workflow" '
   grep -qF "\`subagent_spawn\`" "$out/skills/reflect/SKILL.md" \
