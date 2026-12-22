@@ -29,6 +29,8 @@ Previous: 2.1.310 — 2026-10-24, read back to 2.1.296. 2.1.295 — 2026-10-10, 
 | 2.1.293 | Claude Haiku 5.5 (`claude-haiku-5-5`) — $0.10/$0.50 per Mtok to 100k-token prompts, $0.50/$2.50 above; 1M context; retires no sooner than 2027-10-07 | `dispatch-auditor`'s `model:` moved down from sonnet, the one haiku seat; `ROSTER.md` → *Model tiers*; `scripts/audit.sh` pin regex; `roster/hire.md` + `audit.md` pin text; README → *Requirements* |
 | 2.1.296 | `--debug` names an unrecognized frontmatter key in a plugin agent file, with a did-you-mean (`validate --strict` still passes it; checked on a fixture). kru: 0 hits on 2.1.310 | `skills/roster/audit.md` → *Floor*, as the load-time key read; `skills/update/claude.md` Step 5 note |
 | 2.1.311 | `SubagentStop` fires once when a subagent finishes — below it, about twice a minute per running subagent, so `log-return.sh` blocked a seat mid-work for a missing `Return pass:` line | README → *Requirements*, floor ≥ 2.1.311 |
+| 2.1.354 | Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6 (`claude-sonnet-5-6`): same $4/$20 and $2/$10 per Mtok as 5.5, 1M context; Haiku stays `claude-haiku-5-5`, the newest Haiku | every opus- and sonnet-tier seat's `model:`; `ROSTER.md` → *Model tiers*; `roster/hire.md` + `audit.md` pin text; README → *Requirements* (model access, floor ≥ 2.1.354) |
+| — | Fable 5.2 ($8/$40 per Mtok) replaces Fable 5 ($10/$50) as the premium tier no seat pins | `ROSTER.md` → *Model tiers* |
 | — | Correction: `brainstorm-guard.sh` read any transcript line carrying an invocation, tool output included, and locked a session that never brainstormed | the anchor now matches only a string-content user turn; fixtures splice the name |
 
 ### Considered — the user's call

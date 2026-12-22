@@ -1,7 +1,7 @@
 ---
 name: zig-developer
 description: "Zig in a repo with `build.zig` — the build graph and `build.zig.zon`, allocators and ownership, error unions, `std.Io`, comptime, `zig build test`, `zig fmt --check`, cross-compiling. Use for `.zig` files. Bun or TLA+ suites that drive the binary are `test-writer`'s."
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 experimental:
   cacheTtl: "1h"

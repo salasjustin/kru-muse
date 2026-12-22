@@ -2,7 +2,7 @@
 name: code-reviewer
 description: Adversarial correctness review of a diff or files — logic bugs, edge cases, security, error handling, concurrency, fit with the codebase's own conventions. Use for an independent pass (often parallel) after code is written. Structure is `architecture-reviewer`'s. Reports; does not edit.
 tools: Read, Grep, Glob, Bash, Skill, WebFetch, mcp__context7__resolve-library-id, mcp__context7__query-docs
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 experimental:
   cacheTtl: "1h"

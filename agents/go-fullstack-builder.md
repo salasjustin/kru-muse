@@ -1,7 +1,7 @@
 ---
 name: go-fullstack-builder
 description: "Go-served React app, both ends of the wire — the Go `net/http` service (handlers, middleware, JSON contract, graceful shutdown, embedded SPA) and the React data layer (typed api client, query hooks, route glue). Use in a repo with a `go.mod` and a React app. Components are `react-ui-builder`'s."
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 experimental:
   cacheTtl: "1h"

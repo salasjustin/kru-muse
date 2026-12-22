@@ -1,7 +1,7 @@
 ---
 name: paypal-specialist
 description: "PayPal payments + billing — server client, OAuth token cache, Orders v2 checkout and capture, subscriptions, refunds, the signed webhook, settlement state, the PayPal/Venmo JS SDK. Use when a feature takes PayPal or Venmo payments or handles a PayPal webhook. Stripe is `stripe-specialist`'s."
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

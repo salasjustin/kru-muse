@@ -53,7 +53,7 @@ check "no Claude model name is anywhere in the build" '[ "$scan" -eq 1 ]' "grep 
 mkdir -p "$sandbox/planted"; printf 'pin claude-opus-5-5\n' > "$sandbox/planted/id"; printf 'ask Sonnet\n' > "$sandbox/planted/word"
 check "the Claude model scan finds a planted model id and a planted model word" 'grep -rEl "$model_re" "$sandbox/planted" | wc -l | grep -q "^ *2$"'
 check "the built ROSTER.md carries the generated Muse tier table" 'grep -F "\`code-reviewer\`," "$out/ROSTER.md" | grep -qF "\`muse-wonder-full-1.0\`" && ! grep -qE "premium tier|Why full model IDs" "$out/ROSTER.md"'
-check "a Claude id in a source skill reads as a Muse tier in the built one" 'grep -q "claude-opus-5-5" "$root/skills/roster/hire.md" && grep -qF "muse-wonder-full-1.0" "$out/skills/roster/hire.md"'
+check "a Claude id in a source skill reads as a Muse tier in the built one" 'grep -qE "claude-opus-[0-9]+-[0-9]+" "$root/skills/roster/hire.md" && grep -qF "\`muse-wonder-full-1.0\` for code/judgment seats" "$out/skills/roster/hire.md"'
 
 check "reflect ships a Muse-native workflow" '
   grep -qF "\`subagent_spawn\`" "$out/skills/reflect/SKILL.md" \
@@ -180,8 +180,16 @@ roster_anchor_fails() { # <label> <sed edit of ROSTER.md>
   msg=$(bash "$src/scripts/build-muse.sh" "$rout" 2>&1); c=$?
   report "$1" "$([ "$c" -eq 1 ] && printf '%s' "$msg" | grep -qF "ROSTER.md: the model section needs one '## Model tiers' heading" && [ ! -e "$rout" ] && echo true || echo false)" "exit $c [$msg]"
 }
-roster_anchor_fails "a source ROSTER.md without the closing paragraph fails the build and says so" 's/^Fable 5 is the premium tier/The premium tier/'
+roster_anchor_fails "a source ROSTER.md without the closing paragraph fails the build and says so" 's/^Fable [0-9.]* is the premium tier/The premium tier/'
 roster_anchor_fails "a source ROSTER.md without the model heading fails the build and says so" 's/^## Model tiers$/## Models/'
+# the closing anchor takes any Fable version, not only the one upstream names today
+sed 's/^Fable [0-9.]* is the premium tier/Fable 6 is the premium tier/' "$root/ROSTER.md" > "$src/ROSTER.md"
+if cmp -s "$src/ROSTER.md" "$root/ROSTER.md"; then report "a closing paragraph naming another Fable version is swapped out" false "the version edit left ROSTER.md as the source has it"
+else
+  rm -rf "$rout"; bash "$src/scripts/build-muse.sh" "$rout" >/dev/null 2>&1; c=$?
+  check "a closing paragraph naming another Fable version is swapped out" '[ "$c" -eq 0 ] && grep -qF "\`muse-wonder-full-1.0\`" "$rout/ROSTER.md" && ! grep -q "premium tier" "$rout/ROSTER.md"' "exit $c"
+  rm -rf "$rout"
+fi
 cp "$root/ROSTER.md" "$src/ROSTER.md"
 # an unmatched REWORDS anchor fails the build instead of silently shipping Claude wording
 sed 's/your stack is Claude Code itself/your stack is something else/' "$root/skills/lead/SKILL.md" > "$src/skills/lead/SKILL.md"

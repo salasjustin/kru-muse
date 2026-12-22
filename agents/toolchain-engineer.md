@@ -1,7 +1,7 @@
 ---
 name: toolchain-engineer
 description: The repo's tooling substrate — Vite+ (`vp`, one `vite.config.ts`) for `cf` and new projects; the pnpm workspace graph, Turborepo task graph and caching, and Biome or ESLint/Prettier where a repo already runs them. Use to set up or fix a monorepo, wire in a package, tune caching, repair lint+format, or migrate a toolchain. A standalone package's own config is `extension-builder`'s.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 memory: local
 effort: medium
 ---

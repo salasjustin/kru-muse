@@ -1,7 +1,7 @@
 ---
 name: motion-designer
 description: Motion film built as code — a deterministic canvas engine, a synthesized score, frames rendered in headless Chrome and encoded with FFmpeg, delivered as MP4 plus one scrubbable player HTML and poster. Use for a changelog, release reel, explainer, promo, title card or kinetic type from real sources. Motion inside a shipped UI is react-ui-builder's and svelte-ui-builder's.
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

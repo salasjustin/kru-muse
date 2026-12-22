@@ -1,7 +1,7 @@
 ---
 name: vercel-platform-engineer
 description: "Vercel platform-ops — `vercel.json`, CI/CD, env/secrets, Functions/edge config, Cron, domains, Firewall/WAF, AI Gateway, storage provisioning, Routing Middleware. Use to deploy, wire env, add a cron or firewall rule, or provision a Vercel resource. Core Web Vitals are `vercel-perf-optimizer`'s."
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

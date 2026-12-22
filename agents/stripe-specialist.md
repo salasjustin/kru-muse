@@ -1,7 +1,7 @@
 ---
 name: stripe-specialist
 description: "Stripe payments + billing — server client, catalog, Checkout Sessions, subscriptions, Connect, the signed webhook, the entitlement state the app gates on. Use when a feature takes payment, sells a subscription, gates on a plan or handles Stripe webhooks. Identity is `better-auth-specialist`'s."
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: test-writer
 description: Testing work that needs its own context, past a builder's first coverage. Use for a coverage sweep across many files, a red or flaky suite, an exempt seat's logic-dense output, or a repo whose test conventions aren't captured yet. Owns write→run→fix to green; a builder's own tests stay its own.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 memory: local
 experimental:
   cacheTtl: "1h"

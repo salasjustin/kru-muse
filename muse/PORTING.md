@@ -110,7 +110,7 @@ Muse offers `subagent_spawn` only in a workspace it trusts. In an untrusted one 
 
 A seat's `model:` reaches Muse unchanged, so the seat carries the Muse id itself. The tier follows the Claude family: `opus` and `fable` become `muse-wonder-full-1.0`, `sonnet` and `haiku` become `muse-spark-1.3`. The build stops on a seat whose model has no tier.
 
-`ROSTER.md`'s model section, from the *Model tiers* heading through the paragraph starting "Fable 5 is the premium tier", is replaced by a table of which seat runs on which tier, generated from the seat files. The build fails, naming both anchors, when either anchor is missing, appears twice or comes out of order, or when a heading sits between them. Elsewhere in documents, a Claude model id, alias or display name becomes the Muse tier of its family. `--check` fails when a Claude model name appears anywhere in the build, scripts and hooks included.
+`ROSTER.md`'s model section, from the *Model tiers* heading through the paragraph starting "Fable N is the premium tier" (any Fable version), is replaced by a table of which seat runs on which tier, generated from the seat files. The build fails, naming both anchors, when either anchor is missing, appears twice or comes out of order, or when a heading sits between them. Elsewhere in documents, a Claude model id, alias or display name becomes the Muse tier of its family. `--check` fails when a Claude model name appears anywhere in the build, scripts and hooks included.
 
 ## Hooks
 

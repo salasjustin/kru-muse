@@ -1,7 +1,7 @@
 ---
 name: better-auth-specialist
 description: The auth layer via Better Auth — server instance and config, adapter and schema, plugins (2FA, passkey, organization, magic-link, OAuth, SSO), session and cookie policy, typed client. Use when a feature needs authentication, authorization, sessions or SSO. Billing is `stripe-specialist`'s.
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

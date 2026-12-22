@@ -1,7 +1,7 @@
 ---
 name: turso-specialist
 description: "Turso data specialist — embedded engine, Turso Cloud, synced local databases: driver, schema, migrations, queries, tokens, Cloud databases and branches. Use with `@tursodatabase/*`, `@libsql/client`, `libsql`/`pyturso`/`tursogo`, or Turso Cloud. Plain SQLite is `sqlite-architect`'s."
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 ---
 

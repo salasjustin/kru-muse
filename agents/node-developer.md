@@ -1,7 +1,7 @@
 ---
 name: node-developer
 description: "Node.js programs a person, shell or scheduler runs — a CLI and its `bin`, a script, a worker, a cron job, a daemon: flags, stdout/stderr/exit codes, `--json`, stdin, env/config precedence, signals, shutdown. Use to build, fix or publish one. Code another program loads is `extension-builder`'s."
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 experimental:
   cacheTtl: "1h"

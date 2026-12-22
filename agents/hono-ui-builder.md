@@ -1,7 +1,7 @@
 ---
 name: hono-ui-builder
 description: UI written in hono/jsx — server-rendered pages and components, client islands on `hono/jsx/dom`, their CSS and client bundle. Use in a repo with `hono` in `package.json` and `.tsx` importing `hono/jsx`. Routes, middleware and the app entry are `hono-builder`'s.
-model: claude-opus-5-5
+model: claude-opus-5-6
 memory: local
 experimental:
   cacheTtl: "1h"
