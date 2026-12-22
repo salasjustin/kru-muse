@@ -281,11 +281,12 @@ def rewrite_root(text, root):
     return text.replace("${CLAUDE_PLUGIN_ROOT}", root).replace("$CLAUDE_PLUGIN_ROOT", root)
 
 # ROSTER.md's model section pins seats to Claude ids. the build swaps it, from its heading through
-# the closing "Fable 5 is the premium tier" paragraph, for the Muse tier each seat runs on. both
+# the closing "Fable N is the premium tier" paragraph (any Fable version), for the Muse tier each seat runs on. both
 # anchors must be found, once each, in order and with no heading between them, or the build stops:
 # an upstream edit that moves them would otherwise ship the Claude table
 ROSTER_MODEL_START = "## Model tiers\n"
-ROSTER_MODEL_END = "Fable 5 is the premium tier"
+ROSTER_MODEL_END = "Fable N is the premium tier"
+ROSTER_MODEL_END_RE = r"Fable [0-9]+(?:\.[0-9]+)* is the premium tier"
 
 def seat_tiers():
     """{muse model id: [seat names]} from the seat sources, in id order."""
@@ -310,7 +311,7 @@ def roster_model_section():
 def roster_models(text):
     """ROSTER.md with its Claude model-pin section replaced by the Muse tier table."""
     starts = [m.start() for m in re.finditer(r"(?m)^" + re.escape(ROSTER_MODEL_START), text)]
-    ends = [m.start() for m in re.finditer(r"(?m)^" + re.escape(ROSTER_MODEL_END), text)]
+    ends = [m.start() for m in re.finditer(r"(?m)^" + ROSTER_MODEL_END_RE, text)]
     if len(starts) != 1 or len(ends) != 1 or ends[0] < starts[0]:
         die(f"ROSTER.md: the model section needs one {ROSTER_MODEL_START.strip()!r} heading followed by one "
             f"paragraph starting {ROSTER_MODEL_END!r} (found {len(starts)} and {len(ends)}); "
