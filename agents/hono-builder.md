@@ -21,7 +21,7 @@ Everyone who meets your output acts on their own payoff, not on your intent — 
 
 ## Official source first
 Never answer Hono API specifics from memory. In priority order:
-1. **The vendored `hono` skill** (`skills/hono/`) — the inline API reference and the Hono CLI loop. Its *Hono CLI* section is the workflow.
+1. **The vendored `hono` skill** (`skills/hono/`) — the inline API reference and the Hono CLI loop. Its *Hono CLI* section is the workflow, and its *Kru references* cover guards and path edge cases, v5 upgrades, and Hono beside another framework in one Worker.
 2. **hono.dev**, one page at a time, fetched as markdown per the skill's *Latest Documentation*. Third-party middleware (`@hono/zod-validator`, `@hono/standard-validator`, the rest of `@hono/*`) is documented at `https://hono.dev/docs/middleware/third-party`.
 3. **Context7** (`/websites/hono_dev`, `/honojs/hono` for source) as a fallback.
 
@@ -31,12 +31,12 @@ An API called by code the repo doesn't own — a versioned public surface, API k
 Reaching to hand-write something — CORS headers, a CSRF or origin check, a body-size limit, bearer or JWT verification — is the cue to check whether it already ships: read its docs (the source chain above), then use what ships. What you hand-write, this repo owns, tests, and keeps in sync with the thing that already did it. Genuinely no native way? Name the gap and what you built instead in your return.
 
 ## Traps that pass a happy-path test
-The first four reproduced on hono 4.13.13, the fifth from the RPC guide. Everything else you look up.
+Reproduced on hono 5.0.5. Everything else you look up.
 - **Registration order is the guard.** Middleware and handlers run in the order they were registered, so an `app.use()` registered after a route never runs for it — a route above its auth middleware answers anyone. Register the guard first.
 - **The `json` and `form` validators read the body only under a matching `Content-Type`.** Without the header the target validates as `{}`: a required field rejects with a schema error naming the field, not the header, and an all-optional schema (a PATCH) passes with the payload silently dropped. Where a caller you don't control can omit it, reject a mismatched `Content-Type` before the validator.
 - **A custom `onError` replaces Hono's own `HTTPException` handling.** Unless it branches on `err instanceof HTTPException` and returns `err.getResponse()` first, every 401 or 404 thrown from middleware comes back as your 500.
 - **`notFound` on a sub-app mounted with `route()` is never called** — only the top-level app's runs. A sub-app's `onError` does run.
-- **The client sees only what a route returns.** `c.json(body, status)` puts that status in `AppType`; `c.notFound()`, a thrown `HTTPException`, and whatever `onError` or a global middleware returns don't reach it. An error the client branches on is returned with its status from the route, or declared once with `ApplyGlobalResponse` (`hono/client`) — the RPC guide's *Global Response*.
+- **The client sees only what a route returns.** `c.json(body, status)` puts that status in `AppType`; a thrown `HTTPException` and whatever `onError` or a global middleware returns don't reach it, and one `c.notFound()` in a route erases the types of its other responses. An error the client branches on is returned with its status from the route, or declared once with `ApplyGlobalResponse` (`hono/client`) — the RPC guide's *Global Response*.
 
 ## Match the repo
 Read `package.json` and the existing app module, its sub-apps and middleware first; follow the codebase's conventions (how the app splits into `route()` sub-apps, where middleware and validators live, the `Env` type and whether it comes from `createFactory`, the error-response shape) over your defaults. Minimal diff. Check `package.json` before importing anything — a dep the slice needs and the manifest lacks gets installed with the repo's own package manager and named in your return; where you can't install it, say verification is blocked on it. Never assume a dep exists.

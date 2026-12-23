@@ -4,15 +4,28 @@ description: Use when building Hono web applications or when the user asks about
 user-invocable: false
 ---
 
-<!-- vendored verbatim from `honojs/skills` main:skills/hono @ f8ecd01 (MIT; LICENSE kept; `user-invocable: false` added to frontmatter).
+<!-- vendored from `honojs/skills` main:skills/hono @ f8ecd01 (MIT; LICENSE kept).
      Hono's own agent skill — inline API reference plus the Hono CLI request/batch/snapshot loop. backs the `hono-builder` and `hono-ui-builder` seats.
-     its sibling `hono-jsx` (server-rendered pages) is left upstream: the seat builds the API side only.
-     re-sync: re-download skills/hono/SKILL.md from the honojs/skills repo.
+     its sibling `hono-jsx` (server-rendered pages) is left upstream; the `hono-ui-builder` row in `SOURCES.md` says why.
+     re-sync: re-download skills/hono/SKILL.md from the honojs/skills repo, then re-apply what upstream still lacks:
+     (1) `user-invocable: false` in the frontmatter;
+     (2) the released packages: `@hono/cli` and `create-hono@latest` for upstream's `@next`, its two TODO comments removed, and the 1.0.1 command list;
+     (3) two import lines that fail on 5.0.5: `appendTrailingSlash` for `trailingSlash`, and `getConnInfo` from the adapter package, since `hono/conninfo` exports types only;
+     (4) the `basicAuth` example registered with `app.use`, since upstream's `app.post` leaves GET open;
+     (5) the *Kru references* section. `references/routing.md`, `references/v5.md` and `references/inside-a-worker.md` are Kru-authored and kept as is.
      -->
 
 # Hono Skill
 
 Build Hono web applications. This skill provides inline API knowledge for AI. Use Hono CLI to inspect and test the app.
+
+## Kru references
+
+Read the one that matches before you write or review the code:
+
+- **A guard, a param used in a file path, object key or upstream URL, a regex or suffix route, a trailing slash, HEAD, or 404 against 405** → [`references/routing.md`](references/routing.md). Also when a route answers 404 or skips its middleware for no visible reason.
+- **Adding `hono`, bumping it, or a repo that resolves it below 5.0.5, v4 included** → [`references/v5.md`](references/v5.md): the lowest safe version, and what v5 changes without an error.
+- **Hono in a Worker that also serves another framework, or loaded on demand** → [`references/inside-a-worker.md`](references/inside-a-worker.md).
 
 ## Latest Documentation
 
@@ -26,23 +39,19 @@ curl -H "Accept: text/markdown" https://hono.dev/docs/helpers/cookie
 
 Verify with [Hono CLI](https://github.com/honojs/cli), not with throwaway scripts or a dev server. It is a dev dependency (projects from `create-hono` already have it), loads the app in-process with `app.request()`, and prints JSON. Install it if missing, then read its help:
 
-<!-- TODO at the 1.0 release: change @hono/cli@next to @hono/cli -->
-
 ```bash
-npm install -D @hono/cli@next
+npm install -D @hono/cli
 npx hono --help
 ```
 
-Follow the note at the top. It explains the JSON output contract and the workflow. `npx hono <command> --help` has examples and notes for each command (`routes`, `request`, `batch`, `snapshot`, `benchmark`, `ssg`, `init`).
-
-<!-- TODO at the Hono v5 GA: change `npm create hono@next` to `npm create hono@latest` here and in hono-jsx -->
+Follow the note at the top. It explains the JSON output contract and the workflow. `npx hono <command> --help` has examples and notes for each command (`routes`, `request`, `batch`, `snapshot`, `benchmark`, `ssg`, `init`, `diff`, `browse`, `agent-init`).
 
 Notes:
 
 - `npx hono routes` lists the routes; `npx hono request /path` sends one request — no server needed. If the app is not at the default path (`src/index.ts`), pass the file to every command: `npx hono request / src/app.ts`. Do not pass credentials directly in CLI arguments; use environment variables for sensitive values.
 - Cloudflare bindings (KV, D1, R2, vars) reach `c.env` automatically — no server, no flag. In a project with `cloudflare.config.ts` (the `cf` CLI) and a Vite config, `request`, `batch`, and `snapshot` run through the Vite dev server by default, and `c.env` has the local bindings; `request` and `batch` default to Vite as well in a Vite project with no `src/index.*` (an app built by a Vite plugin; `snapshot` still needs the file), and `--runtime vite` selects it explicitly. In a project with a wrangler config, the app runs on Node.js with the real local bindings loaded; for the full Workers runtime there, add `--runtime workerd` (pass no file argument; the entry is `main` in the wrangler config). `--trace`, `--watch`, and a file argument run the app on Node.js, where `c.env` is empty in a `cf` project.
 - `routes` and `snapshot` also load apps that import `cloudflare:workers` (Durable Objects); the import is stubbed while the routes are read.
-- To add a Hono app to an existing directory, run `npx hono init --template cloudflare-workers` (or `nodejs`, `bun`, `deno`, ...; without `--template` it is detected from the files in the directory), then install the dependencies. It copies the `create-hono` template and never overwrites an existing file. For an empty directory, `npm create hono@next` does the same with prompts.
+- To add a Hono app to an existing directory, run `npx hono init --template cloudflare-workers` (or `nodejs`, `bun`, `deno`, ...; without `--template` it is detected from the files in the directory), then install the dependencies. It copies the `create-hono` template and never overwrites an existing file. For an empty directory, `npm create hono@latest` does the same with prompts.
 - For several requests, or a flow that keeps state (POST, then use the returned id), run them in one `hono batch -` call. One JSON object per line; `save` a value and use it as `{{id}}` in later steps. The steps share one app instance. Declare the expected status/body per step with `expect` (body is a deep partial match) and iterate until the summary shows `"failed": 0`:
 
   ```bash
@@ -303,12 +312,12 @@ import { methodNotAllowed } from 'hono/method-not-allowed'
 import { languageDetector } from 'hono/language'
 import { some, every, except } from 'hono/combine'
 import { contextStorage, getContext } from 'hono/context-storage'
-import { trailingSlash, trimTrailingSlash } from 'hono/trailing-slash'
+import { appendTrailingSlash, trimTrailingSlash } from 'hono/trailing-slash'
 
 // Registration
 app.use(logger()) // all routes
 app.use('/api/*', cors()) // specific path
-app.post('/api/*', basicAuth({ username: 'admin', password: 'secret' }))
+app.use('/api/*', basicAuth({ username: 'admin', password: 'secret' }))
 ```
 
 ### Custom Middleware
@@ -586,14 +595,13 @@ type ResType = InferResponseType<typeof client.posts.$post, 200>
 Helpers are utility functions imported from `hono/<helper-name>`:
 
 ```ts
-import { getConnInfo } from 'hono/conninfo'
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie'
 import { css, Style } from 'hono/css'
 import { createFactory } from 'hono/factory'
 import { html, raw } from 'hono/html'
 import { stream, streamText, streamSSE } from 'hono/streaming'
 import { testClient } from 'hono/testing'
-import { upgradeWebSocket } from '@hono/cloudflare-workers' // or another @hono/<runtime> adapter package
+import { getConnInfo, upgradeWebSocket } from '@hono/cloudflare-workers' // or another @hono/<runtime> adapter package
 ```
 
 Available helpers: Accepts, Adapter, ConnInfo, Cookie, css, Dev, Factory, html, JWT, Proxy, Route, SSG, Streaming, Testing, WebSocket.
