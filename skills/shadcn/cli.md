@@ -2,7 +2,7 @@
 
 Configuration is read from `components.json`.
 
-> **IMPORTANT:** Always run commands using the project's package runner: `npx shadcn@latest`, `pnpm dlx shadcn@latest`, or `bunx --bun shadcn@latest`. Check `packageManager` from project context to choose the right one. Examples below use `npx shadcn@latest` but substitute the correct runner for the project.
+> **IMPORTANT:** Always run commands using the project's package runner: `npx shadcn@latest`, `pnpm dlx shadcn@latest`, or `bunx --bun shadcn@latest`. Check the lockfile, or `packageManager` in `package.json`, to choose the right one. Examples below use `npx shadcn@latest` but substitute the correct runner for the project.
 
 > **IMPORTANT:** Only use the flags documented below. Do not invent or guess flags — if a flag isn't listed here, it doesn't exist. The CLI auto-detects the package manager from the project's lockfile; there is no `--package-manager` flag.
 
@@ -29,6 +29,7 @@ Initializes shadcn/ui in an existing project or creates a new project (when `--n
 | ----------------------- | ----- | --------------------------------------------------------- | ------- |
 | `--template <template>` | `-t`  | Template (next, start, vite, next-monorepo, react-router) | —       |
 | `--preset [name]`       | `-p`  | Preset configuration (named, code, or URL)                | —       |
+| `--base <base>`         | `-b`  | Component library (`base`, `radix`, `aria`, `ui-sdk`)     | —       |
 | `--yes`                 | `-y`  | Skip confirmation prompt                                  | `true`  |
 | `--defaults`            | `-d`  | Use defaults (`--template=next --preset=base-nova`)       | `false` |
 | `--force`               | `-f`  | Force overwrite existing configuration                    | `false` |
@@ -179,7 +180,7 @@ button
   examples  https://raw.githubusercontent.com/.../examples/button-example.tsx
 ```
 
-Some components include an `api` link to the underlying library (e.g. `cmdk` for the command component).
+Some components include an `api` link to the underlying library (e.g. `cmdk` for the command component). In a `ui-sdk` project the `docs` link points to ui-sdk.dev (or to the Base UI page for shadcn-only components), and the same UI SDK pages ship in `node_modules/@ui-sdk/react/docs/`.
 
 ### `diff` — Check for updates
 
@@ -201,35 +202,35 @@ Displays project info and `components.json` configuration. Run this first to dis
 
 | Field                | Type      | Meaning                                                            |
 | -------------------- | --------- | ------------------------------------------------------------------ |
-| `framework`          | `string`  | Detected framework (`next`, `vite`, `react-router`, `start`, etc.) |
+| `framework`          | `string`  | Framework label (e.g. `Next.js`, `Vite`)                           |
+| `frameworkName`      | `string`  | Framework id (`next-app`, `vite`, `react-router`, etc.)            |
 | `frameworkVersion`   | `string`  | Framework version (e.g. `15.2.4`)                                  |
-| `isSrcDir`           | `boolean` | Whether the project uses a `src/` directory                        |
-| `isRSC`              | `boolean` | Whether React Server Components are enabled                        |
-| `isTsx`              | `boolean` | Whether the project uses TypeScript                                |
+| `srcDirectory`       | `boolean` | Whether the project uses a `src/` directory                        |
+| `rsc`                | `boolean` | Whether React Server Components are enabled                        |
+| `typescript`         | `boolean` | Whether the project uses TypeScript                                |
 | `tailwindVersion`    | `string`  | `"v3"` or `"v4"`                                                   |
-| `tailwindConfigFile` | `string`  | Path to the Tailwind config file                                   |
-| `tailwindCssFile`    | `string`  | Path to the global CSS file                                        |
-| `aliasPrefix`        | `string`  | Import alias prefix (e.g. `@`, `~`, `@/`)                          |
-| `packageManager`     | `string`  | Detected package manager (`npm`, `pnpm`, `yarn`, `bun`)            |
+| `tailwindConfig`     | `string`  | Path to the Tailwind config file                                   |
+| `tailwindCss`        | `string`  | Path to the global CSS file                                        |
+| `importAlias`        | `string`  | Import alias prefix (e.g. `@`, `~`, `@/`)                          |
 
 **Components.json fields:**
 
-| Field                | Type      | Meaning                                                                                    |
-| -------------------- | --------- | ------------------------------------------------------------------------------------------ |
-| `base`               | `string`  | Primitive library (`radix` or `base`) — determines component APIs and available props      |
-| `style`              | `string`  | Visual style (e.g. `nova`, `vega`)                                                         |
-| `rsc`                | `boolean` | RSC flag from config                                                                       |
-| `tsx`                | `boolean` | TypeScript flag                                                                            |
-| `tailwind.config`    | `string`  | Tailwind config path                                                                       |
-| `tailwind.css`       | `string`  | Global CSS path — this is where custom CSS variables go                                    |
-| `iconLibrary`        | `string`  | Icon library — determines icon import package (e.g. `lucide-react`, `@tabler/icons-react`) |
-| `aliases.components` | `string`  | Component import alias (e.g. `@/components`)                                               |
-| `aliases.utils`      | `string`  | Utils import alias (e.g. `@/lib/utils`)                                                    |
-| `aliases.ui`         | `string`  | UI component alias (e.g. `@/components/ui`)                                                |
-| `aliases.lib`        | `string`  | Lib alias (e.g. `@/lib`)                                                                   |
-| `aliases.hooks`      | `string`  | Hooks alias (e.g. `@/hooks`)                                                               |
-| `resolvedPaths`      | `object`  | Absolute file-system paths for each alias                                                  |
-| `registries`         | `object`  | Configured custom registries                                                               |
+| Field                          | Type      | Meaning                                                                                    |
+| ------------------------------ | --------- | ------------------------------------------------------------------------------------------ |
+| `base`                         | `string`  | Primitive library (`base`, `radix`, `aria`, `ui-sdk`). Determines component APIs and props |
+| `style`                        | `string`  | Visual style, usually prefixed with the base (e.g. `base-nova`, `ui-sdk-vega`)             |
+| `rsc`                          | `boolean` | RSC flag from config                                                                       |
+| `typescript`                   | `boolean` | TypeScript flag                                                                            |
+| `resolvedPaths.tailwindConfig` | `string`  | Tailwind config path                                                                       |
+| `resolvedPaths.tailwindCss`    | `string`  | Global CSS path — this is where custom CSS variables go                                    |
+| `iconLibrary`                  | `string`  | Icon library — determines icon import package (e.g. `lucide-react`, `@tabler/icons-react`) |
+| `aliases.components`           | `string`  | Component import alias (e.g. `@/components`)                                               |
+| `aliases.utils`                | `string`  | Utils import alias (e.g. `@/lib/utils`)                                                    |
+| `aliases.ui`                   | `string`  | UI component alias (e.g. `@/components/ui`)                                                |
+| `aliases.lib`                  | `string`  | Lib alias (e.g. `@/lib`)                                                                   |
+| `aliases.hooks`                | `string`  | Hooks alias (e.g. `@/hooks`)                                                               |
+| `resolvedPaths`                | `object`  | Absolute file-system paths for each alias                                                  |
+| `registries`                   | `object`  | Configured custom registries                                                               |
 
 **Links fields:**
 
@@ -287,4 +288,4 @@ Ask the user first: **overwrite**, **merge**, or **skip** existing components?
 - **Merge** → `npx shadcn@latest init --preset <code> --force --no-reinstall`, then run `npx shadcn@latest info` to get the list of installed components and use the [smart merge workflow](./SKILL.md#updating-components) to update them one by one, preserving local changes. Use when the user has customized components.
 - **Skip** → `npx shadcn@latest init --preset <code> --force --no-reinstall`. Only updates config and CSS variables, leaves existing components as-is.
 
-Always run preset commands inside the user's project directory. `apply` only works in an existing project with a `components.json` file. The CLI automatically preserves the current base (`base` vs `radix`) from `components.json`. If you must use a scratch/temp directory (e.g. for `--dry-run` comparisons), pass `--base <current-base>` explicitly — preset codes do not encode the base.
+Always run preset commands inside the user's project directory. `apply` only works in an existing project with a `components.json` file. The CLI automatically preserves the current base (`base`, `radix`, `aria` or `ui-sdk`) from `components.json`. If you must use a scratch/temp directory (e.g. for `--dry-run` comparisons), pass `--base <current-base>` explicitly — preset codes do not encode the base.
