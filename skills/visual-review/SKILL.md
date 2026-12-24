@@ -69,6 +69,7 @@ Run an axis only when the component's cue matches it; say which you dropped and 
 ## What to catch
 - **Spec mismatches** — wrong spacing, type, colour role, missing/extra element, wrong breakpoint behavior vs mockup at 1440 or 375.
 - **Rendered residue** — the list in `${CLAUDE_PLUGIN_ROOT}/references/ai-tells-design.md` → *Content*: one leftover tells the reader nobody finished the page.
+- **Strung facts** — `Ends 3 Dec · 41 supporters`: facts joined on one line by a dot or another separator, whether or not the mockup shows it. Facts the build sets apart where the mockup joins them are right, never a spec mismatch (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/lists-and-rows.md` → *Each fact about an item gets its own place*).
 - **Missing or broken states** per build spec.
 - **Overflow/clipping**, unreadable text, broken layout, assets wrong.
 - **Ambiguous grouping** — see `${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/layout.md` when it affects match to spec.

@@ -5,7 +5,7 @@ The production half: what the app does when the terminal is too small, the data 
 ## The minimum-size gate
 Pick `minWidth × minHeight` from the densest screen, not the simplest — a menu survives `40×10`, a six-column table does not. `80×24` is the conventional floor.
 
-Re-check on **every** resize event, not at startup. Below the floor, render one centered line (`Terminal too small — resize to at least 80×24`) and nothing else; a frame folded into itself reads as a crash and costs a bug report.
+Re-check on **every** resize event, not at startup. Below the floor, render one centered line (`Terminal too small. Resize to at least 80×24.`) and nothing else; a frame folded into itself reads as a crash and costs a bug report.
 
 ## Backpressure — count what you drop
 A log tail, an event feed or a metrics stream pushes faster than 60 frames a second can show, and the naive loop has two failure modes: unbounded memory, or a view that falls minutes behind while looking live.

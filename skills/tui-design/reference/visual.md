@@ -38,7 +38,7 @@ Alignment is the cheapest quality signal available: numbers right-aligned, text 
 Most TUIs converge on the same three bands, and diverging from it costs the user their priors:
 
 ```
-┌ title / breadcrumb / connection state ─────────────┐   1 row
+┌ title   breadcrumb   connection state ─────────────┐   1 row
 │                                                    │
 │  content — the pane that grows with the terminal   │   flex
 │                                                    │

@@ -18,11 +18,11 @@ Relations, except *Choosing type*, which is values craft. The exact numbers a re
 **Default it corrects:** a centred block of four lines, a centred row of feature blurbs where one runs long, justified text with rivers.
 **Rule:** left-align (start-align) by default. Centre only headlines and short standalone blocks, two or three lines at most — where one of a centred set runs long, shorten the copy rather than switch alignment. Numbers compared down a column are right-aligned (`ui-patterns` → `reference/lists-and-rows.md` carries the digits). Justified text always ships with `hyphens: auto`.
 
-## A metadata line reads in one glance
+## A metadata line gives each fact its own place
 
-**Default it corrects:** a chain of facts on one line — `author · date · 4 min · category`, or the same run joined by commas.
-**Rule:** the shape is the failure, not the separator: swapping `·` for commas reads the same. Facts share a line while they read as one phrase in one glance — a byline's `author · date · 4 min read`, an issue row's `#123 · opened 3d ago by x`; past that, or where a fact doesn't join the phrase, it gets its own element, line or pill.
-**Check:** every meta line on the artboard reads as one phrase at a glance.
+**Default it corrects:** a chain of facts on one line, joined by middle dots, any other separator or commas: `author · date · 4 min · category`.
+**Rule:** each fact is its own element, set apart by a gap, a line or a column: a byline is an author, a date and a reading time with space between them. Facts that truly make one phrase are written as one ("Opened 3 days ago by Mara"). The full rule and what to search for: `ui-patterns` → `reference/lists-and-rows.md` → *Each fact about an item gets its own place*.
+**Check:** no meta line on the artboard, sample text included, joins facts with a character.
 
 ## Line-height tracks size and measure
 

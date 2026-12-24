@@ -116,16 +116,18 @@ The focus ring moves to the card, since the link's own box is just the title.
 
 ## Each fact about an item gets its own place
 
-**Trigger:** a row, card subtitle, header or meta line carrying several facts about one item — location, an ID, a type, a status, a date.
-**Pattern:** give each fact a place that says what it is: a column in a table, a label/value pair in a ledger (`<dl>`), a status as bare text in its own ink (`text-and-icons.md`), a secondary fact on its own line. A word that names a fact (`Status`, `To`) is drawn as a label — above its control, or in its own weight — never inline in the run of its value. Where the facts truly are one phrase, write the phrase ("Riverside, CA, since 2019"), not a list.
-**Default it corrects:** `Riverside, CA · EIN 12-3456789 · Active` — facts strung together with middle dots (or `|`, `•`, `/`) into one line of text — or a `To` set in the same weight as the name after it.
+**Trigger:** a row, card subtitle, header, caption or meta line carrying several facts about one item — location, an ID, a type, a status, a date — in shipped UI, a mockup, sample data or a usage note's example.
+**Pattern:** cut any fact the screen already shows, then give each one left its own element, spaced by a gap, or its own line or column, in a place that says what it is: a column in a table, a label/value pair in a ledger (`<dl>`), a status as bare text in its own ink (`text-and-icons.md`), a secondary fact on its own line. Space separates facts; a character never does. A word that names a fact (`Status`, `To`) is drawn as a label — above its control, or in its own weight — never inline in the run of its value. Where the facts truly are one phrase, or only plain text fits (an `<option>`, an `aria-label`, a notification), write the phrase in words ("41 supporters, ends 3 Dec").
+**Default it corrects:** `Riverside, CA · EIN 12-3456789 · Active` — facts strung into one line of text with middle dots, or with `•`, `|`, `/`, a dash or commas that don't read as a phrase, typed in the string or drawn between elements by CSS — or a `To` set in the same weight as the name after it.
 **Why:** the dot hides what each fact is: the reader has to recognise an EIN by its shape, a status by its word, and the order differs row to row. A dot-joined string can't align down a list, sort, truncate one fact without cutting another, or carry a label for assistive tech, which reads it as one run-on sentence. Each fact in its own place is scannable in a column and readable by name. A label drawn like its value can't be told from part of it.
 **Shape:**
 ```html
 <dl class="ledger"><dt>Location</dt><dd>Riverside, CA</dd><dt>EIN</dt><dd>12-3456789</dd></dl>
 <span class="status">Active</span>
+<p class="meta"><span>41 supporters</span><span>Ends 3 Dec</span></p> <!-- .meta { display: flex; flex-wrap: wrap; gap: var(--space) } -->
 ```
-**Applies when:** the facts are different kinds. A breadcrumb or a list of like items ("Tags: a, b, c") is a sequence, and its separator carries order or membership. A design system that settles label styling in writing wins over how a label is set apart.
+**Search:** `grep -niE '·|•|&(middot|centerdot|bull(et)?);|&#(0*(183|8226)|x0*(b7|2022));|\\(u\{?|x)?0*(b7|2022)'` over the UI lines you wrote finds the dots; read each meta line for the other separators. Leave a list bullet, a masked value (`•••• 4242`) and maths.
+**Applies when:** always, for facts of different kinds. Where a neighbouring screen, the mockup or approved copy joins them, build yours apart and name the divergence in your return. A breadcrumb's separator carries order, so it stays. Like items take commas ("Tags: a, b, c") or an element each. A page's `<title>` holds no elements, so one `|` may set the page apart from the site. A design system that settles label styling in writing wins over how a label is set apart.
 
 ## A status's explanation is a (!) tooltip beside it, never an extra row
 

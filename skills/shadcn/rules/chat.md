@@ -152,7 +152,7 @@ separate spinner.
   </AttachmentMedia>
   <AttachmentContent>
     <AttachmentTitle>homepage-feedback.pdf</AttachmentTitle>
-    <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+    <AttachmentDescription>2.4 MB</AttachmentDescription>
   </AttachmentContent>
   <AttachmentActions>
     <AttachmentAction>

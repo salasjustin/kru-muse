@@ -54,7 +54,8 @@ Each line: the tell, what to draw instead, the source.
 - **`01 / 4` micro-pagination**: leave it out when the reader can count. `v2 §9.F`.
 - **Step labels** (`Step 1`, `Phase 01`): the verb and its object is the label. `v2 §9.F`.
 - **A pulsing status dot**: a pulse only for data that is live and changing; otherwise a still, labelled indicator. `imp detector pulsing-dot`.
-- **A colored status dot on every row, nav item or badge**: a dot only for a real state, and rarely; a middle dot (`·`) only between facts that read as one phrase (`${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/text.md` → *A metadata line reads in one glance*). `v2 §9.F` (separators and dots).
+- **A colored status dot on every row, nav item or badge**: a dot only for a real state, and rarely. `v2 §9.F` (separators and dots).
+- **Facts strung on one line with middle dots** (`Ends 3 Dec · 41 supporters`), or with `•`, `|`, `/` or a dash, sample text included: each fact in its own element, line or column, or one phrase in words (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/lists-and-rows.md` → *Each fact about an item gets its own place*). Stricter than `v2 §9.F` (separators and dots), which rations the dot.
 - **A hairline above and below every row of a list**: one rule between rows, or none. `v2 §9.F` (lists and dividers).
 - **Emoji as UI**: a glyph from the repo's icon list. `v2 §3.D`.
 - **Hand-rolled icons and decorative SVGs**: a named glyph from the repo's list; a mark or illustration is a deliberate addition in the part map. `v2 §3.C`, `§4.8`, `§9.E`.

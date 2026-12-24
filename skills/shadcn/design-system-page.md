@@ -76,18 +76,18 @@ When the repo's design system names APCA — in `## Design system` (`AGENTS.md`,
 
 ### Palette
 
-Swatches grouped the way the DESIGN.md groups them (brand, surfaces, text, status, accents). Label each with its DESIGN.md name and token, for example "Warm Stone · `surface-warm`". Show `border`, `input`, `ring`, `chart-1…5` and `sidebar-*` here too.
+Swatches grouped the way the DESIGN.md groups them (brand, surfaces, text, status, accents). Label each with its DESIGN.md name, and its token on the line below: "Warm Stone", then `surface-warm`. Show `border`, `input`, `ring`, `chart-1…5` and `sidebar-*` here too.
 
 ### Typography
 
 A specimen table, one row per type token (Cloudscape, Carbon, Atlassian):
 
-| Column   | Content                                           |
-| -------- | ------------------------------------------------- |
-| Token    | `type-display-lg`                                 |
-| Spec     | size / line height / weight / tracking            |
-| Use      | "Section heads", taken from the DESIGN.md         |
-| Specimen | Real copy set in the token, truncated to one line |
+| Column   | Content                                            |
+| -------- | -------------------------------------------------- |
+| Token    | `type-display-lg`                                  |
+| Spec     | Size, line height, weight, tracking: a column each |
+| Use      | "Section heads", taken from the DESIGN.md          |
+| Specimen | Real copy set in the token, truncated to one line  |
 
 Group the rows display → title → body → label/caption → code. Below the table, show one paragraph of running text at body size, with a link and inline code, so line length and rhythm are visible.
 
@@ -97,7 +97,7 @@ The base unit and the scale as labeled horizontal bars (Carbon, Atlassian), then
 
 ### Radius
 
-The same box at every step, labeled with the token, the value and what uses it (Material 3). Example: `md · 8px · buttons, inputs`.
+The same box at every step, labeled with the token, the value and what uses it (Material 3), one per line: `md`, `8px`, "Buttons and inputs".
 
 ### Elevation
 
