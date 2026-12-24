@@ -1,6 +1,6 @@
 # Move from Ark UI
 
-Compared on `@ark-ui/react@5.37.2` and `@ui-sdk/react@0.1.0-beta.26`. The common props of tooltip, tabs and slider are mapped below. For a prop with no row, or another part, apply *What changes everywhere* and read both packages' installed types. In another framework, take the names from its adapters' installed types too.
+Compared on `@ark-ui/react@5.37.2` and `@ui-sdk/react@0.1.0-beta.26`. The common props of tooltip, tabs and slider are mapped below, and those of the password, date, file and image inputs in [migrate-from-ark-inputs.md](migrate-from-ark-inputs.md). For a prop with no row, or another part, apply *What changes everywhere* and read both packages' installed types. In another framework, take the names from its adapters' installed types too.
 
 ## Order the move
 
@@ -168,10 +168,10 @@ While a key is held, Ark ends the change on every repeat. UI SDK commits once, w
 
 ## Open upstream reports
 
-These were open in `vercel-labs/ui` when this file was written, and none was reproduced here. Before you rely on one or work around it, check it: `gh issue view <number> -R vercel-labs/ui --json state,title`.
+These were open in `vercel-labs/ui` when this file was written. Only the Date Input one was reproduced here. Before you rely on one or work around it, check it: `gh issue view <number> -R vercel-labs/ui --json state,title`.
 
 - **Modal Dialog** · [#2342](https://github.com/vercel-labs/ui/issues/2342): a script that adds its own overlay to `body`, such as Stripe's 3D Secure step or Plaid Link, can't be seen or used over an open modal dialog. Plan checkout and account linking outside the modal.
-- **Date Input, Date Picker** · [#2343](https://github.com/vercel-labs/ui/issues/2343): the segmented input takes one date. A range has only the picker with a free-text input.
+- **Date Input, Date Picker** · [#2343](https://github.com/vercel-labs/ui/issues/2343): the segmented input takes one date. On beta.26, `mode="range"` with two dates is a type error on `DateInput`, and when forced it shows one empty date, submits an empty string and logs nothing. Use two inputs, or the Date Picker with a free-text input.
 - **Button, Menu item, toast action** · [#2117](https://github.com/vercel-labs/ui/issues/2117): in production, an error thrown in the part's action handler is caught and never logged, so error tracking misses it. The report's workaround is to call `reportError(error)` in the handler and rethrow.
 - **Popover shown as a sheet** · [#1022](https://github.com/vercel-labs/ui/issues/1022): in Safari on iOS, the trigger's row can keep the sheet's width from the second open.
 - **Select shown as a sheet inside a sheet dialog** · [#1433](https://github.com/vercel-labs/ui/issues/1433): with the on-screen keyboard up on iOS, tapping the trigger can close the keyboard and show no sheet.

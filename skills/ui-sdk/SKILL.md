@@ -17,6 +17,10 @@ Then read the file for the part you're building:
 | Tabs | [references/tabs.md](references/tabs.md) |
 | Tooltip | [references/tooltip.md](references/tooltip.md) |
 | Slider, one value or a range | [references/slider.md](references/slider.md) |
+| Password Input | [references/password-input.md](references/password-input.md) |
+| Date Input, one date or a range | [references/date-input.md](references/date-input.md) |
+| File Input | [references/file-input.md](references/file-input.md) |
+| Image Cropper | [references/image-cropper.md](references/image-cropper.md) |
 | Any part replacing its `@ark-ui/*` version, or a repo with both packages | [references/migrate-from-ark.md](references/migrate-from-ark.md), then the part's own file |
 
 A part without a file here has its page in the installed docs. The rules below cover it too.
@@ -31,6 +35,22 @@ To refuse a change to a controlled part, call `details.cancel()` in the callback
 - Cancelling while still passing a new `value` shows the new one.
 
 Test cancellation on an uncontrolled part: refuse the first attempt, check that the state held, then check that the next attempt works. With a controlled value, a missing state update makes a broken cancellation look correct.
+
+## Reset a controlled part
+
+Pass `defaultValue` beside `value` on a controlled part inside a form. A form reset then runs `onValueChange` with that default and the reason `reset`, just after the `reset` event, so a test has to wait for it. Without `defaultValue`, the callback never runs and your state keeps the old value. On File Input, the page then lists files the form no longer submits.
+
+React resets a `<form action={fn}>` itself each time the action finishes, even when the server refused the data, so the next send carries the defaults. To keep what the user entered, cancel that reset and leave the action on the form: `<form action={fn} onReset={(event) => event.preventDefault()}>`. A `type="reset"` button then does nothing either. Return a refusal from the action: one that throws replaces the form with the error page. To clear the form, after a save that worked or from a button, change the `key` of the component that holds the form and its state. Pass it the saved values first, and keep the "saved" message outside it.
+
+## Write the text for the page's language
+
+`locale` changes how values look. It doesn't translate the text a part writes itself, and much of that is only heard by screen readers. An empty `FieldError` shows English or the browser's language, not the page's. When the page's language is fixed or isn't English, write these yourself:
+
+| Text | Set it with |
+|---|---|
+| Validation messages | `<FieldError match="valueMissing">` and one more for every other problem the field can have. A problem with no matching error blocks the submit, and your page shows nothing. The user gets at most the browser's own bubble, in English or the browser's language |
+| Names, role descriptions and spoken values the part gives its own controls | `aria-label`, `aria-roledescription` and `aria-valuetext` on that part |
+| What a change announces, such as "1 file accepted." | the part's `announcement` prop |
 
 ## Check it in a browser
 
