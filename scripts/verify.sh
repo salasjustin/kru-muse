@@ -73,6 +73,7 @@ check_versions() {
 
 step "skill path references (scripts/check-skill-paths.sh)" bash scripts/check-skill-paths.sh
 step "skill body size (scripts/check-skill-size.sh)" bash scripts/check-skill-size.sh
+step "skill argument placeholders (scripts/check-skill-args.sh)" bash scripts/check-skill-args.sh
 step "bash syntax (every tracked .sh)" check_syntax
 step "roster audit (scripts/audit.sh)" bash scripts/audit.sh
 step "muse build (scripts/build-muse.sh --verify)" bash scripts/build-muse.sh --verify

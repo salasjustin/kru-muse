@@ -145,7 +145,7 @@ An error is an instruction, and it belongs beside what failed. There are two kin
 | --- | --- |
 | Password is too short | `at least 8 characters` |
 | Invalid date | `use DD/MM/YYYY` |
-| Amount out of range. | `between $5 and $50,000` |
+| Amount out of range. | `between $10 and $50,000` |
 
 **A system-level error** stands alone, so it carries the structure: what happened, why, and what to do next, with the fix and where.
 
