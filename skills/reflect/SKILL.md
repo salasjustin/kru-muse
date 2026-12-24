@@ -11,11 +11,11 @@ disable-model-invocation: true
 
 Two phases, and the second is why the first is worth running. **Look back** fans the roster out read-only and comes back with findings. **Then fix it** turns that pile into scoped, sliced, partitioned work and lands it. A findings list nobody sliced is a document; the slices are the deliverable.
 
-What keeps the first phase affordable: **every seat runs in its own context**, so the main thread never carries a subsystem it isn't routing, and **every seat writes its record to disk** and returns a ranked shortlist plus a pointer. Run any other way, a look-back spends its whole budget on record the lead reads once and forwards nowhere.
+What keeps the first phase affordable: **every seat runs in its own context**, so the main thread never carries a subsystem it isn't routing, and **every seat writes its record to disk** and returns a ranked shortlist plus a pointer.
 
 ## Look back
 
-**Read-only, all of it.** Every seat in this phase, builders included, returns findings and moves nothing. That's this phase's completion criterion: when it ends, `git status` is what it was when you started, and every file in the target is assigned to a seat.
+**Read-only, all of it.** Every seat in this phase, builders included, returns findings and moves nothing: an edit made while auditing leaves a diff and a findings list that describe different code. That's this phase's completion criterion: when it ends, `git status` is what it was when you started, and every file in the target is assigned to a seat.
 
 1. **Resolve the target** from the invoking task:
 
@@ -34,11 +34,11 @@ What keeps the first phase affordable: **every seat runs in its own context**, s
 
    **No sheet** → the roster is a guess, and a look-back off a guess reads the wrong lanes. Return that gap to the caller with **`skills/setup/SKILL.md`** named in one line; if the task still asks to proceed without a sheet, derive the lanes from `${CLAUDE_PLUGIN_ROOT}/references/routing.md` and say in the report that the roster was derived, not read. A **stale** sheet — its stamp below the installed `VERSION`, or a cited line that no longer matches disk — gets the same line, and the run continues off it meanwhile.
 
-   **A sheet gap is a `Roster:` line, not a passing remark.** A missing or stale sheet, or a target file whose stack no seat on the sheet owns (`wrangler.toml` with no `cloudflare-builder`), goes at the **top** of the final message (step 10) as `Roster: <the gap> — run skills/setup/SKILL.md`, naming the stamp against `VERSION` or the unowned file. A caller who reads only the last message must see it first.
+   **A sheet gap is a `Roster:` line, not a passing remark.** A missing or stale sheet, or a target file whose stack no seat on the sheet owns (`wrangler.toml` with no `cloudflare-builder`), goes under the final message's pass lines (step 10) as `Roster: <the gap> — run skills/setup/SKILL.md`, naming the stamp against `VERSION` or the unowned file.
 
 3. **Assign every file in the target to a stack seat on the sheet**, by the grouping rule at `${CLAUDE_PLUGIN_ROOT}/skills/lead/SKILL.md` → Step 3, *Group the change's files by seat* — a file's seat owns its stack, not the feature it was named after. **Do not dispatch `code-reviewer`, `architecture-reviewer`, `accessibility-reviewer`, or `visual-reviewer` here** — in-build Step 4 in `gates.md` is builder verification and evidence, not review seats; look-back is owning seats re-reading their lanes, not a second review pass.
 
-   **The fan-out happens for every target, whatever its size.** A small diff gets small lanes. The one exception is a target whose files, tests included, all belong to one stack seat: that seat is the only stack seat dispatched, `test-writer` still runs beside it whenever the test-review rule below fires, and the merged report says so.
+   **The fan-out happens for every target, whatever its size.** A small diff gets small lanes. The one exception is a target whose files, tests included, all belong to one stack seat: that seat is the only stack seat dispatched, `test-writer` still runs beside it whenever the test-review rule below fires, and that is a full pass. A target of only files no stack owns (docs, a version stamp) takes one dispatched reader.
 
    **`test-writer` is mandatory whenever the target touches test files or adds, changes, removes, or replaces executable production code** (excluding docs, comments, copy, styles, and static assets where no test file changed). Diff size, single-seat ownership, and a passing suite carry no weight: skipping `test-writer` on such a target leaves the look-back incomplete. Assign `test-writer` the target's test files, any surviving test files covering the changed, removed, or replaced production subjects (locate those surviving test files with `git grep` or `Explore` when the diff touches only production code), and the added or changed executable production paths as coverage subjects, for a read-only pass (it runs nothing). `test-writer` loads `${CLAUDE_PLUGIN_ROOT}/skills/testing/SKILL.md`, `${CLAUDE_PLUGIN_ROOT}/skills/tdd/SKILL.md`, and `${CLAUDE_PLUGIN_ROOT}/skills/testing/reference/pruning.md` (*Categories*) per its own seat prompt and judges every test by one comparison: does the test fail on a real regression of intended behavior, or is it unanchored (*The past*, *Nothing*, *The implementation*, *A copy*), flaky by order or clock, or leaving changed behavior uncovered? Any unanchored test, flake, or coverage gap is a finding to fix. For a styling assertion, name the user impact it proves or flag it for deletion under *The implementation*. Illustration, not the rule: a new test suite asserting that a deleted helper or old file path is absent guards *The past* rather than live behavior and is a finding to delete.
 
@@ -55,7 +55,7 @@ What keeps the first phase affordable: **every seat runs in its own context**, s
 
    Every file assigned is checkable: list the target's files (plus any surviving test files assigned to `test-writer`, and its read-only production subjects when checking coverage), list the assignments, and the two match.
 
-4. **Dispatch in waves, parallel inside a wave.** Every seat in a wave goes out in a single message; the next wave waits. Cheap read-only lanes go first; `test-writer` rides that wave when step 3 assigned it. There is no browser-only wave — no `visual-reviewer` or `accessibility-reviewer` in look-back. The session's own always-loaded instructions set what a wave may cost on this machine — read them and size the wave to it.
+4. **Dispatch in waves, parallel inside a wave.** Every seat in a wave goes out in a single message; the next wave waits. Cheap read-only lanes go first; `test-writer` rides that wave when step 3 assigned it. The session's own always-loaded instructions set what a wave may cost on this machine — read them and size the wave to it.
 
    On `everything`, a lane is a wave's worth of work by itself: one lane per seat per wave, sliced by subsystem (`apps/api`, `packages/ui`), including `test-writer` over that subsystem's tests. A seat handed a whole repo returns a survey; a seat handed a subsystem returns findings.
 
@@ -92,27 +92,28 @@ What keeps the first phase affordable: **every seat runs in its own context**, s
 
    **Text pass:** when the invoking task already asked for a text pass (or names `text-fix`), plan to run it after slices land — step 9. Otherwise return whether a text pass is recommended and let the next task approve it. The builders in step 9 write comments and strings alongside the code; full cleanup is `${CLAUDE_PLUGIN_ROOT}/skills/text-fix/SKILL.md`.
 
-9. **Land the slices.** Dispatch each to its partitioned seat as an ordinary build — `lead` Step 3 and 4 handoff contract, test posture, and 2-round fix cap — **without** the review-only seats or fix→re-review loop in `${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md` (no `code-reviewer`, `architecture-reviewer`, `accessibility-reviewer`, or `visual-reviewer` on remediation slices). Two things this origin adds: each slice's brief names **the finding it closes** and the seat's report path so the builder can read the full write-up, and a fix that lands **deletes its `issues/` file** in the same change (`lead` Step 4.5). Builders report tests and CI evidence; **no seat declares remediation accepted for the PM.**
+9. **Land the slices.** Dispatch each to its partitioned seat as an ordinary build — `lead` Step 3 and 4 handoff contract, test posture, and 2-round fix cap — **without** the review-only seats or fix→re-review loop in `${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md`. Two things this origin adds: each slice's brief names **the finding it closes** and the seat's report path so the builder can read the full write-up, and a fix that lands **deletes its `issues/` file** in the same change (`lead` Step 4.5). Builders report tests and CI evidence; **no seat declares remediation accepted for the PM.**
 
    **Derived files land with the fixes.** A fix that edits a source leaves its derived files stale (a lockfile hash, a registry or manifest lock, generated types or code, a snapshot), and the next check fails on reflect's own commit, which costs an extra round. Before reporting, find the derived files the edits touch and the command that regenerates or checks each: look in the repo's `AGENTS.md`, `.agents/rules/kru.md` (or `CLAUDE.md`), its verify skill, the `package.json` scripts and the CI workflow (for example a `registry:lock` or `*:hash` script that CI runs in check mode).
 
    - **The session may run commands** → run it and commit the result alone, as `chore: regenerate <file> after reflect fixes` (or the repo's own commit format), so the fixes and their derived files land in the same pass.
    - **It may not** (a headless run barred from builds and installs) → put one line in the report: the derived file, why it is stale, and the exact command that refreshes it. A follow-up commit whose diff touches only derived files needs no new reflect round; the line says so.
 
-   **Then the text pass when step 8 committed to it or the task already asked** — once every slice has landed, not between them. Read `${CLAUDE_PLUGIN_ROOT}/skills/text-fix/SKILL.md` and run it. Hand it **what the slices landed on** — the branch where Step 4.5 committed them, or the working tree where they are still uncommitted.
+   **Then the text pass when step 8 committed to it or the task already asked** — once every slice has landed, not between them. Read `${CLAUDE_PLUGIN_ROOT}/skills/text-fix/SKILL.md` and run it. Hand it **step 1's target as step 1 resolved it, plus what the slices changed**: their own commits, or their hunks in the working tree where they are still uncommitted. That replaces `text-fix`'s own step 1 table, though a PR is still checked out first (`gh pr checkout <n>`). When nothing landed, hand it the target alone.
 
 10. **Hand to PM for acceptance.** After slices land, return the **`lead` Step 5** package to the caller: each closed finding's behavior criterion with **builder evidence** (what a user could not verify from the product alone) or **unproven**; PR and preview links and CI status; **PM acceptance checks** (screens vs the design spec, a11y a user hits, multi-screen flows, running the app on the preview) — the team does not boot the app or dispatch screen/journey reviewers unless the task named them. Do not declare remediation accepted or done. Every `unverified:` a seat returned goes in the package as a gap. When a fix touched a source with derived files, the package names step 9's outcome: the commit that regenerated them, or the stale file with the command that refreshes it.
 
-   **Final message.** This binds however reflect is invoked, `claude -p` included: a headless caller has no record but the last message, and reads `.result` from it. The last message always carries, in this order:
+   **Final message.** This binds however reflect is invoked: a `claude -p` caller has only the last message, as `.result`. It always carries, in this order:
 
-   1. the `Roster:` line from step 2, when there is one;
-   2. every seat's `Look-back:` line verbatim, or `untraced` for a seat that never gave one after being asked — including `test-writer`'s `Look-back:` line whenever step 3 required it (any target touching test files or adding, changing, removing, or replacing executable production code); omitting `test-writer` on such a target is reported here as `unverified: test-writer look-back not run`, never as clean;
-   3. the merged ranked findings, each with severity, `file:line`, one line of effect and its disposition: fixed in `<sha>`, filed at `<path>`, held for a product call, or below the line;
-   4. each seat's report path;
-   5. then the `lead` Step 5 package above.
+   1. the **pass line**, first in the message and in plain text, its words up to `·` exactly as here because a merge gate matches them:
+      - `Reflect: full pass · ran: <seat>, <seat>` when every file with a stack went to its owning seat, a dispatched seat or reader read every target file, and every seat or reader step 3 requires, `test-writer` included, ran as its own dispatch, read its lane and returned its `Look-back:` line. A file no stack owns rides with any dispatched seat. A seat whose trace ends in `unverified:` is listed as `<seat> (unverified: <what>)`.
+      - `Reflect: incomplete pass · missing: <what> (<why>), <what> (<why>)` for anything less. `<what>` is a seat, `reader of <file>` when no dispatched seat or reader read a file no stack owns, `owner of <file>` when no seat owns its stack, `target` when it was empty, or `every seat` when the run stopped before dispatch. A lane the main thread read itself is still missing its seat: its findings say so, and a `clean` names the lanes it covers.
 
-   *Talk to a PM* still governs what a person is shown first; the full list rides below it. When the stop is blocked for the dispatch audit, restate this whole message as the last one.
+      When step 9 ran the text pass or the task asked for one, `text-fix`'s own pass line is the second line, or `Text-fix: incomplete pass · missing: every pass (<why>)` when it didn't run;
+   2. the `Roster:` line from step 2, when there is one;
+   3. every seat's `Look-back:` line verbatim, or `untraced` for a seat that never gave one after being asked;
+   4. the merged ranked findings, each with severity, `file:line`, one line of effect and its disposition: fixed in `<sha>`, filed at `<path>`, held for a product call, or below the line;
+   5. each seat's report path;
+   6. then the `lead` Step 5 package above.
 
-## Don't
-
-- Don't fix during the look-back. A seat that edits while auditing gives you a diff and a findings list that no longer describe the same code, and phase one's `git status` check is what catches it.
+   *Talk to a PM* governs what a person is shown right after the pass lines; the rest of the list rides below it. When the stop is blocked for the dispatch audit, or another turn starts after the report, restate this whole message as the last one.

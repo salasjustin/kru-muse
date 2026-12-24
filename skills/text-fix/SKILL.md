@@ -36,7 +36,11 @@ Four classes of text, four standards, and a real target almost always carries mo
 
    One conflict has a winner: `doc-fix` and `prose-fix` ban `—` binary because a human reads that text, and an agent doc is not that text. **The file's class decides**, so a `—` in `README.md` goes and the same character in `CLAUDE.md` stays.
 
-6. **Report, one section per pass that ran**, each a counted summary with its notable changes, as its own standard specifies; the per-edit lists with `file:line` on request. Then the passes that were skipped, step 4's fixed-wording lines and sprawl calls, and the code or test fixes `comment-fix` offered under its step 5. Then the union diff check from the top of this file, in a line: what moved, and that it was text only.
+6. **Open the report with the pass line**, first in the message and in plain text, its words up to `·` exactly as here because a merge gate matches them:
+   - `Text-fix: full pass · ran: <pass>, <pass>` when every pass step 2 fired read every file that fired it under its own standard, every fix its standard requires landed, and this context wrote none of the target's text before the pass. A fix the standard only wants reported isn't missing, text a dispatched seat wrote counts as another context's, and one context may run every pass. A pass no file fired isn't missing (`ran: none, no text in the target` when none fired).
+   - `Text-fix: incomplete pass · missing: <what> (<why>), <what> (<why>)` for anything less. `<what>` is a pass and the files it left unread or unfixed, `separate reader` when this context wrote any of the target's text before the pass (a writer reads its own wording as settled; the fixes still land), or `target` when it resolved to no files. A `clean` in the report then names the passes it covers.
+
+   **Then one section per pass that ran**, each a counted summary with its notable changes, as its own standard specifies; the per-edit lists with `file:line` on request. Then the passes that were skipped, step 4's fixed-wording lines and sprawl calls, and the code or test fixes `comment-fix` offered under its step 5. Last, the union diff check from the top of this file, in a line: what moved, and that it was text only.
 
 ## Don't
 
