@@ -180,7 +180,7 @@ def muse_msg:
   gsub("Read \\$\\{CLAUDE_PLUGIN_ROOT\\}/skills/setup/SKILL\\.md \\((?<p>[^)]+)\\)"; "run /skill plugin:kru:setup (or read_file " + .p + ")")
   | gsub("invoke kru:lead \\(or Read (?<p>[^)]+)\\)"; "run /skill plugin:kru:lead (or read_file " + .p + ")")
   | gsub("Read (?<p>[^\\n]+?/skills/lead/SKILL\\.md) \\(or invoke the kru:lead skill;"; "read_file " + .p + " (or read_skill plugin:kru:lead;")
-  | split("Read skills/brief/SKILL.md") | join("read_skill plugin:kru:brief (or read_file skills/brief/SKILL.md)")
+  | split("the Read tool, or Bash with ") | join("read_file, or bash with ")
   | gsub("Dispatch the kru:dispatch-auditor subagent exactly once, in the foreground \\(run_in_background false\\) so it has returned before you answer"; "Spawn the dispatch-auditor seat once with subagent_spawn (subagent_type \"kru/dispatch-auditor\") and collect it with subagent_wait before you answer")
   | gsub("invoke kru:designer"; "run /skill plugin:kru:designer")
   | gsub("or kru:designer"; "or plugin:kru:designer")

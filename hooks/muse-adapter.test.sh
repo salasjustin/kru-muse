@@ -204,9 +204,9 @@ run PreToolUse brainstorm-guard "$(edit_call b1)"
 [ "$code" -eq 2 ] && printf '%s' "$err" | grep -q 'brainstorm writes nothing' && ok=true || ok=false
 report "an edit after a brainstorm load is blocked" "$ok" "exit $code [$err]"
 ok=false
-printf '%s' "$err" | grep -qF 'read_skill plugin:kru:brief (or read_file skills/brief/SKILL.md)' \
-  && ! printf '%s' "$err" | grep -qF 'Read skills/brief/SKILL.md' && ok=true
-report "brainstorm-guard block message uses Muse skill and tool names" "$ok" "[$err]"
+printf '%s' "$err" | grep -qF 'Reads stay open: read_file, or bash with ls, cat' \
+  && ! printf '%s' "$err" | grep -qE 'Read tool|Bash' && ok=true
+report "brainstorm-guard block message uses Muse tool names" "$ok" "[$err]"
 run PreToolUse brainstorm-guard "$(payload PreToolUse b1 "$(jq -nc --arg c "$cwd/a.txt" '{tool_name:"apply_patch", tool_use_id:"u1", tool_input:{path:$c, patch:"x"}}')")"
 report "an apply_patch is blocked like an edit" "$([ "$code" -eq 2 ] && echo true || echo false)" "exit $code [$err]"
 run PreToolUse brainstorm-guard "$(payload PreToolUse b1 "$(jq -nc --arg c "$cwd/a.txt" '{tool_name:"edit_file", tool_use_id:"u1", tool_input:{path:$c, old_string:"a", new_string:"b"}}')")"
@@ -226,7 +226,7 @@ run PreToolUse brainstorm-guard "$(bash_call b2 "cat $root/skills/brief/SKILL.md
 report "in a locked brainstorm, a shell read of skills/brief/SKILL.md passes" "$([ "$code" -eq 0 ] && echo true || echo false)" "exit $code [$err]"
 run PostToolUse record-read "$(skill_call b2 plugin:kru:brief PostToolUse)"
 run PreToolUse brainstorm-guard "$(edit_call b2)"
-report "a read_skill of plugin:kru:brief unlocks the writes" "$([ "$code" -eq 0 ] && echo true || echo false)" "exit $code [$err]"
+report "a read_skill of plugin:kru:brief keeps the writes locked" "$([ "$code" -eq 2 ] && echo true || echo false)" "exit $code [$err]"
 
 prompt b4 "think it over"
 run PostToolUse record-read "$(skill_call b4 plugin:kru:brainstorm PostToolUse)"
