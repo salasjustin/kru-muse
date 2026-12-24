@@ -115,7 +115,8 @@ TanStack Table). So adding a skill here is a row plus the skill, and the seat fi
 | `react-hook-form` | `react-hook-form` |
 | `effect` resolves to v4 in the target workspace | `effect-v4` · since v0.286.0 |
 | Effect v4 with imports from `effect/ui` or its subpaths, or a task explicitly adopting Effect UI | `effect-ui` alongside `effect-v4` — Effect's own HTML/DOM UI framework, separate from React, Svelte and `@ui-sdk/*` · since v0.286.0 |
-| `@ui-sdk/*` or a task explicitly adopting Vercel Labs UI SDK | `ui-sdk` — the repo has settled its primitive library (brownfield defers to `@ui-sdk/*` over ambient `ark-ui`, and a repo on `shadcn`/`base-ui`/`ark-ui` keeps its existing library unless adopting UI SDK) · since v0.286.0 |
+| `@ui-sdk/*` or a task explicitly adopting Vercel Labs UI SDK | `ui-sdk` — the repo has settled its primitive library (brownfield defers to `@ui-sdk/*` over ambient `ark-ui`, and a repo on Ark UI, Base UI or another shadcn base keeps its library unless adopting UI SDK). A shadcn repo on the UI SDK base answers yes here and at `components.json`, and the brief names both `ui-sdk` and `shadcn` · since v0.286.0 |
+| Both `@ark-ui/*` and `@ui-sdk/*` in the target workspace, with no `components.json` or one on the UI SDK base | `ui-sdk` for new and moved components, `ark-ui` for the ones not moved yet — the repo is mid-move, so the brief for a move, or for a popup crossing the two libraries, names `skills/ui-sdk/references/migrate-from-ark.md` · since v0.302.0 |
 | Binding a UI SDK primitive, replacing a slot or repairing a wrapper over `@ui-sdk/core` | `ui-sdk-primitives` — brief-named alongside `ui-sdk` when extending or repairing primitives/wrappers · since v0.286.0 |
 | `xstate` | `xstate` |
 | `@xstate/react` | `xstate-react` |
@@ -128,7 +129,7 @@ TanStack Table). So adding a skill here is a row plus the skill, and the seat fi
 | `lism-css` (or a `lism-css` stylesheet link) | `lism-css` |
 | `tailwindcss` | `tailwind` — v4, and `v3-lts` is a different product rather than a version behind, so the brief names the installed major |
 | `components.json` | `shadcn` — the repo has settled its primitive library, and `ark-ui`'s reach-for section is where that rule lives. On the UI SDK base (`style` starts with `ui-sdk-`, which `npx shadcn@latest info` reports as `base: ui-sdk`) the repo also has `@ui-sdk/react`, so it answers yes twice, and the brief names both `shadcn` and `ui-sdk` |
-| `@base-ui/react` | `base-ui` — a shadcn repo on `base: "base-ui"` answers yes twice, and the brief names both |
+| `@base-ui/react` | `base-ui` — a shadcn repo that `npx shadcn@latest info` reports as `base: base` answers yes twice, and the brief names both |
 | `@tanstack/react-table` | **no kru skill** — the playbook ships in the installed `react-table` and `table-core` packages, and the brief names both `skills/` directories |
 | `charmbracelet/bubbletea` (`go.mod`) · `ratatui` (`Cargo.toml`) · `textual` (`pyproject.toml`) · `ink` (`package.json`) | `tui-design` — the repo draws a terminal screen rather than printing to one |
 | an ACP agent — `@agentclientprotocol/*` (`package.json`), `agent-client-protocol` (`pyproject.toml`), the `agent-client-protocol` crate (`Cargo.toml`), or hand-written `session/new` / `session/prompt` / `session/update` handling (a `src/acp/`) | `acp` — carried by `zig-developer`; the brief names it for any other seat building the agent side |

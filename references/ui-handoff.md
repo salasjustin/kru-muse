@@ -37,7 +37,7 @@ Interactive UI primitives (modal/dialog/dropdown/menu/combobox/select/date-picke
 
 **The platform comes first**: `<dialog>`/`showModal()`, the `popover` attribute, `<details name>`, `inert` and constraint validation each replace a primitive outright, and `modern-html` carries which are safe today.
 
-Past that, `react-ui-builder`/`svelte-ui-builder` carry the `ark-ui` skill and its reach-for judgment: Vue/Solid/Svelte and already-on-Ark → Ark; brownfield defers to the repo's existing lib, and a root **`components.json`** means shadcn, whose own vendored skill `react-ui-builder` loads.
+Past that, `react-ui-builder`/`svelte-ui-builder` carry the `ark-ui` skill and its reach-for judgment: already-on-Ark, and Vue/Solid/Svelte with no component library yet → Ark; brownfield defers to the repo's existing lib, and a root **`components.json`** means shadcn, whose own vendored skill `react-ui-builder` loads, with `base-ui` or `ui-sdk` beside it when that is shadcn's base. With no `components.json`, a repo with both `@ark-ui/*` and `@ui-sdk/*` is moving to UI SDK: new components use `ui-sdk`, and unmoved ones stay on Ark.
 
 **Greenfield React is the one call that is yours** — Ark and shadcn are both available, both answer to the same tokens, so **name the primitive library in the plan** (shadcn buys a styled, source-owned catalog and a Tailwind dependency; Ark buys headless primitives with no opinion on styling). Leave it unnamed and the builder stops to ask.
 

@@ -4,7 +4,7 @@ description: "Use when binding @ui-sdk/core primitives to a framework, replacing
 user-invocable: false
 ---
 
-Reproduced on **`@ui-sdk/core@0.1.0-beta.25`** (npm `latest`, 2026-12-16) with `@ui-sdk/react@0.1.0-beta.25` and `react@19.3.1`. Re-verify after a beta or minor bump.
+Reproduced on **`@ui-sdk/core@0.1.0-beta.26`** (npm `latest`, 2026-12-24) with `@ui-sdk/react@0.1.0-beta.26` and `react@19.3.1`. Re-verify after a beta or minor bump.
 
 ## Keep one owner for the interaction
 
@@ -34,4 +34,4 @@ export function Period({ value, disabled = false, ...props }: PeriodProps) {
 }
 ```
 
-Substitute these four exports for the root, list, tab and panel in the [report example](../ui-sdk/SKILL.md). Set `orientation="vertical"` on the root and insert a disabled Month between Week and Year with its matching panel. Down focuses Month. Enter there leaves Week selected. Down again and Enter selects Year. Check that Month has `aria-disabled="true"` and no native `disabled` attribute. A natively disabled button cannot take focus, so the arrow key can leave focus stuck on Week. Check the [adapter contract](https://ui-sdk.dev/docs/react/components/tabs) again if the installed version changes.
+Substitute these four exports for the root, list, tab and panel in the [report example](../ui-sdk/references/tabs.md). Set `orientation="vertical"` on the root and insert a disabled Month between Week and Year with its matching panel. Down focuses Month. Enter there leaves Week selected. Down again and Enter selects Year. Check that Month has `aria-disabled="true"` and no native `disabled` attribute. A natively disabled button cannot take focus, so the arrow key can leave focus stuck on Week. Check the [adapter contract](https://ui-sdk.dev/docs/react/components/tabs) again if the installed version changes.

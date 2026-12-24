@@ -22,7 +22,7 @@ Base UI composes through the `render` prop; `asChild` is Radix's API and Base UI
 <Popover.Trigger render={<MyButton />}>Open</Popover.Trigger>   // one <button>, props merged
 ```
 
-Nested interactive content, a hydration error, and an unknown-prop warning — all dev-console only. `MyButton` forwards `ref` and spreads every received prop onto its DOM node, or the trigger renders and never opens. In a shadcn repo whose `components.json` has `base: "base-ui"`, the `components/ui` wrappers are already built this way; edit those, and the `shadcn` skill's `rules/base-vs-radix.md` covers the per-component API differences.
+Nested interactive content, a hydration error, and an unknown-prop warning — all dev-console only. `MyButton` forwards `ref` and spreads every received prop onto its DOM node, or the trigger renders and never opens. In a shadcn repo that `npx shadcn@latest info` reports as `base: base`, the `components/ui` wrappers are already built this way; edit those, and the `shadcn` skill's `rules/base-vs-radix.md` covers the per-component API differences.
 
 ## `nativeButton` follows the element, and its default flips per part
 A part that acts as a button reads `nativeButton` to decide which attributes to apply. The default is **`true`** on Triggers, `Close`, `Clear`, `ChipRemove`, Toast `Action` — and **`false`** on every `Item` (Menu `Item`/`RadioItem`/`CheckboxItem`/`SubmenuTrigger`, Select `Item`, Combobox `Item`). Set it whenever `render` changes the element away from that default:
