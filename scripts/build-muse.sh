@@ -154,8 +154,8 @@ REWORDS = {
     "skills/reflect/SKILL.md": [
         ("4. **Dispatch in waves, parallel inside a wave.** Every seat in a wave goes out in a single message; the next wave waits.",
          "4. **Dispatch in waves, parallel inside a wave.** Spawn every seat in a wave in one turn with `subagent_spawn` (`subagent_type: \"kru/<seat>\"`), collect each return with `subagent_wait` and `subagent_read_result` (use `subagent_send_message` if a seat omits its `Look-back:` line); the next wave waits."),
-        ("This binds however reflect is invoked, `claude -p` included: a headless caller has no record but the last message, and reads `.result` from it.",
-         "This binds however reflect is invoked, headless `muse exec` runs included: a non-interactive caller has no record but the final message."),
+        ("This binds however reflect is invoked: a `claude -p` caller has only the last message, as `.result`.",
+         "This binds however reflect is invoked: a headless `muse exec` caller has only the last message."),
     ],
     "skills/lead/references/from-scratch.md": [
         ("Then spawn **`Plan`** (built-in) for the architecture",
