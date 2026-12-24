@@ -6,7 +6,7 @@ user-invocable: false
 
 <!-- the *Picture bytes* lines are technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/perf.md` and `references/photos.md`, MIT © 2026 Leonxlnx. -->
 
-The recipe layer over Chrome's Modern Web Guidance performance guides (`guides/performance/<id>` in `GoogleChrome/modern-web-guidance-src`, Apache-2.0), which are the source. Every claim cites its guide id in `[brackets]`; `[taste]` marks a line adapted from taste-skill's page notes. Platform status was read from `api.webstatus.dev` on 2026-11-14 (`reference/baseline.md`); the three Baseline states and the aging rule are `modern-css`'s.
+The recipe layer over Chrome's Modern Web Guidance performance guides (`guides/performance/<id>` in `GoogleChrome/modern-web-guidance-src`, Apache-2.0), which are the source. Every claim cites its guide id in `[brackets]`; `[taste]` marks a line adapted from taste-skill's page notes. Platform status was read from `api.webstatus.dev` on the dates in `reference/baseline.md`; the three Baseline states and the aging rule are `modern-css`'s.
 
 Start from the symptom, measure before the first edit, and take the fixes in the order written: each one makes the next one measurable.
 
@@ -71,7 +71,7 @@ The variant script runs after first paint, so the original shows first. The old 
 2. Keep that script small (under about 100 ms) and have it set one attribute on `<html>`, with the variant's CSS keyed to it. Load analytics separately without `blocking`.
 3. Where `blocking` is unsupported, add the opacity snippet gated on `!Object.hasOwn(HTMLScriptElement.prototype, 'blocking')`. Using both everywhere stacks the delays.
 
-Traps: a slow or down third-party host delays first paint and no developer-set timeout applies; `blocking="render"` is Limited, so some browsers show the flicker without step 3. A server-rendered variant removes both, and is the first choice where feasible.
+Traps: a slow or down third-party host delays first paint and no developer-set timeout applies; `blocking="render"` is Newly available, so older browsers show the flicker without step 3. A server-rendered variant removes both, and is the first choice where feasible.
 
 ## What is outside this skill
 - Server caching, CDN, rendering strategy and bundler config are the stack seat's; `vercel-perf-optimizer` for Next.js on Vercel.

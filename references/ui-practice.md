@@ -6,9 +6,9 @@ The team's UI doctrine, read by the four UI component builders, `design-system`,
 
 **The approved spec is authoritative.** Every value it settled ships as authored. The repo's token file is where values live in code, transcribed from the build spec.
 
-**The foundation is the shape the values land in.** Seven foundations — color · typography · size · elevation · motion · primitives · shells — each answered by a closed **set**, a **rule** for picking a step, and a **consumer** spending it: `skills/design-system/SKILL.md`, the user's `skills/design-system/SKILL.md` (audit and coverage reads — not engineering bootstrap). `create` emits an unset skeleton for greenfield repos that have no token architecture yet; values always come from the approved spec, not from engineering choosing a look.
+**The foundation is the shape the values land in.** Seven foundations — color · typography · size · elevation · motion · primitives · shells — each answered by a closed **set**, a **rule** for picking a step, and a **consumer** spending it: `skills/design-system/SKILL.md` (audit and coverage reads — not engineering bootstrap). `create` emits an unset skeleton for greenfield repos that have no token architecture yet; values always come from the approved spec, not from engineering choosing a look.
 
-**The gallery is the builder's local loop.** `skills/design-gallery/SKILL.md`, the user's `skills/design-gallery/SKILL.md`.
+**The gallery is the builder's local loop.** `skills/design-gallery/SKILL.md` builds it.
 
 ## Who owns what
 
@@ -37,7 +37,7 @@ Greenfield team defaults (`pnpm`, React when unstated) apply when scaffolding; b
 
 1. **PM attaches the design spec** for the slice (or points at an unchanged spec already on the brief).
 2. **Build** — component + token edits in the repo, to the closed set (`references/ui-handoff.md`).
-3. **Verify** — repo gate every commit; lead Step 4 is builder tests and evidence. **PM acceptance** on the preview covers `visual-reviewer` + `accessibility-reviewer` (+ `ux-auditor` on multi-screen flows) unless the task names those passes earlier.
+3. **Verify** — repo gate every commit; lead Step 4 is builder tests and evidence. **PM acceptance** follows on the preview; `visual-reviewer`, `accessibility-reviewer` and `ux-auditor` each run only when the PM names them (`references/routing.md`).
 
 A **named gap** — the spec lacks a value the slice needs — goes to the **PM** with the token name; no seat invents it.
 
@@ -88,8 +88,8 @@ What stays banned is a **review seat computing a ratio to overturn the spec**: `
 What runs, and when:
 
 - **Every commit, mechanical:** the gate above — whatever the build enforces structurally, plus the sweeps in the suite.
-- **At PM acceptance (Step 5), on the preview:** `visual-reviewer` when named — **spec match at 1440 and 375** plus states nobody opens and defect root cause; `accessibility-reviewer`; `ux-auditor` on a named flow.
-- **Outside kru:** the designer bot may compare the finished UI to her mockups after ship.
+- **At PM acceptance (Step 5), on the preview:** the PM's own check against the mockups, plus each reviewer the PM names: `visual-reviewer` — **spec match at 1440 and 375**, states nobody opens, defect root cause; `accessibility-reviewer`; `ux-auditor` on a named flow.
+- **Outside kru:** the designer may compare the finished UI to the mockups after ship.
 
 ## Team defaults (greenfield only)
 

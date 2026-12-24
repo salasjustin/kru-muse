@@ -30,7 +30,7 @@ Mark age on every line captured 90+ days ago (`· 119d`). Age is a fact off the 
 
 `value` / `urgency` / `effort`, `1`–`5` (`TRACKER.md` anchors). Three cases:
 
-- **both bare digits** — the user's. Leave them.
+- **a bare digit** — the user's. Leave it.
 - **`~n`** — a past session's proposal. Re-read it against what §1 just looked at; keep or revise, still `~`.
 - **legacy** (`effort:` holding a slug, a `?`, no numbers, or no `urgency`) — score what's missing now from the §1 read, filed `~n`.
 

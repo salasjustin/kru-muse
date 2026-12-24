@@ -13,7 +13,7 @@ vp migrate --hooks --agent claude --editor zed   # one setup action each; --no-h
 
 - **Before**: Vite 7+ and Vitest 4+ already (upgrade them first). Run from the **workspace root**; a monorepo cannot migrate one member. `vp upgrade` first, so the global CLI has the current rules.
 - **It does**: updates dependencies, rewrites imports (`vitest` → `vite-plus/test`), merges tool config into `vite.config.ts`, rewrites `package.json` scripts to `vp` commands, optionally sets up hooks and agent/editor files, and formats the result. It is idempotent: a second run on a migrated repo makes no diff.
-- **After**: `vp install`, `vp check`, `vp test`, `vp build` (`vp pack` for a library), then review every changed manifest, config and lockfile. Most projects need manual fixes.
+- **After**: `vp install`, `vp check`, the repo's typecheck script, `vp test`, `vp build` (`vp pack` for a library), then review every changed manifest, config and lockfile. Most projects need manual fixes.
 - **An existing Vite+ repo**: `vp migrate` upgrades the toolchain only. `--full` also redoes setup (hooks, editor, agent files, ESLint, Prettier, tsup, tsx).
 - `vp migrate` pins `vite-plus`, aliases `vite` to `@voidzero-dev/vite-plus-core`, and pins `vitest` to the bundled version (`vp toolchain vitest`) in the package manager's overrides. A bot that bumps one without the others splits Vitest or Vite into two copies; keep the three together. Renovate has a `group:vitePlus` preset.
 
@@ -26,7 +26,7 @@ vp migrate --hooks --agent claude --editor zed   # one setup action each; --no-h
 | lint-staged | rules move to the `staged` block; `vp migrate` converts them when no other hook policy owns the workflow. |
 | Husky | **not converted**; `vp migrate` warns and leaves it. By hand, below. |
 | lefthook, simple-git-hooks, yorkie | **left alone** with a warning, even with `--hooks`. By hand, below. |
-| `tsc --noEmit` / type-check script | `vp check` with `lint.options.typeAware` and `typeCheck` on. `tsc-files` has no entry in the docs; read `vp check --help` before replacing it. |
+| `tsc --noEmit` / type-check script | **stays**, in `package.json` and in CI: it is the repo's whole-project gate (`typescript` skill → *The typecheck gate*). `vp check` with `lint.options.typeAware` and `typeCheck` on joins it as the fast check. `tsc-files` has no entry in the docs; read `vp check --help` before replacing it. |
 | Turborepo | the docs show **no migration command**. By hand, below. |
 | Biome | the docs show **no migration command**. By hand, below. |
 
@@ -68,7 +68,7 @@ A cached task runs in a clean environment (`vp build` and `vp test` report `VITE
 
 ## CI
 
-- GitHub Actions: `voidzero-dev/setup-vp@<exact version or commit SHA>` with `node-version` and `cache: true`, then `vp check`. Run the build and tests as `vp run <task>` where results should be reused: only `vp run` uses the task cache, a bare `vp build` or `vp test` never does. The `v1` tag no longer updates, and `vp migrate` rewrites exact `@v1` references.
+- GitHub Actions: `voidzero-dev/setup-vp@<exact version or commit SHA>` with `node-version` and `cache: true`, then `vp check` and the typecheck gate (`vp run typecheck`). Run the build and tests as `vp run <task>` where results should be reused: only `vp run` uses the task cache, a bare `vp build` or `vp test` never does. The `v1` tag no longer updates, and `vp migrate` rewrites exact `@v1` references.
 - GitLab CI/CD and Azure Pipelines have `setup-vp` templates (pin the same ref twice).
 - Reusing task results across runs is experimental (remote-cache caveats under *Turborepo, by hand*): the GitHub Actions cache saves `node_modules/.vite/task-cache` once per job; the remote cache fetches single entries and works on any CI provider.
 - A fully offline CI installs `vite-plus` from a private registry through `.npmrc`; `/guide/ci` → *Offline CI* has the rest.

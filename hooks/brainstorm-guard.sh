@@ -3,10 +3,13 @@
 # brainstorm's "write nothing". From the latest brainstorm load until unlock,
 # every write is refused; read-only bash passes. Stateless: the transcript is the state.
 #
-# Unlock: (a) a real Read of skills/brief/SKILL.md, (b) a user turn whose whole
-# trimmed text is exactly go | brief it | persist the brief | write the brief
-# (case-insensitive), or (c) the invoking user turn at/before the lock explicitly
-# asks to write or persist the brief (word-boundary matching, not substrings).
+# Unlock: after the load, the user sends a text part that is exactly go |
+# brief it | write the brief | persist the brief | park it (trimmed,
+# case-insensitive, "please" allowed before write and persist), the phrases the
+# skill's Persist section names. An ide adds its own part beside the words the
+# user typed, and a message sent while the agent works is stored as a queued
+# prompt. Nothing else unlocks: no wording in the starting request, and no read
+# of the brief skill, which is part of the grill.
 #
 # fail open on anything that isn't a clear lock.
 command -v jq >/dev/null 2>&1 || exit 0
@@ -18,42 +21,29 @@ transcript=$(printf '%s' "$input" | jq -r '.transcript_path // empty' 2>/dev/nul
 
 # parse line by line: one truncated or corrupt jsonl line is skipped, not fatal.
 unlocked=$(jq -Rrn \
-  --arg brief 'skills/brief/SKILL.md' \
   --arg brainstorm 'skills/brainstorm/SKILL.md' \
   --arg re_cmd '<command-name>/?kru:brainstorm</command-name>' '
-  def ut:
-    if .type != "user" then empty
-    elif (.message.content | type) == "string" then .message.content
-    else (.message.content | map(select(.type == "text") | .text) | join("\n"))
-    end;
-  def read_brief:
-    .type == "assistant" and (.message.content | type) == "array" and
-    any(.message.content[]?; .type == "tool_use" and .name == "Read" and
-      ((.input.path? // .input.file_path? // "") | test($brief + "$")));
+  def typed:
+    (if .type == "user" then .message.content
+     elif .attachment.type? == "queued_command" and .attachment.commandMode == "prompt" then .attachment.prompt
+     else empty end)
+    | if type == "string" then . else .[]? | select(.type == "text") | .text // "" end;
   def locked:
-    (.type == "user" and (ut | test($re_cmd))) or
+    any(typed; test($re_cmd)) or
     (.type == "assistant" and (.message.content | type) == "array" and
       any(.message.content[]?; .type == "tool_use" and (
-        (.name == "Skill" and ((.input.skill? // "") | test("brainstorm")))
+        (.name == "Skill" and ((.input.skill? // "") | test("^/?(kru:)?brainstorm$")))
         or (.name == "Read" and ((.input.path? // .input.file_path? // "") | test($brainstorm)))
       )));
   def exact_unlock($t):
     ($t | gsub("^\\s+|\\s+$";"") | ascii_downcase) as $n |
-    $n == "go" or $n == "brief it" or $n == "persist the brief" or $n == "write the brief"
+    $n == "go" or $n == "brief it" or $n == "persist the brief" or $n == "write the brief" or $n == "park it"
     or $n == "please persist the brief" or $n == "please write the brief";
-  def invoke_write_brief($t):
-    ($t | test("(?i)(^|[.!;:\\n]\\s*)(please\\s+)?(write|persist)\\s+the\\s+brief\\b")) and
-    ($t | test("(?i)(^|[.!;:\\n]\\s*)(please\\s+)?(write|persist)\\s+the\\s+brief\\s*\\?") == false);
   [inputs | fromjson? | objects] | to_entries as $all |
   ($all | map(select(.value | locked)) | last) as $lock |
   if $lock == null then "skip"
-  else
-    (($all | map(select(.key <= $lock.key and .value.type == "user")) | last | .value | ut) // "") as $invoke |
-    if invoke_write_brief($invoke) then "yes"
-    elif any($all[] | select(.key > $lock.key) | .value;
-      ((. | ut) // "") as $t | exact_unlock($t) or read_brief)
-    then "yes" else "no" end
-  end
+  elif any($all[] | select(.key > $lock.key) | .value | typed; exact_unlock(.)) then "yes"
+  else "no" end
 ' "$transcript" 2>/dev/null)
 
 # only an exact "no" locks; yes, skip, empty or any jq failure fails open.
@@ -66,5 +56,5 @@ if [ "$tool" = "Bash" ]; then
   kru_readonly_bash "$cmd" && exit 0
 fi
 
-printf 'kru: brainstorm writes nothing until the caller unlocks: Read skills/brief/SKILL.md, say exactly go / brief it / persist the brief / write the brief, or asked to write the brief when starting brainstorm. Reads stay open.\n' >&2
+printf 'kru: brainstorm writes nothing until the user approves it in a message that is exactly: go / brief it / write the brief / persist the brief / park it. Ask for one of those. Reads stay open: the Read tool, or Bash with ls, cat, grep, find, git log/diff/show/status or gh pr list, with no redirect, $( ) or cd, and no > | ; & inside quotes.\n' >&2
 exit 2

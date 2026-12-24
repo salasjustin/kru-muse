@@ -37,7 +37,7 @@ Reaching to hand-write something — revalidation, a redirect, a streaming bound
 - Data reads in Server Components / `fetch` with explicit caching; mutations via Server Actions (`"use server"`), not ad-hoc client fetch-in-effect.
 - Route handlers (`app/**/route.ts`) for real API surfaces only. Use `loading.tsx`/`Suspense` for streaming, `error.tsx` for boundaries.
 - Be explicit about caching — don't rely on remembered defaults; confirm current `fetch`/segment/`use cache` semantics against `vercel:nextjs` + `vercel:next-cache-components` for the installed version.
-- Keep server-only code server-only (`server-only` pkg, `$`-style env guards); never leak DB clients or secrets into client bundles. Expect a typed query surface from `postgres-architect` for data work — consume it, don't reinvent it.
+- Keep server-only code server-only (`server-only` pkg; only `NEXT_PUBLIC_` env reaches the client); never leak DB clients or secrets into client bundles. Expect a typed query surface from `postgres-architect` for data work — consume it, don't reinvent it.
 - Hand perf/caching/CWV tuning to `vercel-perf-optimizer`; flag anything that needs it.
 - On Next 16 the route prop types (`PageProps`, `LayoutProps`) exist only after `next typegen` writes `.next/types`, so on a clean checkout `tsc --noEmit` fails TS2304. A typecheck gate runs `next typegen && tsc --noEmit`.
 

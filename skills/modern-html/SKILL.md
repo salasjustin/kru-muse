@@ -9,11 +9,11 @@ The **native-element** half of the platform judgment: what HTML now does on its 
 **Semantics are not this skill.** Landmarks, heading order, `<button>` over `<div onclick>` — every model already writes those correctly, and a restatement here would just be a file to keep true. What earns the load is the newly-native interactive layer and the traps in it.
 
 ## The three Baseline states, and the aging rule
-Both live in **`modern-css`** — same states, same *year + ~30 months* math, one source for both halves of the platform. Statuses below were computed against **2026-08-13** from `api.webstatus.dev`; recompute against today, or check live (MDN's Baseline badge, `web.dev/baseline/<feature>`) for anything not listed.
+Both live in **`modern-css`** — same states, same *year + ~30 months* math, one source for both halves of the platform. Statuses below were computed against **2026-12-24** from `api.webstatus.dev`; recompute against today, or check live (MDN's Baseline badge, `web.dev/baseline/<feature>`) for anything not listed.
 
 ## What this replaces — reach for the element before the library
 
-| Old technique | Native HTML | Status |
+| Old technique | Native HTML | Status (date it became Newly available) |
 |---|---|---|
 | A JS modal: focus trap, scroll lock, backdrop, escape handler | `<dialog>` + `showModal()` | Widely (2022-03) |
 | A JS popover/tooltip/menu: outside-click dismiss, z-index stack, positioning root | `popover` attribute + `popovertarget` | Newly (2025-01) |
@@ -22,19 +22,19 @@ Both live in **`modern-css`** — same states, same *year + ~30 months* math, on
 | `tabindex="-1"` sweeps + `aria-hidden` to freeze the background | `inert` attribute | Widely (2023-04) |
 | A validation library for required/type/range/pattern | Constraint validation + `setCustomValidity()` | Widely (2018-12) |
 | Validating on every keystroke, or `:invalid` styling an untouched field | `:user-invalid` / `:user-valid` | Widely (2023-11) |
-| A hand-wired `aria-live` region for a calculated result | `<output>` — implicit `role="status"`; MDN: *"many browsers implement this element as an `aria-live` region"*, so treat it as the default and verify announcement on your targets rather than assuming it universally | Widely |
+| A hand-wired `aria-live` region for a calculated result | `<output>` — implicit `role="status"`; MDN: *"many browsers implement this element as an `aria-live` region"*, so treat it as the default and verify announcement on your targets rather than assuming it universally | Widely (2018-10) |
 | `<div role="search">` | `<search>` | Widely (2023-10) |
 | An `IntersectionObserver` purely to defer offscreen images/iframes | `loading="lazy"` | Widely (2023-12) |
 | A `<link rel=preload>` to promote an LCP `<img>` already in the HTML | `fetchpriority="high"` on the `<img>`; keep the preload when CSS or script is the image's only source (`web-performance`) | Newly (2024-10) |
 
-**Limited availability — not interoperable yet.** Free where the browsers without it fall back to the baseline element unaided (`switch`, `closedby`, `hidden="until-found"` each degrade to the plain checkbox, dialog or hidden content); gate the CSS ones behind `@supports`; ask the user before shipping one the design depends on: CSS anchor positioning, customizable `<select>` (`<selectedcontent>`), `<dialog closedby>`, `popover="hint"`, interest invokers, `<input type="checkbox" switch>`, `hidden="until-found"`.
+**Limited availability — not interoperable yet.** Free where the browsers without it fall back to the baseline element unaided (`switch` and `hidden="until-found"` degrade to the plain checkbox and hidden content); gate the CSS ones behind `@supports`; ask the user before shipping one the design depends on: customizable `<select>` (`<selectedcontent>`), interest invokers, `<input type="checkbox" switch>`, `hidden="until-found"`.
 
 The full grouped table, with every feature's status and Baseline date: **`reference/baseline.md`**.
 
 ## Native first, then the primitive library
 Check this skill before `ark-ui`. A native element you style is smaller, has no dependency, and cannot have its a11y defeated by half-composed parts. **Which** library when native isn't enough is `ark-ui`'s reach-for section — that call is written once, there.
 
-Native is enough for: a modal shell, a disclosure, an exclusive accordion, a light-dismiss popover, a status region. Reach past it for the primitives with real state machines and typeahead — combobox, select, date picker — and for anything needing anchored positioning, since anchor positioning is still limited.
+Native is enough for: a modal shell, a disclosure, an exclusive accordion, a light-dismiss popover, a status region. Reach past it for the primitives with real state machines and typeahead — combobox, select, date picker — and for anchored positioning where the project's support floor predates CSS anchor positioning, which is only Newly available (2026-12).
 
 ## Traps — each written as the failure it causes
 - **`<dialog open>` is not a modal.** The attribute (and `.show()`) renders the dialog non-modally: no top layer, no `::backdrop`, no focus trap, no inert background, no Escape-to-close, and `aria-modal="false"`. Only **`showModal()`** gets those. MDN: *"It is recommended to use the `.show()` or `.showModal()` method to render dialogs, rather than the `open` attribute"* — a dialog opened by attribute screenshots correctly and is keyboard-escapable into the page behind it.

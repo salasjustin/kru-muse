@@ -246,8 +246,9 @@ mark_is absent subfirst "a subagent call marked the session"
 check refuse Edit "" "$p" subfirst
 mark_is present subfirst "the lead's blocked call left no mark"
 # writing a mark prunes marks older than a week, and nothing else in the dir
+# nine days, since find's +7 needs eight full ones and a clock change can cut an hour
 # BSD date takes -v, GNU date takes -d
-old=$(date -v-8d +%Y%m%d%H%M 2>/dev/null || date -d '8 days ago' +%Y%m%d%H%M)
+old=$(date -v-9d +%Y%m%d%H%M 2>/dev/null || date -d '9 days ago' +%Y%m%d%H%M)
 touch -t "$old" "$home/.kru/lead-gate/stale" "$home/.kru/lead-gate/.keep"
 touch "$home/.kru/lead-gate/fresh"
 check allow Edit "" "$tx/lead.jsonl" pruner
@@ -265,6 +266,7 @@ check allow Bash "git status" "$p"
 check allow Bash "git log --oneline -5" "$p"
 check allow Bash "git diff HEAD~1" "$p"
 check allow Bash "git branch" "$p"
+check allow Bash "git rev-list --count origin/main..main" "$p"
 check allow Bash "claude plugin list" "$p"
 
 # a write verb, a redirect or an in-place edit keeps the gate
@@ -277,6 +279,7 @@ check refuse Bash "grep -l foo src | xargs rm" "$p"
 check refuse Bash "find . -name x -exec rm {} ;" "$p"
 check refuse Bash 'cat $(mktemp)' "$p"
 check refuse Bash "git commit -m wip" "$p"
+check refuse Bash "git log --output=src/a.ts" "$p"
 check refuse Bash "git branch -D main" "$p"
 check refuse Bash "npm install" "$p"
 check refuse Bash "perl -i -pe 's/a/b/' f" "$p"
@@ -310,8 +313,8 @@ check refuse Edit "" "$tx/cmd-meta-then-turn.jsonl"
 # fail open: no transcript, no session, no lead skill under the root
 check allow Edit "" "$sandbox/missing.jsonl"
 input=$(jq -nc --arg p "$p" '{transcript_path:$p, tool_name:"Edit", tool_input:{}}')
-out=$(printf '%s' "$input" | env -u KRU_HOME -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_STORE_REPO -u CLAUDE_CODE_REMOTE -u KRU_NO_LEAD_GATE -u CLAUDE_PLUGIN_OPTION_KRU_NO_LEAD_GATE HOME="$home" bash "$hook" "$root" 2>&1); code=$?
-# no session to judge: silent pass
+out=$(printf '%s' "$input" | env -u KRU_HOME -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_STORE_REPO -u CLAUDE_CODE_REMOTE -u KRU_NO_LEAD_GATE -u CLAUDE_PLUGIN_OPTION_KRU_NO_LEAD_GATE HOME="$sandbox/nosid" bash "$hook" "$root" 2>&1); code=$?
+# no session to judge: silent pass, in a home whose mark dir doesn't exist yet
 if [ "$code" -eq 0 ] && [ -z "$out" ]; then pass=$((pass + 1)); else fail=$((fail + 1)); printf 'FAIL (allow, exit %s): missing session_id should pass silently\n  %s\n' "$code" "$out"; fi
 # a root with the store resolver but no lead skill: the plain transcript would be
 # gated, so a pass here is the skill check's

@@ -33,7 +33,7 @@ There is no motion seat and no motion gate: motion intent comes from the approve
 
 ## UI primitives ride with the UI builders
 
-Interactive UI primitives (modal/dialog/dropdown/menu/combobox/select/date-picker/tabs/tooltip/popover/toast) belong to the **UI component builders** — they carry the `modern-html` skill (plus `modern-css` and the design-token discipline) and build the accessible primitive in-place as part of the component work they already own.
+Interactive UI primitives (modal/dialog/dropdown/menu/combobox/select/date-picker/tabs/tooltip/popover/toast) belong to the **UI component builders** — they check native HTML first (`modern-html`, loaded directly by `web-components-builder` and `hono-ui-builder`, and through `ark-ui`'s *Check the platform first* by `react-ui-builder` and `svelte-ui-builder`), carry `modern-css` and the design-token discipline, and build the accessible primitive in-place as part of the component work they already own.
 
 **The platform comes first**: `<dialog>`/`showModal()`, the `popover` attribute, `<details name>`, `inert` and constraint validation each replace a primitive outright, and `modern-html` carries which are safe today.
 

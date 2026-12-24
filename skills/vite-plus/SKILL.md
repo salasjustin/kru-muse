@@ -37,7 +37,7 @@ Every tool reads `vite.config.ts`. Import `defineConfig` from `vite-plus`, and V
 |---|---|
 | `vp dev` · `vp build` · `vp preview` | Vite dev server, production build (Vite 8 + Rolldown), preview of the build |
 | `vp test` | Vitest, one run. `vp test watch` watches; `vp test run --coverage` |
-| `vp check` | format, lint, type-check in one pass |
+| `vp check` | format, lint, type-check the linted files in one pass |
 | `vp lint` · `vp fmt` | Oxlint (`--fix`, `--type-aware`; `vp lint src --fix`) · Oxfmt (`--check`; `vp fmt . --write` the whole tree; confirm the path form with `vp fmt --help`) |
 | `vp pack` | library or standalone-executable build (tsdown). An app uses `vp build` |
 | `vp run <task>` · `vpr` | `package.json` scripts and `run.tasks`, with caching and ordering |
@@ -54,7 +54,7 @@ Without the global CLI, run through the package manager (`pnpm exec vp check`) o
 
 ## `vp check`
 
-- Set both `lint.options.typeAware: true` and `typeCheck: true`; `vp create` and `vp migrate` do. Type-aware rules and type checks then run through tsrs (Oxc's Rust type checker). A `tsconfig` with `compilerOptions.baseUrl` is unsupported there; `vp migrate` tries a fix (`@andrewbranch/ts5to6 --fixBaseUrl`) and skips both options when it fails.
+- Set both `lint.options.typeAware: true` and `typeCheck: true`; `vp create` and `vp migrate` do. Type-aware rules and type checks then run through the bundled tsrs, on the files Oxlint lints. The repo's whole-project gate runs beside it as its own script (`vp run typecheck`): `typescript` skill → *The typecheck gate*. A `tsconfig` with `compilerOptions.baseUrl` is unsupported there; `vp migrate` tries a fix (`@andrewbranch/ts5to6 --fixBaseUrl`) and skips both options when it fails.
 - Formatting fails first and stops the run. `vp check --fix` formats and applies lint fixes; `--continue-on-error` reports all three; `--no-fmt`, `--no-lint`, `--deny-warnings`, `--quiet` are the other switches.
 - Flags go **before** file paths: `vp check --fix src/index.ts`.
 - Config not picked up: `VP_SKIP_STATIC_CONFIG=1 vp check` makes it load the config through Vite.
@@ -82,7 +82,7 @@ Validate build-visible environment variables and deploy config at build time thr
 
 Source: Cloudflare's `workers/vite-plugin/vite-plus`, `cf/get-started/first-worker` and `cf/projects` pages.
 
-- `cf init` makes a Vite+ project: `cloudflare.config.ts` (the Worker), `vite.config.ts` with the Cloudflare Vite plugin 2.0, `vitest.config.ts`, and `package.json` scripts `dev`, `build`, `deploy` (the matching `cf` commands) and `check`, `format`, `test`, `typecheck` (Vite+). `typecheck` runs `cf workers types` first, then the Vite+ type check.
+- `cf init` makes a Vite+ project: `cloudflare.config.ts` (the Worker), `vite.config.ts` with the Cloudflare Vite plugin 2.0, `vitest.config.ts`, and `package.json` scripts `dev`, `build`, `deploy` (the matching `cf` commands) and `check`, `format`, `test`, `typecheck` (Vite+). `typecheck` runs `cf workers types` first, then the Vite+ type check; make its last step the whole-project gate (*`vp check`* above).
 - In a `cloudflare.config.ts` project, `cf dev` and `cf build` hand the work to `vite` or `vp` when it uses Vite or Vite+. `cf build` and `cf deploy` run that build command, **not** the `build` script in `package.json`; a script with extra steps chains them itself: `"build": "tsc -b && cf build"`.
 - Adopting Vite+ in an existing Workers project changes neither the Cloudflare config format nor the deploy command. A `cloudflare.config.ts` project keeps plugin 2.x and `cf deploy`; a `wrangler.*`-only project keeps `@cloudflare/vite-plugin@1` and its Wrangler scripts (`cf dev`/`cf build` offer `cf migrate` there, and plugin 2.x loads no Wrangler file), and moving it is the owner's call. Keep the repo's framework scripts, use `defineConfig` from `vite-plus`, and keep the `vite` alias and `vitest` override matched to the Vite+ release.
 - Bindings, routes and compatibility settings stay in the Cloudflare config (`cloudflare.config.ts`, or `wrangler.*` mid-migration; `cloudflare-builder`'s); build settings (`resolve.alias`, `build.minify`) stay in `vite.config.ts`.
@@ -97,5 +97,5 @@ A repo's migration is its owner's call. `vp migrate`, per tool, and the by-hand 
 - **Node**: the global CLI manages Node (`vp env`); the project-local `vite-plus` package needs a Node already installed.
 - **Deploy and Cloudflare config**: `cf deploy` and `cloudflare.config.ts`.
 - **Vite plugins and framework config**: `reactRouter()`, `cloudflare()` and the rest stay in `plugins`.
-- **`typescript` itself**: code and tools that import it (declaration builds with `generator: 'tsc'`, `knip`, TypeDoc) keep it as a dependency.
+- **`typescript` itself**: a typecheck gate that runs `tsc`, and code and tools that import it (declaration builds with `generator: 'tsc'`, `knip`, TypeDoc), keep it as a dependency.
 - **Turborepo and Biome**: `vp run` covers task graphs and caching, and Oxlint and Oxfmt cover lint and format; moving off them is hand work, in `references/migrate.md`.

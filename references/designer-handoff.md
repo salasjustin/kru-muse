@@ -90,5 +90,5 @@ Where a React repo maintains `.design-sync/`, the designer keeps the bundle curr
 ## Owned elsewhere
 
 - **Implementing** the spec — engineering seats only.
-- **Proving the build matches** — `visual-reviewer` at 1440 and 375 against the approved mockups.
+- **Proving the build matches** — PM acceptance against the approved mockups, with `visual-reviewer` at 1440 and 375 when the PM names it.
 - **Token conformance in source** — the repo's gate at every commit.

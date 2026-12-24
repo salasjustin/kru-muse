@@ -31,7 +31,7 @@ Previous: 2.1.310 — 2026-10-24, read back to 2.1.296. 2.1.295 — 2026-10-10, 
 | 2.1.311 | `SubagentStop` fires once when a subagent finishes — below it, about twice a minute per running subagent, so `log-return.sh` blocked a seat mid-work for a missing `Return pass:` line | README → *Requirements*, floor ≥ 2.1.311 |
 | 2.1.354 | Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6 (`claude-sonnet-5-6`): same $4/$20 and $2/$10 per Mtok as 5.5, 1M context; Haiku stays `claude-haiku-5-5`, the newest Haiku | every opus- and sonnet-tier seat's `model:`; `ROSTER.md` → *Model tiers*; `roster/hire.md` + `audit.md` pin text; README → *Requirements* (model access, floor ≥ 2.1.354) |
 | — | Fable 5.2 ($8/$40 per Mtok) replaces Fable 5 ($10/$50) as the premium tier no seat pins | `ROSTER.md` → *Model tiers* |
-| — | Correction: `brainstorm-guard.sh` read any transcript line carrying an invocation, tool output included, and locked a session that never brainstormed | the anchor now matches only a string-content user turn; fixtures splice the name |
+| — | Correction: `brainstorm-guard.sh` read any transcript line carrying an invocation, tool output included, and locked a session that never brainstormed | the lock matches only the user's own text or the session's own load of the skill, never tool output; fixtures splice the name |
 
 ### Considered — the user's call
 
@@ -47,7 +47,7 @@ Previous: 2.1.310 — 2026-10-24, read back to 2.1.296. 2.1.295 — 2026-10-10, 
 - **`disallowedTools` on agents** — the seats that need a bound already carry an explicit `tools:` allowlist.
 - **`modelPicker`, `modelPricing`, `promptCacheTtl`/`subagentPromptCacheTtl`, `spinnerTipsOverride`** — user or managed settings, outside a plugin's reach.
 - **Cross-session `SendMessage` / `ListAgents`** — the lead already owns its subagents' results; peer sessions are a workflow the team doesn't run.
-- **`omitClaudeMd`** (2.1.271) — the machine budget, the comment standard and the repo's `skills/setup/SKILL.md` sheet reach seats only through CLAUDE.md (`lead` SKILL.md → *Ambient blocks*). `dispatch-auditor`, which reads only the ledger, was the one candidate; the user declined it 2026-09-23.
+- **`omitClaudeMd`** (2.1.271) — the machine budget, the comment standard and the repo's `skills/setup/SKILL.md` sheet reach seats only through CLAUDE.md (`skills/lead/references/dispatch-brief.md` → *Ambient blocks*). `dispatch-auditor`, which reads only the ledger, was the one candidate; the user declined it 2026-09-23.
 - **`claude plugin validate --json`, `plugin install|update --json` / `--accept-command`, `--plugin-dir` over a folder of plugins** — no sweep or audit step here parses their output.
 - **`CLAUDE_CODE_SUBAGENT_MODEL` / `_FORCE`** (2.1.251 · 2.1.257) — user env. As of 2.1.251 a seat's `model:` wins over the non-forced one, which is what the pins assume.
 - **`PreModelSwitch` / `PostModelSwitch` hooks, the `PermissionRequest` agent-hook removal** — the plugin ships no model-switch or `PermissionRequest` hook.

@@ -24,6 +24,9 @@ Everyone who meets your output acts on their own payoff, not on your intent — 
 - **The owner's pitch.** Take the one idea from the owner's own words: the request, the product's README, docs or notes it names. Quote the line you built on in the return. A generic pitch is a gap to report.
 - Build a **claims list**: every promise, and any number the brief asks to show, that appears on screen traces to a source. Note required disclaimers, approved phrasings and what the brand must not say. Illustrative figures follow the claims-list rule: they are generic (no named competitors) or labelled as examples.
 
+## Exhaust the engine before you write around it
+Reaching to hand-write something — an easing, a mask, a transition, an audio mux step — is the cue to check whether it already ships: in *Engine rules* below, in the canvas API, in NumPy, SciPy or FFmpeg. Read its docs, then use what ships; a helper the engine has is reused by every scene, never rewritten per scene. What you hand-write, this repo owns, tests, and keeps in sync with the thing that already did it. Genuinely no native way? Name the gap and what you built instead in your return.
+
 ## A feature video is one film about problems
 A feature, explainer or release video (a changelog film counts as a release film) is one continuous film, never a run of separate problem cards or scene halves. It is not a tour of features, a stats reel or a list of what the product does: a count or a run flow appears only as the answer to a named problem.
 - **The film sells the promise.** A feature, explainer, release or marketing film shows the product's promise and where it is headed, and keeps the pitch at full strength; in a feature, explainer or release film the promise sits inside the arc below. The promise is the product's stated direction from the brief and its named sources, never an invented capability.
@@ -97,9 +100,6 @@ Scenes and transitions: one function per scene, `s1(t)` … `sN(t)`, each drawin
 Logo resolve: trace the mark's centre line on a grid over the logo image and write it as an SVG path string. Draw it with `draw_on`, add a glowing pen tip via `getPointAtLength` on the subpath being drawn, then crossfade the real logo image on top.
 
 Fonts are embedded as base64 `@font-face`, and `await document.fonts.load(...)` runs for every weight before the first draw. Embed a mono font too (subset with fontTools; WOFF if Brotli is missing) so code text matches between headless and browsers.
-
-## Exhaust the engine before you write around it
-A helper the engine already has (an easing, a mask, a transition) is reused by every scene, never rewritten per scene.
 
 ## One HTML build
 `build.py` inlines the fonts, the images (resize large PNGs), the score MP3 (when there is one) and the three JS files into one `out/<slug>-<cut>.html`. The query string picks the mode:

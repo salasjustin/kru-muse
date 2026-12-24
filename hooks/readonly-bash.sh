@@ -8,9 +8,10 @@
 
 # kru_readonly_bash <command> — 0 when every segment only reads
 kru_readonly_bash() {
+  local seg verb store_script='^bash ("[^"]*/scripts/kru-store\.sh"|[^" ]*/scripts/kru-store\.sh)( |$)'
   case "$1" in
-    # a redirect, a substitution or an in-place edit writes whatever the verb is
-    *'>'*|*'$('*|*'`'*|*'sed -i'*|*'perl -i'*|*'--in-place'*|*'-exec'*|*'-delete'*|*'-fprint'*|*'-fls'*|*'xargs'*) return 1 ;;
+    # a redirect, an output flag, a substitution or an in-place edit writes whatever the verb is
+    *'>'*|*'<('*|*'--output'*|*'$('*|*'`'*|*'sed -i'*|*'perl -i'*|*'--in-place'*|*'-exec'*|*'-delete'*|*'-fprint'*|*'-fls'*|*'xargs'*) return 1 ;;
     *)
       # every segment of a chain or pipe answers for itself — a read-only head
       # says nothing about what follows it
@@ -29,10 +30,13 @@ kru_readonly_bash() {
         case "$seg" in
           env) continue ;;
           'git status'|'git status '*|'git log'|'git log '*|'git diff'|'git diff '*|'git show'|'git show '*|'git remote -v') continue ;;
+          'git rev-list '*|'gh pr list'|'gh pr list '*) continue ;;
           # listing flags only — -d/-D/-m/-c and a bare name all write
           'git branch'|'git branch '-[arv]|'git branch -vv'|'git branch -av'|'git branch --all'|'git branch --remotes'|'git branch --show-current'|'git branch --list'*) continue ;;
           'claude mcp list'*|'claude plugin list'*|'claude plugin details'*) continue ;;
         esac
+        # the store script resolves paths; its one write is the store's own .gitignore on a cloud vm
+        [[ "$seg" =~ $store_script ]] && continue
         return 1
       done < <(printf '%s\n' "$1" | tr '|;&' '\n')
       return 0 ;;

@@ -22,7 +22,7 @@ Optional but useful: motion dials, coverage-ledger gaps handed to the PM as buil
 ## What engineering does with it
 
 - **Build** to the spec — the UI component builders implement components and screens; the token file and conformance gate stay the repo's (`${CLAUDE_PLUGIN_ROOT}/references/ui-practice.md`, `${CLAUDE_PLUGIN_ROOT}/references/ui-handoff.md`).
-- **Verify** — `visual-reviewer` compares the running UI to the mockups at 1440 and 375 and reports mismatches back to the builder (`${CLAUDE_PLUGIN_ROOT}/skills/visual-review/SKILL.md`). `accessibility-reviewer` and `ux-auditor` run on the built UI as before.
+- **Verify** — PM acceptance checks the built UI against the mockups. `visual-reviewer` (the running UI against the mockups at 1440 and 375, mismatches reported back — `${CLAUDE_PLUGIN_ROOT}/skills/visual-review/SKILL.md`), `accessibility-reviewer` and `ux-auditor` each run only when the PM names them (`${CLAUDE_PLUGIN_ROOT}/references/routing.md`).
 - **Gaps** — a value the approved spec does not cover is a **named gap** to the PM (with the token name it would need), not an invention in code.
 
 ## How a builder reads the spec

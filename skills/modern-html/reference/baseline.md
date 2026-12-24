@@ -1,6 +1,6 @@
 # Baseline HTML features — the interactive layer
 
-Curated from **`api.webstatus.dev`** (the Baseline / `web-features` dataset), read **2026-08-13**. Grouped by **capability** — how you'd reach for it — not by year.
+Curated from **`api.webstatus.dev`** (the Baseline / `web-features` dataset), read **2026-12-24**. Grouped by **capability** — how you'd reach for it — not by year.
 
 `Status` is the Baseline state *as of that read*, and `Since` is the Baseline **low** date (the day it became interoperable across Chrome/Edge/Firefox/Safari). Turn one into the other with `SKILL.md`'s aging rule — **Since + ~30 months ≈ Widely available** — and recompute against today rather than trusting the label. Anything not in this table, or shipped after this read: check live.
 
@@ -18,11 +18,11 @@ The "What it does" column is a **signpost to jog recognition, not a spec** — l
 | Invoker commands | Newly | 2025-12-12 | `command`/`commandfor` — declarative open/close/toggle with no click handler |
 | `:open` | Newly | 2026-05-11 | Matches an element in its open state (dialog, details, select, popover) |
 | ToggleEvent source | Newly | 2026-05-11 | `event.source` on a toggle event — which invoker opened it |
-| `<dialog closedby>` | Limited | — | Declares what may close a dialog (`any`/`closerequest`/`none`) |
-| `popover="hint"` | Limited | — | A third popover type for hover-triggered hints |
+| `<dialog closedby>` | Newly | 2026-12-14 | Declares what may close a dialog (`any`/`closerequest`/`none`) |
+| `popover="hint"` | Newly | 2026-12-14 | A third popover type for hover-triggered hints |
 | Interest invokers | Limited | — | `interestfor` — hover/focus-triggered invocation |
-| CloseWatcher | Limited | — | Intercepts platform close requests (Escape, Android back) |
-| Anchor positioning | Limited | — | `anchor-name`/`position-area` — tether an element to another without JS |
+| CloseWatcher | Newly | 2026-12-14 | Intercepts platform close requests (Escape, Android back) |
+| Anchor positioning | Newly | 2026-12-08 | `anchor-name`/`position-area` — tether an element to another without JS |
 
 ## Disclosure & content
 
@@ -51,7 +51,7 @@ The "What it does" column is a **signpost to jog recognition, not a spec** — l
 | Feature | Status | Since | What it does |
 |---|---|---|---|
 | `<search>` | Widely | 2023-10-13 | The search landmark as an element, replacing `<div role="search">` |
-| `<output>` | Widely | — | Result of a calculation; implicit `role="status"` — *"many browsers"* (MDN) treat it as an `aria-live` region, so it usually announces without a hand-wired one |
+| `<output>` | Widely | 2018-10-02 | Result of a calculation; implicit `role="status"` — *"many browsers"* (MDN) treat it as an `aria-live` region, so it usually announces without a hand-wired one |
 | `inert` | Widely | 2023-04-11 | Removes a subtree from focus, hit-testing and the a11y tree in one attribute |
 | `enterkeyhint` | Widely | 2021-11-02 | Labels the virtual keyboard's action key (`send`, `go`, `next`) |
 
@@ -63,4 +63,4 @@ The "What it does" column is a **signpost to jog recognition, not a spec** — l
 | Fetch priority | Newly | 2024-10-29 | `fetchpriority="high"/"low"` — reprioritizes a resource the parser already found; it does not make a CSS or script image discoverable |
 | Lazy-loading media | Limited | — | `loading="lazy"` on `<video>`/`<audio>` |
 | `<img sizes="auto">` | Limited | — | Lets the browser compute `sizes` for a lazy-loaded image |
-| `blocking="render"` | Limited | — | Explicitly marks a resource as render-blocking |
+| `blocking="render"` | Newly | 2026-12-08 | Explicitly marks a resource as render-blocking |

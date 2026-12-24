@@ -89,14 +89,16 @@ z.toJSONSchema(schema, { io: "input" })  // not required     — what a request 
 It also **throws** on any transform (`Transforms cannot be represented in JSON Schema`); `{ unrepresentable: "any" }` degrades to `{}` instead of throwing. Pass `io: "input"` for request/param schemas, and keep transforms out of schemas you intend to publish.
 
 ## Bundle: `zod/mini` is the real lever
-Measured with esbuild (`--bundle --minify --format=esm`), one trivial object schema:
+Measured with esbuild 0.28.2 (`--bundle --minify --format=esm`, not gzipped) on `zod@4.6.7`; the entry is one two-field object schema plus a `safeParse` call:
 
 | import | minified |
 |---|---|
-| `zod` | **70,489 B** |
-| `zod/mini` | **10,432 B** |
+| `import * as z from 'zod'` | **89,926 B** |
+| `import { z } from 'zod'` | 453,974 B |
+| `import * as z from 'zod/mini'` | **13,006 B** |
+| `import { z } from 'zod/mini'` | 427,370 B |
 
-~6.8× on a schema that does nothing, because the classic method chain isn't tree-shakeable — the methods hang off the schema classes. `zod/mini` trades them for standalone functions (`z.string().check(z.minLength(1))`). Worth it in a Worker, edge middleware, or client bundle; not worth the ergonomic cost on a server. Don't mix the two in one file.
+Under esbuild, write the namespace import: the named `{ z }` can't be tree-shaken and pulls in every locale. Rolldown (Vite's bundler) gives about 88.5 kB and 13.3 kB for either form. Mini is ~7× smaller because the classic method chain isn't tree-shakeable — the methods hang off the schema classes. `zod/mini` trades them for standalone functions (`z.string().check(z.minLength(1))`). Worth it in a Worker, edge middleware, or client bundle; not worth the ergonomic cost on a server. Don't mix the two in one file.
 
 ## Consult current docs (official sources first)
 `https://zod.dev/llms.txt` (index) and `https://zod.dev/llms-full.txt` (full text) are first-party and v4-native — use them for API surface, Context7 (`zod`) for exact call signatures. Neither tells you which successful parses are lying to you, which is what this file is for. Verify anything version-sensitive against the installed package, not release notes.

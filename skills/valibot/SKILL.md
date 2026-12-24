@@ -91,15 +91,15 @@ When both branches match the input's type, `union` returns one generic issue wit
 `toJsonSchema` (from `@valibot/to-json-schema`) throws on any `transform`/`toNumber`/`date()` by default. `errorMode: 'ignore'` converts `v.date()` to `{}` — accept anything — and drops the action it can't express, silently. `typeMode: 'output'` starts from the **last schema in the pipe**, so `v.pipe(v.string(), v.toNumber())` still emits `type: string` until a `v.number()` follows the transform. A defaulted `optional` is never `required` in either mode.
 
 ## Bundle: the reason the repo chose it
-Measured with esbuild 0.28.2 (`--bundle --minify --format=esm`), one two-field object schema plus a `safeParse` call:
+Measured with esbuild 0.28.2 (`--bundle --minify --format=esm`, not gzipped); the entry is one two-field object schema plus a `safeParse` call, each library through its `import * as` form:
 
 | import | minified |
 |---|---|
-| `valibot` | **3,014 B** |
-| `zod/mini` (4.5.4) | 12,558 B |
-| `zod` (4.5.4) | 433,303 B |
+| `valibot` (1.6.0) | **2,897 B** |
+| `zod/mini` (4.6.7) | 13,006 B |
+| `zod` (4.6.7) | 89,926 B |
 
-A form schema with a pipe per field, a `picklist`, an array, and a forwarded `partialCheck` is 7,249 B. `import * as v from 'valibot'` tree-shakes — the namespace import is the documented form, not a bundle cost.
+A form schema with a pipe per field, a `picklist`, an array, and a forwarded `partialCheck` is 5,740 B. Zod's named `{ z }` import costs far more under esbuild (the `zod` skill's *Bundle* table). `import * as v from 'valibot'` tree-shakes — the namespace import is the documented form, not a bundle cost.
 
 ## Consult current docs (official sources first)
 `https://valibot.dev/llms.txt` (index; `llms-full.txt`, `llms-api.txt`) is first-party and every page serves Markdown at `.md`. The MCP server (`claude mcp add --transport http valibot https://valibot.dev/mcp`) answers API lookups in one call. Valibot also publishes an agent `SKILL.md` (`valibot.dev/.well-known/agent-skills/valibot/SKILL.md`) — a Zod-vs-Valibot spelling table worth a glance when Zod habits leak into a pipe, and quickstart otherwise; its flag recipe is the `toBoolean` trap above. Verify anything version-sensitive against the installed package.

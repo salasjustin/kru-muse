@@ -1,6 +1,6 @@
 # Status of the features the recipes use
 
-Read from `https://api.webstatus.dev/v1/features/<id>` on 2026-11-14. Recompute against today; the states and the aging rule are `modern-css`'s. Where a Limited row names browsers, those are the ones that ship it.
+Read from `https://api.webstatus.dev/v1/features/<id>` on 2026-11-14 (`blocking-render` on 2026-12-25). Recompute against today; the states and the aging rule are `modern-css`'s. Where a Limited row names browsers, those are the ones that ship it.
 
 | Feature (web-features id) | Status | Used for |
 |---|---|---|
@@ -15,9 +15,9 @@ Read from `https://api.webstatus.dev/v1/features/<id>` on 2026-11-14. Recompute 
 | `scheduler` | Limited: `postTask` Chromium 94+, `yield` Chromium 129+, both Firefox 142+, no Safari | `postTask`, `yield` |
 | `long-animation-frames` | Limited: Chromium 123+ only | script attribution |
 | `speculation-rules` | Limited: Chromium 109+ only | prefetch, prerender |
-| `blocking-render` | Limited: Chromium 105+, Safari 18.2+, no Firefox | flicker-free experiments |
+| `blocking-render` | Newly (2026-12-08) | flicker-free experiments |
 | `loading-lazy-media` | Limited | `loading="lazy"` on `<video>` and `<audio>` |
 | `interaction-contentful-paint`, `soft-navigations` | Limited | post-interaction paint timing |
 | `template-for`, `html-setters` | Limited | out-of-order streaming; polyfills exist |
 
-A Limited feature in this table is a progressive enhancement everywhere the guides use it, except `blocking-render` and `scheduler`, where the unsupported path changes behavior (flicker returns; yields fall back to the queue's back) and needs the fallback written (`SKILL.md` → *Experiment flicker*, `reference/interaction.md`).
+A Limited feature in this table is a progressive enhancement everywhere the guides use it, except `scheduler`, where the unsupported path changes behavior (yields fall back to the queue's back) and needs the fallback written (`reference/interaction.md`). `blocking-render` needs its fallback written too while it is Newly available, because flicker returns without it (`SKILL.md` → *Experiment flicker*).

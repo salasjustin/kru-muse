@@ -42,7 +42,7 @@ The actual value of this skill: recognizing when a familiar workaround is now ob
 | JS carousel library | `scroll-snap-type` + `scroll-snap-align` on a native scroller, `overscroll-behavior-x: contain` (limited availability: an enhancement, not a guarantee); buttons call `scrollBy` (sign flipped in RTL) |
 | JS auto-growing `<textarea>` | `field-sizing: content` with `min-height`/`max-height` in `lh` — newly available (2026-06); an explicit `width`/`height` overrides it, and unsupported browsers keep a fixed-height textarea that scrolls, which is the fallback |
 | JS height measurement to animate an accordion | `::details-content` + `interpolate-size: allow-keywords` transitioning `height` — `interpolate-size` is limited availability; unsupported browsers open instantly, which is the fallback |
-| Popper/Floating UI placing a popover beside its trigger | anchor positioning (`position-area`, `position-try-fallbacks`) — check live status; unsupported placement breaks, so gate it behind `@supports (position-area: block-end)` and keep the library where the support floor needs it |
+| Popper/Floating UI placing a popover beside its trigger | anchor positioning (`position-area`, `position-try-fallbacks`) — Newly available (2026-12); unsupported placement breaks, so gate it behind `@supports (position-area: block-end)` and keep the library where the support floor needs it |
 
 If a build is doing any of the left column, check the right column's Baseline status in `reference/baseline.md` before assuming it needs the old approach.
 

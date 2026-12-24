@@ -82,7 +82,7 @@ handleSubmit(onValid, (errors) => { … })
 // errors        → { name: … }   populated
 // formState.errors in the same closure → {}   the render that built the closure had none
 ```
-`criteriaMode` defaults to `'firstError'`, so `errors.x.types` is `undefined` and only one rule per field is reported; `'all'` populates `types` (`{ too_small: …, invalid_format: … }`) while `message` stays the first. A password field listing every unmet rule needs it. `valibotResolver` is stricter about it: it passes `abortPipeEarly: true` unless `criteriaMode` is `'all'`, so only the first failing `v.check`/`v.partialCheck` in a pipe reports — a test asserting two errors off one submit fails until the mode is set, or leaves one field invalid per submission (reproduced on `@hookform/resolvers@3.9.0`).
+`criteriaMode` defaults to `'firstError'`, so `errors.x.types` is `undefined` and only one rule per field is reported; `'all'` populates `types` (`{ too_small: …, invalid_format: … }`) while `message` stays the first. A password field listing every unmet rule needs it. `valibotResolver` is stricter about it: it passes `abortPipeEarly: true` unless `criteriaMode` is `'all'`, so only the first failing `v.check`/`v.partialCheck` in a pipe reports — a test asserting two errors off one submit fails until the mode is set, or leaves one field invalid per submission (reproduced on `@hookform/resolvers@7.0.27`).
 
 ## Spread `register` first
 ```jsx

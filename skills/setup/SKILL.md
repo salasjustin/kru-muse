@@ -53,7 +53,7 @@ before this step writes anything: step 4 overwrites the stamp, and step 6's repo
 | `screens` | whether this repo renders UI, and what starts its dev server | the screen passes and the PM's design-spec gate |
 | `uncovered` | the source tree read against the seats the rows above named — every stack and path none of them owns | a nearby seat pressed into a stack it doesn't own |
 | `test` | the runner, its command, and **what a run costs** | rediscovering the repo's testing conventions |
-| `verify` | typecheck and lint commands (`vp check` in a `vite-plus` repo, whose `vite.config.ts` `lint`/`fmt`/`staged` blocks and `.vite-hooks/` are then its config and hooks) | the behavior gate's generic form |
+| `verify` | typecheck and lint commands: the whole-project typecheck gate (`typescript` skill → *The typecheck gate*) and the linter (`vp check` in a `vite-plus` repo, whose `vite.config.ts` `lint`/`fmt`/`staged` blocks and `.vite-hooks/` are then its config and hooks) | the behavior gate's generic form |
 | `mcp` | the seats' **`${CLAUDE_PLUGIN_ROOT}/SOURCES.md`** rows (project-specific servers only, harness-neutral per `sheet.md`; local wiring checked in step 1c) | a seat reaching mid-run for a server this repo never enabled, and a dispatch spent finding that out |
 
 **Cost is a field.** A runner that spawns a browser per test file, a suite that takes ten minutes, a
