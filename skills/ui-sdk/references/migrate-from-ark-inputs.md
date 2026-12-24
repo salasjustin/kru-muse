@@ -93,7 +93,7 @@ An Ark field with its own `format` may already send ISO: read what it submits be
 Six behaviors change without a type error:
 
 - **Rules now stop the form.** Ark's `required` never does, and on blur Ark changes a date outside `min` and `max` to a different one, with no message. UI SDK keeps the typed date, marks it invalid and refuses to submit. Add a `FieldError` so the user sees why. The example's `min` is new: set it to the earliest day you accept.
-- **A half-erased date is `null` at once.** Ark waits until every segment is erased. In both, `onValueChange` also runs with the dates in between while the user types over one, and `min` doesn't stop it. If the Ark code saves from that callback, move the save to the form, or to [when focus leaves the date](date-input.md#example--save-without-a-button).
+- **A half-erased date is `null` at once.** Ark waits until every segment is erased. In both, `onValueChange` also runs with the dates in between while the user types over one, and `min` doesn't stop it. If the Ark code saves from that callback, move the save to the form's submit, as in [Date Input](date-input.md#example--change-one-date-and-save-it).
 - **The language follows the page.** With no `locale`, Ark uses its `LocaleProvider`, or a US date without one. UI SDK takes the page's `lang` once it hydrates, and its server HTML still shows a US date, so pass `locale`: the provider's, if the app has one.
 - **Reset works.** Ark's segments ignore it; UI SDK goes back to `defaultValue`.
 - **Enter submits the form** from a segment. In Ark it does nothing.
@@ -130,7 +130,7 @@ Ark calls it `FileUpload`.
     </FileInputDropzone>
     <FileInputList aria-label="Chosen photos">
       <FileInputItem>
-        {({ file }) => <>{file.name} {formatFileSize(file.size)} <FileInputItemRemove>×</FileInputItemRemove></>}
+        {({ file }) => <><span>{file.name}</span> <span>{formatFileSize(file.size)}</span> <FileInputItemRemove>×</FileInputItemRemove></>}
       </FileInputItem>
     </FileInputList>
   </FileInput>
@@ -145,7 +145,7 @@ Ark calls it `FileUpload`.
 | `onFileChange`, `onFileAccept` | `onValueChange(files, details)` |
 | `onFileReject({ files })` | `onReject(rejected, details)`, each with `file` and `reasons` |
 | Errors `TOO_MANY_FILES`, `FILE_INVALID_TYPE`, `FILE_TOO_LARGE`, `FILE_TOO_SMALL` | Reasons `too-many-files`, `file-type`, `file-too-large`, `file-too-small` |
-| Error `FILE_EXISTS` | No built-in check: in `validate`, compare with the files in your state and return your own reason |
+| Error `FILE_EXISTS` | No built-in check: in `validate`, compare with the files already in the list and with `accepted`, and return your own reason |
 | `validate` returns an array of errors | Returns one reason or `null` |
 | `FileUpload.ItemPreviewImage` | An `img` with an object URL you create and revoke |
 | `FileUpload.ClearTrigger`, `clearFiles()` | `clear()` on a controller |
@@ -200,7 +200,7 @@ Four more behaviors change without a type error:
 Neither one submits a form value. Convert saved crops: Ark's `onCropChange` numbers depend on how wide the cropper was on that screen, so only values from `getCropData()` carry over. Ark measures them on the photo before it's turned or flipped, UI SDK after:
 
 - **Not turned or flipped:** pass `x`, `y`, `width` and `height` as they are.
-- **Flipped:** keep `flipX` or `flipY` and mirror the box. For `flipX`, `x` becomes the photo's width minus `x` minus `width`; for `flipY`, do the same with `y` and the heights.
+- **Flipped:** keep `flipX` or `flipY` and mirror the box. For `flipX`, `x` becomes the photo's width minus `x` minus `width`; for `flipY`, do the same with `y` and the heights. This gives the region of the file Ark exported, which can differ from the one it outlined on screen.
 - **Turned:** ask the user for a new crop.
 
 Four behaviors change without a type error:

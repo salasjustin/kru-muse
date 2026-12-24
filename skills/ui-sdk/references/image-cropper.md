@@ -13,12 +13,23 @@ const corners = ["nw", "ne", "sw", "se"] as const
 
 export function AvatarForm({ src, onSave }: { src: string; onSave: (data: FormData) => Promise<void> }) {
   const [crop, setCrop] = useState<ImageCrop | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [failed, setFailed] = useState(false)
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!crop) return
+    if (!crop || saving) return
     const data = new FormData(event.currentTarget)
-    data.set("avatar", await cropImage(src, crop, { width: 256, shape: "circle", type: "image/webp" }))
-    await onSave(data)
+    setSaving(true)
+    setFailed(false)
+    try {
+      data.set("avatar", await cropImage(src, crop, { width: 256, shape: "circle", type: "image/webp" }))
+      await onSave(data)
+    } catch (error) {
+      reportError(error)
+      setFailed(true)
+    } finally {
+      setSaving(false)
+    }
   }
   return <form onSubmit={save}>
     <ImageCropper src={src} aria-label="Crop your photo" aspectRatio={1} shape="circle" onCropChange={(next) => setCrop(next)}>
@@ -32,12 +43,13 @@ export function AvatarForm({ src, onSave }: { src: string; onSave: (data: FormDa
         {error && <p role="alert">This photo didn't load. Choose another one.</p>}
       </>}
     </ImageCropper>
-    <button type="submit" disabled={!crop}>Save photo</button>
+    {failed && <p role="alert">Couldn't save the photo. Try again.</p>}
+    <button type="submit" disabled={!crop}>{saving ? "Saving…" : "Save photo"}</button>
   </form>
 }
 ```
 
-`shape="circle"` on the cropper only sets `data-shape`. The `borderRadius` on the selection is what draws it round. The crop is still a square, so `cropImage` needs `shape` too, with PNG or WebP for the clear corners.
+`shape="circle"` on the cropper only sets `data-shape`. The `borderRadius` on the selection is what draws it round. The crop is still a square, so `cropImage` needs `shape` too, with PNG or WebP for the clear corners. Without `saving`, a double click uploads the photo twice.
 
 Render it as `<AvatarForm key={src} src={src} onSave={…} />`. Without the `key`, the old photo's crop stays while a new one loads, and for good when it fails to load.
 
@@ -57,4 +69,4 @@ Give the viewport a width and each handle a size, as in the example. Handles go 
 
 ## Check
 
-Tab through the selection and each handle, and move them with the arrows, then Shift with an arrow. Press `+`, `-` and `r`. Save, open the file and compare it with the selection: same region, right size, clear corners. Narrow the window and save again: same file. Load a photo that doesn't exist: the page says so and saving is off.
+Tab through the selection and each handle, and move them with the arrows, then Shift with an arrow. Press `+`, `-` and `r`. Save, open the file and compare it with the selection: same region, right size, clear corners. Narrow the window and save again: same file. Load a photo that doesn't exist: the page says so and saving is off. Make the upload fail: the page says so, and saving again works.

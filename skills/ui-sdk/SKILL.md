@@ -21,6 +21,12 @@ Then read the file for the part you're building:
 | Date Input, one date or a range | [references/date-input.md](references/date-input.md) |
 | File Input | [references/file-input.md](references/file-input.md) |
 | Image Cropper | [references/image-cropper.md](references/image-cropper.md) |
+| Select | [references/select.md](references/select.md) |
+| Combobox | [references/combobox.md](references/combobox.md) |
+| Menu | [references/menu.md](references/menu.md) |
+| Dialog | [references/dialog.md](references/dialog.md) |
+| Drawer | [references/drawer.md](references/drawer.md) |
+| Date Picker, one date or a range | [references/date-picker.md](references/date-picker.md) |
 | Any part replacing its `@ark-ui/*` version, or a repo with both packages | [references/migrate-from-ark.md](references/migrate-from-ark.md), then the part's own file |
 
 A part without a file here has its page in the installed docs. The rules below cover it too.
@@ -38,9 +44,9 @@ Test cancellation on an uncontrolled part: refuse the first attempt, check that 
 
 ## Reset a controlled part
 
-Pass `defaultValue` beside `value` on a controlled part inside a form. A form reset then runs `onValueChange` with that default and the reason `reset`, just after the `reset` event, so a test has to wait for it. Without `defaultValue`, the callback never runs and your state keeps the old value. On File Input, the page then lists files the form no longer submits.
+Pass `defaultValue` beside `value` on a controlled part inside a form. When the value differs from that default, a form reset then runs `onValueChange` with it and the reason `reset`, just after the `reset` event, so a test has to wait for it. Without `defaultValue`, the callback never runs and your state keeps the old value. On File Input, the page then lists files the form no longer submits.
 
-React resets a `<form action={fn}>` itself each time the action finishes, even when the server refused the data, so the next send carries the defaults. To keep what the user entered, cancel that reset and leave the action on the form: `<form action={fn} onReset={(event) => event.preventDefault()}>`. A `type="reset"` button then does nothing either. Return a refusal from the action: one that throws replaces the form with the error page. To clear the form, after a save that worked or from a button, change the `key` of the component that holds the form and its state. Pass it the saved values first, and keep the "saved" message outside it.
+React resets a `<form action={fn}>` itself each time the action finishes, even when the server refused the data, so the next send carries the defaults. To keep what the user entered, cancel that reset and leave the action on the form: `<form action={fn} onReset={(event) => event.preventDefault()}>`. A `type="reset"` button then does nothing either. Return a refusal from the action: one that throws replaces the form with the error page. To clear the form, after a save that worked or from a button, change the `key` of the component that holds the form and its state. Pass it the saved values first, and keep the "saved" message outside it. The new `key` drops keyboard focus to the page, so move it to that message or to the first field.
 
 ## Write the text for the page's language
 

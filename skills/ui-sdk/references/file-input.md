@@ -31,7 +31,8 @@ export function PhotoField() {
       <FileInputList aria-label="Chosen photos">
         <FileInputItem>
           {({ file }) => <>
-            {file.name} ({formatFileSize(file.size)})
+            <span>{file.name}</span>
+            <span>{formatFileSize(file.size)}</span>
             <FileInputItemRemove><span aria-hidden="true">×</span></FileInputItemRemove>
           </>}
         </FileInputItem>
@@ -49,11 +50,11 @@ Only the trigger and the label open the picker. A click on the rest of the drop 
 
 ## Values and forms
 
-- With `multiple`, each pick adds to the list, and picking the same file again adds it twice. To refuse duplicates, compare with the files in your state in `validate`: its `accepted` holds only the files of the same pick. Without `multiple`, a new file replaces the old one.
+- With `multiple`, each pick adds to the list, and picking the same file again adds it twice. To refuse duplicates, compare in `validate` with the files already in the list (your state, or `getValue()` on a controller) and with its `accepted`, the files taken so far from the same pick. Without `multiple`, a new file replaces the old one.
 - Over `maxFiles`, the first files that fit are kept and the rest are rejected.
 - A native form needs `encType="multipart/form-data"`; without it, only the file names are sent.
 - An empty field still submits one file with no name and size 0. Skip it on the server, and check type and size there too.
-- `disabled` leaves the files out. Reset returns to `defaultValue`. When the list was already empty it runs no callback, so clear your own messages in the form's `onReset`.
+- `disabled` leaves the files out. Reset returns to `defaultValue`. When the list was already empty it runs no callback, so clear your own messages in the form's `onReset`. A `<form action={fn}>` runs `onReset` after every send, a refused one too: there, clear them when you clear the form.
 
 ## Style
 
