@@ -7,14 +7,14 @@ Does the wording match the user's world, not the system's? Every entry here flag
 
 ## Speak the user's language, not the system's
 
-**Principle:** user-facing text is written in the vocabulary of the user's task, never the system's internal vocabulary — error codes, enum values, database column names.
+**Principle:** user-facing text is written in the vocabulary of the user's task, never the system's internal vocabulary — enum values, database column names, an error code standing in for the message.
 **Mechanism:** users map interface text onto their own mental model of the task; a raw system token has no such mapping, so it reads as noise they must decode or escalate to support instead of act on.
 **Code signal:**
   - an error message rendered straight from a caught error's `.message`/`.code` with no mapping — `{error.message}`, `<p>{err.code}</p>`
   - a raw enum/status value rendered verbatim as the visible text — `status: "PENDING_REVIEW_L2"`, a badge whose text is `role_id === 3 ? "3" : ...`
   - a database column or internal key leaking into a label — `<label>fk_user_id</label>`, a table header literally `created_at_utc`
   - a top-level nav item labelled with a coined product name (`Flow`, `Pulse`) or an umbrella word (`Solutions`, `Platform`) — HEURISTIC, report as a question
-**Fix:** add a lookup from system value to user-facing string and render that; keep the raw value in logs/`data-*` attributes only. A nav label follows `ux-copy`'s newcomer-word house rule. The string itself is `ux-copy`'s call — this only flags that the leak exists.
+**Fix:** add a lookup from system value to user-facing string and render that; keep the raw value in logs/`data-*` attributes. An error code or another system's own words the reader needs to look up or quote to support may also show, each on its own quieter line under the written message (`ui-patterns` → `reference/lists-and-rows.md` → *Each fact about an item gets its own place*). A nav label follows `ux-copy`'s newcomer-word house rule. The string itself is `ux-copy`'s call — this only flags that the leak exists.
 **Detect:** STATIC
 **Source:** *10 Usability Heuristics* (match between system and the real world) · https://www.nngroup.com/articles/match-system-real-world/ (2018)
 
