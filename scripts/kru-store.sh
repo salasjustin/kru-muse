@@ -47,8 +47,8 @@ kru_repo_root() {
 
 # one name identifies a project across both stores — the inbox line `skills/remember/SKILL.md`
 # stamps and the plan dir the planner writes carry the same slug. the slug is
-# the origin repo's name, because the clone's dir name differs by machine (sky
-# clones every product into `repo`); no origin falls back to the dir name.
+# the origin repo's name, because the clone's dir name differs by machine; no
+# origin falls back to the dir name.
 # KRU_PROJECT pins it for two repos that share a name, or a repo with no origin;
 # set in the repo's committed .claude/settings.json `env`, it reaches every surface.
 kru_origin_name() {

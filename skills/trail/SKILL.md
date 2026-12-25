@@ -69,7 +69,7 @@ An item's comments are project management: a reader gets where it stands from th
 
 The rest goes where its readers look:
 - Code, commits, CI runs and review findings: the PR.
-- Run state, such as agent ids, run ids and watcher state: the runner that owns the run (on Sky, `sky status <agent>`).
+- Run state, such as agent ids, run ids and watcher state: the runner that owns the run.
 - Reports, briefs and plans: the plan store, at the path `scripts/kru-store.sh` resolves (`${CLAUDE_PLUGIN_ROOT}/references/store.md`).
 - Approval and watcher logs: your session's own scratch, outside the store's `notes/`.
 
