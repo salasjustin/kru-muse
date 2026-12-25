@@ -6,7 +6,7 @@ user-invocable: false
 
 **Every request MSW doesn't answer goes somewhere, and the test can't tell where.** A mocked request proves only what its handler checked; everything the handlers don't claim — an unmatched URL, a resolver that returns nothing, a request sent after a second server's `close()` — leaves for the real network or fails inside app code that catches it, and the test stays green. Each trap below is one of those exits. Make every exit fail the test (the setup file below), then read a failure as a report on which handler didn't answer.
 
-Reproduced on **`msw@3.0.1`** (npm `latest`, 2026-10-02) with `vitest@5.0.3` (`environment: 'jsdom'`), `jsdom@30.1.1`, `axios@1.20.0`, TypeScript 7.0.2, Node 24.20.0. MSW 3 is ESM-only, needs Node ≥ 22.12 and TypeScript ≥ 5.9. `graphql` exists only at `msw/graphql`, needs the `graphql` package installed, and hangs its handlers off `graphql.link(url)`.
+Reproduced on **`msw@3.0.13`** (npm `latest`, 2026-12-25) with `vitest@5.1.2` (`environment: 'jsdom'`), `jsdom@31.3.0`, `axios@1.23.0`, TypeScript 7.1.2, Node 24.22.2; the setup file's guard ran on 3.0.4, and 3.0.13's source emits the same events. Re-verify after a minor bump. MSW 3 is ESM-only, needs Node ≥ 22.12 and TypeScript ≥ 5.9. `graphql` exists only at `msw/graphql`, needs the `graphql` package installed, and hangs its handlers off `graphql.link(url)`.
 
 ## The setup file: make every unanswered request a failure
 ```ts
@@ -16,16 +16,29 @@ import { setupServer } from 'msw/node'
 import { handlers } from './handlers'
 
 export const server = setupServer(...handlers)
-export const leaks: string[] = []
-server.events.on('request:unhandled', ({ request }) => { leaks.push(`unhandled ${request.method} ${request.url}`) })
-server.events.on('response:bypass', ({ request }) => { leaks.push(`real network ${request.method} ${request.url}`) })
-server.events.on('unhandledException', ({ request, error }) => { leaks.push(`handler threw on ${request.method} ${request.url}: ${error}`) })
+export const unanswered = new Map<string, Request>()
+const finished = new Set<string>()
+const unmatched = new Set<string>()
+const threw: string[] = []
+server.events.on('request:start', ({ request, requestId }) => { unanswered.set(requestId, request) })
+server.events.on('response:mocked', ({ requestId }) => { if (!unmatched.has(requestId)) unanswered.delete(requestId) })   // a throwing onUnhandledFrame callback is answered with a mocked 500
+server.events.on('request:end', ({ requestId }) => { finished.add(requestId) })
+server.events.on('request:unhandled', ({ requestId }) => { unmatched.add(requestId); finished.add(requestId) })   // under 'error' an unmatched request emits no request:end
+server.events.on('unhandledException', ({ request, error }) => { threw.push(`handler threw on ${request.method} ${request.url}: ${error}`) })
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
-afterEach(() => { server.resetHandlers(); expect(leaks.splice(0), 'requests no handler answered').toEqual([]) })
+afterEach(() => {
+  server.resetHandlers()
+  const open: string[] = []
+  for (const [id, r] of unanswered) {
+    if (r.signal.aborted) unanswered.delete(id)
+    else if (finished.has(id)) { unanswered.delete(id); open.push(`unanswered ${r.method} ${r.url}`) }
+  }
+  expect([...threw.splice(0), ...open], 'requests no handler answered').toEqual([])
+})
 afterAll(() => server.close())
 ```
-Each event closes one exit the sections below reproduce: `request:unhandled` the URL no handler matched, `response:bypass` the request that reached the network (a no-return resolver, `passthrough()`, or an unmatched request under `'warn'`/`'bypass'`), `unhandledException` the resolver that threw. Export `leaks` so a test that means to pass a request through can drop its entry. One server, one setup file — see the last trap.
+A request MSW finished with that no handler answered is a leak, whichever exit it took: an unmatched URL, a no-return resolver, `passthrough()`. A handler still running when the test ends (a `delay('infinite')` loading state) is not one. Its entry stays, so a late leak fails a later test, or under `concurrent` whichever ends next; one that finishes after the file's last test is missed. `unhandledException` adds the resolver that threw, which MSW answers with a 500. **Listening for `response:bypass` instead misses the common case**: it fires only when the network *answers*, so a no-return resolver on `https://api.test` fails DNS, emits nothing, and passes the guard (reproduced). A request the app aborted is filtered out. Export `unanswered` so a test that means to pass a request through can clear it. One server, one setup file — see the last trap.
 
 ## `onUnhandledRequest` is not an option
 ```ts
@@ -36,8 +49,8 @@ server.listen({ onUnhandledFrame: 'error' })     // the option
 The key is `onUnhandledFrame` (requests and WebSocket connections share it), and nothing reads `onUnhandledRequest`. Vitest strips types without checking them, so the TS2353 shows only under `tsc`. The `[MSW] Warning: intercepted a request without a matching request handler` that `'warn'` prints is gone under the agent-detected `minimal` reporter on a passing test (`vitest` skill, the reporter swap). In the callback form, `onUnhandledFrame({ frame, defaults })`, **`defaults.error()` only prints** — the request still goes to the real network (reproduced: `getaddrinfo ENOTFOUND` after the `[MSW] Error`; the source notes it as backward compatibility). Throw from the callback to stop it, and the request answers 500:
 ```ts
 server.listen({ onUnhandledFrame({ frame, defaults }) {
-  const { request } = frame.data as { request?: Request }   // `data` is typed `unknown`; checking `protocol` doesn't narrow it
-  if (frame.protocol === 'http' && request && new URL(request.url).hostname === 'cdn.test') return   // allowed through
+  const { id, request } = frame.data as { id: string; request?: Request }   // `data` is typed `unknown`; checking `protocol` doesn't narrow it
+  if (frame.protocol === 'http' && request && new URL(request.url).hostname === 'cdn.test') { unanswered.delete(id); return }   // allowed through; `unanswered` is the setup file's
   defaults.error()
   throw new Error('unhandled request')
 } })
@@ -84,10 +97,10 @@ test('B', async () => { await fetch(url) })   // 500 — A's override is still f
 ```ts
 const user = HttpResponse.json({ name: 'Ada' })            // hoisted, maybe in handlers.ts
 server.use(http.get('https://api.test/user', () => user))
-await fetch('https://api.test/user')   // 200
-await fetch('https://api.test/user')   // never settles — "Test timed out in 5000ms", no MSW message
+await (await fetch('https://api.test/user')).json()   // { name: 'Ada' }
+await (await fetch('https://api.test/user')).json()   // status 200, then the body never settles — "Test timed out in 5000ms", no MSW message
 ```
-A `Response` body is a one-read stream; the second request gets the spent one and hangs. In a shared `handlers.ts` the first test that hits the route passes and a later one times out, far from the cause. Build the response inside the resolver. Native `Response.json(…)` works as a return value and hangs the same way when hoisted, adding an unhandled `TypeError: Response body object should not be disturbed or locked` after the timeout.
+A `Response` body is a one-read stream; the second request gets the spent one, and reading it hangs. In a shared `handlers.ts` the first test that hits the route passes and a later one times out, far from the cause. Build the response inside the resolver. Native `Response.json(…)` works as a return value; hoisted, the second `fetch` itself never settles, with an unhandled `TypeError: Response body object should not be disturbed or locked`.
 
 ## A resolver that throws is a 500, not a failure
 A resolver exception — `await request.json()` on an empty body, a fixture typo — becomes a `500` whose body is the serialized error (`{"name":"SyntaxError","message":"Unexpected end of JSON input",…}`) plus a stderr line, and the test asserting the error state goes green. `HttpResponse.error()` is the deliberate network failure (`TypeError: fetch failed`); a 4xx/5xx is `new HttpResponse(null, { status })`. The guard's `unhandledException` listener catches the accidental one.

@@ -1,6 +1,6 @@
 # Security — what a Go server does for itself
 
-No framework sets any of this. A Go-served SPA gets exactly the headers, cookie flags and checks the code writes. Severity labels are the pack's (Bearer SAST-derived); the API shapes are checked with `go doc` on go1.27.1.
+No framework sets any of this. A Go-served SPA gets exactly the headers, cookie flags and checks the code writes. Severity labels are the pack's (Bearer SAST-derived); the API shapes are checked with `go doc` on go1.27.1, and the CSRF, path, `pprof` and log lines run on go1.27.5.
 
 ## Sessions and cookies
 - **Token bytes from `crypto/rand`**, never `math/rand` — `math/rand/v2` is auto-seeded and still not cryptographic. 32 bytes, base64url.

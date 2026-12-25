@@ -1,6 +1,6 @@
 # Packaging and distribution
 
-A green build tells you the backend ran, never that the wheel contains your code. Reproduced with **hatchling** via `uv build` on 2026-09-02.
+A green build tells you the backend ran, never that the wheel contains your code. Reproduced on **hatchling 1.33.0** and **twine 7.0.0** (2026-12-25) by calling the build backend directly; the `uv` commands themselves were last run on 2026-09-02.
 
 ## A wheel that builds green and ships nothing
 

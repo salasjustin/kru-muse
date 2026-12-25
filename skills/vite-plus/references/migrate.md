@@ -1,17 +1,17 @@
 # Migrating to Vite+
 
-Source: viteplus.dev `/guide/migrate`, `/guide/migrate-rules`, `/guide/upgrade-project`, `/guide/commit-hooks`, `/guide/ci`, `/guide/cache`, `/guide/github-actions-cache`, `/guide/monorepo` and `/guide/troubleshooting`, read 2026-12-12 against `vite-plus` 1.10.0. The repo's owner asks for a migration; a repo on Turborepo or Biome stays there until then.
+Source: viteplus.dev `/guide/migrate`, `/guide/migrate-rules`, `/guide/upgrade-project`, `/guide/commit-hooks`, `/guide/ci`, `/guide/cache`, `/guide/github-actions-cache`, `/guide/monorepo` and `/guide/troubleshooting`, read 2026-12-25 against `vite-plus` 1.12.0. The repo's owner asks for a migration; a repo on Turborepo or Biome stays there until then.
 
 ## `vp migrate`
 
 ```bash
 vp migrate                    # interactive, current directory
 vp migrate <path>             # a target directory
-vp migrate --no-interactive   # CI and agents
+vp migrate --no-interactive   # CI and agents; --strict exits 1 when the report has warnings
 vp migrate --hooks --agent claude --editor zed   # one setup action each; --no-hooks, --no-agent, --no-editor skip
 ```
 
-- **Before**: Vite 7+ and Vitest 4+ already (upgrade them first). Run from the **workspace root**; a monorepo cannot migrate one member. `vp upgrade` first, so the global CLI has the current rules.
+- **Before**: Vite 7+ and Vitest 4+ already (upgrade them first). It stops with no file changed when the repo uses `@cloudflare/vitest-pool-workers`, which has no Vitest 5 support (move to its successor, `@cloudflare/vitest-plugin` `^1.6.1`, with Cloudflare's codemod `@cloudflare/codemods vitest:pool-workers-to-vitest-plugin`), that plugin below 1.4.3, or electron-vite before 6. Run from the **workspace root**; a monorepo cannot migrate one member. `vp upgrade` first, so the global CLI has the current rules.
 - **It does**: updates dependencies, rewrites imports (`vitest` → `vite-plus/test`), merges tool config into `vite.config.ts`, rewrites `package.json` scripts to `vp` commands, optionally sets up hooks and agent/editor files, and formats the result. It is idempotent: a second run on a migrated repo makes no diff.
 - **After**: `vp install`, `vp check`, the repo's typecheck script, `vp test`, `vp build` (`vp pack` for a library), then review every changed manifest, config and lockfile. Most projects need manual fixes.
 - **An existing Vite+ repo**: `vp migrate` upgrades the toolchain only. `--full` also redoes setup (hooks, editor, agent files, ESLint, Prettier, tsup, tsx).
@@ -66,11 +66,14 @@ A cached task runs in a clean environment (`vp build` and `vp test` report `VITE
 
 `vp migrate` re-pins `vite-plus`, the `vite` alias and the `vitest` pin together. A manual bump reads the alias with `npm view vite-plus@<version> dependencies.vite`. The global CLI updates with `vp upgrade`; a local-only install updates through the package manager. The Vitest 5 breaking changes are in `/guide/vitest-v5`; read it before a bump that changes the bundled Vitest major.
 
+A minor bump also moves Oxlint and Oxfmt, so `vp check` can report or reformat code that passed before: run `vp check --fix --continue-on-error` in the same change. Oxfmt now formats `.astro` and `.svelte` files itself; keep some out with `fmt.ignorePatterns`.
+
 ## CI
 
 - GitHub Actions: `voidzero-dev/setup-vp@<exact version or commit SHA>` with `node-version` and `cache: true`, then `vp check` and the typecheck gate (`vp run typecheck`). Run the build and tests as `vp run <task>` where results should be reused: only `vp run` uses the task cache, a bare `vp build` or `vp test` never does. The `v1` tag no longer updates, and `vp migrate` rewrites exact `@v1` references.
 - GitLab CI/CD and Azure Pipelines have `setup-vp` templates (pin the same ref twice).
 - Reusing task results across runs is experimental (remote-cache caveats under *Turborepo, by hand*): the GitHub Actions cache saves `node_modules/.vite/task-cache` once per job; the remote cache fetches single entries and works on any CI provider.
+- A registry mirror for the package manager that Vite+ downloads goes in `VP_PM_REGISTRY` or the user's `.npmrc`; `NPM_CONFIG_REGISTRY` and the project's `.npmrc` are ignored for that download.
 - A fully offline CI installs `vite-plus` from a private registry through `.npmrc`; `/guide/ci` → *Offline CI* has the rest.
 
 ## Manual install, when `vp migrate` is not an option

@@ -4,7 +4,7 @@ description: Vite+ (`vite-plus`, the `vp` CLI) — one `vite.config.ts` for dev,
 user-invocable: false
 ---
 
-Written 2026-12-12 from viteplus.dev (`/llms-full.txt`), the `voidzero-dev/vite-plus` README, npm `vite-plus` **1.10.0** (latest, MIT, released 2026-12-09) and Cloudflare's `workers/vite-plugin/vite-plus` and `cf` pages. The package bundles Vite 8 with Rolldown, Vitest 5.1.2, Oxlint, Oxfmt, tsdown and Vite Task; it needs Node `^22.18.0 || ^24.11.0 || >=26.0.0`. A command, flag or field this file does not show: `vp --help` or `vp <cmd> --help`, never a guess.
+From viteplus.dev (`/llms-full.txt`), the release notes and npm `vite-plus` **1.12.0** (latest, MIT, released 2026-12-24), read 2026-12-25; docs only, no command was run. The Cloudflare lines are from its `workers/vite-plugin/vite-plus` and `cf` pages, read 2026-12-12. The package bundles Vite 8 with Rolldown, Vitest 5.1.2, Oxlint, Oxfmt, tsdown and Vite Task; it needs Node `^22.18.0 || ^24.11.0 || >=26.0.0`. A command, flag or field this file does not show: `vp --help` or `vp <cmd> --help`, never a guess.
 
 ## Which toolchain is this repo on?
 
@@ -66,7 +66,7 @@ Without the global CLI, run through the package manager (`pnpm exec vp check`) o
 - `cache.input` and `cache.output` override the automatic file tracking: `input: [{ auto: true }, '!dist/**']`.
 - Order: `dependsOn: ['build']`, `['@my/core#build']`, or `[{ task: 'build', from: 'dependencies' }]` for the same task in each workspace dependency.
 - Selection: `-r` every package, `-t` a package and its dependencies, `--filter` (pnpm syntax, unions, `!` excludes), `-w` root. Runner flags precede the task name; arguments after it go to the task, with no `--` needed.
-- Read a miss with `-v`; plan a run without running it with `--dry-run` (add `--json` for the plan; it shows the graph, not why a task missed). Concurrency is 4; `--concurrency-limit`, `--parallel`.
+- Read a miss with `-v`; plan a run without running it with `--dry-run` (add `--json` for the plan; it shows the graph, not why a task missed). Concurrency is 4; `--concurrency-limit`, `--parallel`. A failing task kills the running ones; `--no-bail` lets the independent ones finish. `--if-present` exits 0 when no package has the task.
 - At a workspace root `vp dev`/`build`/`preview`/`pack` ask which package; `vp -C apps/web build` names it, or set `defaultPackage` in the root config.
 - CI cache reuse across runs (GitHub Actions cache, a self-hosted remote cache on Workers) is experimental, and the Workers reference deployment supports public GitHub repos only, allows public cache reads by default and caches terminal logs beside outputs (a private repo uses the GitHub Actions cache or a custom HTTP server); set `cache: { remote: false }` on a sensitive task.
 

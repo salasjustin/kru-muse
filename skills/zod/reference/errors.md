@@ -1,7 +1,6 @@
 # Errors — customization, structure, and getting them to a form
 
-The precedence ladder, locales and the renderer table verified on `zod@4.6.5` (2026-09-23).
-The rest verified on `zod@4.4.3`.
+Verified on `zod@4.6.7` (2026-12-25).
 
 ## The precedence ladder
 Four places can set a message. Verified, most specific wins:

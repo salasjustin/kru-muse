@@ -1,6 +1,6 @@
 # Boundaries — a parse recipe per entry point
 
-*Choose the string pattern deliberately*, the `~standard` shape and the `object`/`looseObject`/`strictObject` key handling re-verified on `valibot@1.5.0` (2026-09-23); the rest on `valibot@1.4.2`. The shared rule: parse **once**, at the edge, and pass the parsed value inward. A schema applied twice to the same data is a smell — the second call is either dead work or an admission the first one didn't own the boundary.
+Verified on `valibot@1.6.0` with `decode-formdata@0.9.0` (2026-12-25); the adapter table is from each library's docs. The shared rule: parse **once**, at the edge, and pass the parsed value inward. A schema applied twice to the same data is a smell — the second call is either dead work or an admission the first one didn't own the boundary.
 
 ## Env vars (build time when visible, boot time when runtime-only)
 Where env config is visible at build time (Vite / Vite+ apps), run the schema inside a build plugin (`apply: 'build'`) so misconfiguration fails the build instead of runtime. Reserve runtime parsing for secrets and config injected outside the build shell: Node and container processes parse `process.env` at boot as shown below, while Cloudflare Workers validate their `env` binding. Validate **presence and structural format only** (URL, JSON, bare domain, integer, enum) — never check test-vs-live key prefixes, sandbox/prod URLs, or test-key opt-out flags, and never supply hardcoded production fallbacks.

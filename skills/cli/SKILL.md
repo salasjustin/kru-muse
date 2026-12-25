@@ -6,7 +6,7 @@ user-invocable: false
 
 **A CLI's caller is a program at least as often as a person** — a shell script, a CI step, an agent's Bash tool. That caller reads three things: stdout as data, the exit status as the verdict, and nothing else. Every trap below is the tool telling that caller the wrong thing while a human watching a terminal sees nothing amiss — so test the contract with the terminal taken away: `cmd </dev/null 2>/dev/null | cat; echo $?`.
 
-Reproduced on macOS 15 (`darwin/arm64`, 2026-10-05): Node v24.20.0 · Python 3.14.3 · go1.26.1 · commander 15.0.0 · typer 0.27.2 (vendors click) · cobra v1.10.2 · platformdirs 4.12.3 · env-paths 4.0.0. Convention claims cite POSIX Utility Syntax Guidelines (XBD ch. 12), GNU Coding Standards §4.8, the Bash manual's *Exit Status*, no-color.org, the XDG Base Directory spec, and clig.dev.
+Reproduced on **Node v24.24.0 and v26.15.1**, **Python 3.15.3** and **go1.27.5** (`linux/x64`, 2026-12-25) with commander 15.1.0, typer 0.29.5 (vendors click), cobra v1.10.2, platformdirs 4.16.0 and env-paths 4.0.0. What `os.UserConfigDir` and `env-paths` return on macOS was read there on go1.26.1 and env-paths 4.0.0 (2026-10-05). Re-verify at a new major of a runtime or parser, or a minor of Python or typer. Convention claims cite POSIX Utility Syntax Guidelines (XBD ch. 12), GNU Coding Standards §4.8, the Bash manual's *Exit Status*, no-color.org, the XDG Base Directory spec, and clig.dev.
 
 ## stdout is data, stderr is everything else
 - **Anything that isn't the result goes to stderr** — progress, warnings, "wrote 3 files", prompts, deprecation notices. One stray line on stdout and `cmd --json | jq` fails on a parse error that names the wrong problem. When stdout is a protocol (an MCP stdio server, an LSP, a `git` credential helper) one line ends the session. The defaults that put it there anyway: Node's `console.info`/`console.debug` (stdout, same as `console.log`); Python's `input(prompt)` and typer/click's `confirm` (prompt written to stdout); `npm run` (prints its `> pkg@1.0.0 script` banner to stdout — `npm run -s`). Python `logging` and `warnings`, Go's `log`, and Node's `console.warn`/`console.error` already go to stderr.
@@ -35,7 +35,7 @@ Its consumers are code you don't own, so its shape follows `api-design` (an obje
 - **No color, no marking, no progress on stdout** in machine mode, whatever the TTY says.
 
 ## Is anyone there? Ask each stream
-- **Decide per stream, from that stream's TTY check.** `TERM` and a parent's TTY prove nothing: this skill's own harness ran with `TERM=xterm-ghostty` and every stream a pipe. Node's `util.styleText` checks **stdout** by default — text written to stderr was colored into a log file while stdout was a terminal; pass `{ stream: process.stderr }`. Python 3.14's argparse does the same for its usage errors (`reference/python.md`). In Node `isTTY` is `undefined`, not `false`, on a non-TTY.
+- **Decide per stream, from that stream's TTY check.** `TERM` and a parent's TTY prove nothing: this skill's own harness ran with `TERM=xterm-ghostty` and every stream a pipe. Node's `util.styleText` checks **stdout** by default — text written to stderr was colored into a log file while stdout was a terminal; pass `{ stream: process.stderr }`. Python 3.14's argparse does the same for its usage errors, fixed in 3.15 (`reference/python.md`). In Node `isTTY` is `undefined`, not `false`, on a non-TTY.
 - **Color: `--color=always|never|auto` beats the environment; then `NO_COLOR` — only when set *and non-empty* (no-color.org; `NO_COLOR=` means nothing); then `FORCE_COLOR`; then `TERM=dumb` → none; then the stream's TTY.** Node's own detection lets `FORCE_COLOR` win over `NO_COLOR` with a runtime warning — honor a flag before reaching either.
 - **No input and stdin is a TTY → usage error, never a silent wait.** `cmd` with no file, run by hand, otherwise sits on a blank line until Ctrl-D. And an open pipe nobody writes to blocks a read forever (reproduced: a child given an unwritten `stdin=PIPE` was still blocked after 2 s; with `/dev/null` it exited at once) — a tool that never needs stdin never reads it.
 
@@ -61,5 +61,5 @@ Its consumers are code you don't own, so its shape follows `api-design` (an obje
 
 ## Disclosed — one per language, loaded when the tool is written in it
 - `reference/node.md` — `parseArgs`'s throw mapped to exit 2, commander's `exitOverride` codes, the `readline` prompt.
-- `reference/python.md` — the `BrokenPipeError` recipe, argparse 3.14 coloring stderr by stdout's TTY, prompts on stderr for `input()` and typer/click.
+- `reference/python.md` — the `BrokenPipeError` recipe, argparse coloring stderr by stdout's TTY on 3.14, prompts on stderr for `input()` and typer/click.
 - `reference/go.md` — `flag` help on stderr and the `ContinueOnError` wrapper, cobra's `SilenceUsage` and flag/arg errors to exit 2.

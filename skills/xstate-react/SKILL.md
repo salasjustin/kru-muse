@@ -6,7 +6,7 @@ user-invocable: false
 
 `@xstate/react`'s hooks are a thin `useSyncExternalStore` wrapper around an actor that lives **outside** React — the actor doesn't know a component unmounted until an effect tells it to, and a component doesn't know the actor changed until it re-reads the snapshot. Every trap here is a consequence of that seam: a prop the hook only reads once, an object identity check standing in for "did the machine actually change", and a subscription that surfaces failure by throwing on the next read rather than by any React-visible signal at the point it actually failed.
 
-Reproduced on **`@xstate/react@6.1.0`** with **`xstate@5.33.2`** (the pinned peer range: `^5.28.0`) and **`react@19.2.8`** (2026-09-23), under Vitest 5 + jsdom + `@testing-library/react`. Re-verify after a minor bump on either package — see the `xstate` skill's version-split note before installing `xstate@alpha` alongside this package.
+Reproduced on **`@xstate/react@6.1.0`** with **`xstate@5.33.5`** (the pinned peer range: `^5.28.0`) and **`react@19.3.1`** (2026-12-25), under Vitest 5 + jsdom + `@testing-library/react`. Re-verify after a minor bump on either package — see the `xstate` skill's version-split note before installing `xstate@beta` alongside this package.
 
 ## `input` is read once, at the actor's creation — not on every render
 ```jsx
@@ -48,4 +48,4 @@ const MachineContext = createActorContext(machine);
 Reproduced: passing the old `machine` prop throws `The "machine" prop has been deprecated. Please use "logic" instead.` synchronously — loud, not silent, so it's a fast fix once hit, but it's exactly the prop name every pre-context-API example still teaches. `MachineContext.useSelector`/`.useActorRef` called from a component that isn't inside the matching `.Provider` also throw immediately, naming the provider's `displayName` — neither of this pair silently returns `undefined`.
 
 ## Consult current docs
-`https://stately.ai/llms.txt` → `/docs/xstate/v6/react/*` is the same doc tree the `xstate` skill flags as ahead of npm `latest` — check `@xstate/react`'s installed major (`package.json`) before trusting a page under that path. Context7 (`/statelyai/docs`) mirrors both trees. The stable-v5-paired docs (what this skill is reproduced against) are at **`/docs/xstate-react`** (no `v6` segment, a sibling path rather than a nested one).
+`https://stately.ai/llms.txt` → **`/docs/xstate/v5/xstate-react`** pairs with this skill. `/docs/xstate/v6/frameworks` teaches the 7.x beta, ahead of npm `latest` — check `@xstate/react`'s installed major (`package.json`) before trusting a page under `/v6/`. Context7 (`/statelyai/docs`) mirrors both trees.

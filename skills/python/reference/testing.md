@@ -2,7 +2,7 @@
 
 The craft — how to find this repo's conventions, what a test worth keeping asserts, the run→fix loop — is the **`testing`** skill's, and the red→green loop is **`tdd`**'s. This file is only what is Python-specific and costs a suite its meaning.
 
-Reproduced on Python 3.14.3 (2026-09-02).
+Reproduced on **Python 3.15.3** (2026-12-25).
 
 ## Ambient state: tests that only pass on your machine
 

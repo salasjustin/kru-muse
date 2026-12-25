@@ -1,6 +1,6 @@
 # The component half
 
-`useForm`, the helpers, and mounting the form in a framework. Classic API on `@conform-to/react@1.21.1`; defaults below are read out of the shipped `dist/`.
+`useForm`, the helpers, and mounting the form in a framework. Classic API, rendered on `@conform-to/react@1.21.5`; `unstable_useControl`, `shouldDirtyConsider` and the framework mounts are read from the docs and the shipped `dist/`, not run.
 
 ## `useForm` options, with their real defaults
 | option | default | what it actually does |

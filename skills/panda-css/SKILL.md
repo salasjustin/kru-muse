@@ -6,18 +6,18 @@ user-invocable: false
 
 **Panda folds what it can at build time and warns about most of what it can't; the failures left are the ones nothing reports.** The engine resolves a style value across imports down to a literal. A `css()` argument it can't fold prints `warning panda_call_unextractable … no static CSS was generated for this call` and emits nothing. The traps below are the paths that warning misses. In each, a class reaches the DOM with no rule behind it, or with a rule that does the wrong thing, and the build exits 0. Make the warnings fail the build first (the gate below), then check the silent paths by hand.
 
-Reproduced on **`@pandacss/dev@2.4.0`** (npm `latest`, 2026-10-24) with `@pandacss/vite@2.4.0` on `vite@8.3.5`, Node 24.20.0, through `panda codegen` / `panda cssgen` and `vite build`: the extraction table, the config-recipe trap, sheet order, `transform: true`, `staticCss`, `optimize.removeUnusedTokens`, the dark condition and the `jsxFramework` gate. Everything else on **`@pandacss/dev@2.1.0`** (2026-10-02) with `@pandacss/vite@2.1.0` on `vite@8.3.2`, TypeScript 7.0.2, Node 24.20.0, through the `panda` CLI and `vite build` only. Cascade claims, which need a browser, are source-verified and marked. Panda 2 is ESM-only and needs Node ≥ 22.
+Reproduced on **`@pandacss/dev@2.8.0`** (npm `latest`, 2026-12-25) with `@pandacss/vite@2.8.0` on `vite@8.4.6`, TypeScript 7.1.2, Node 24.22.2, through `panda codegen` / `cssgen` / `check` / `analyze` / `doctor` and `vite build`; the runtime class strings, the gate and `transform: true` also on Node 26.15.1. The `--include` flag, what `panda init` writes and the Vitest config trap on `@pandacss/dev@2.1.0` (2026-10-02), not rerun. Re-verify at the next minor: 2.x minors change what extraction can see. Cascade claims, which need a browser, are source-verified and marked. Panda 2 is ESM-only and needs Node ≥ 22.
 
 ## The gate: warnings and stale artifacts exit 0 unless you ask
 ```sh
-panda --max-warnings 0     # codegen + CSS; exits 1 on any panda_call_unextractable / unknown_condition warning, unless jsxFramework is set (below)
-panda check                # exits 1 when styled-system/ is stale against the config ("missing 0, stale 3")
+panda --max-warnings 0     # codegen + CSS; exits 1 on any unknown_condition warning, and on panda_call_unextractable unless jsxFramework is set (below)
+panda check                # exits 1 when styled-system/ is stale against the config ("missing 0, stale 3"); run it after `panda`, not `codegen`
 panda analyze              # "analyze: scanned N files" is the only file count the CLI prints
 tsc --noEmit               # after `panda`: styled-system/ is gitignored, so typecheck needs it generated first
 ```
-`panda doctor` validates setup, not extraction. It prints `doctor: ok (0 diagnostics)` while the build warns, and its `sources` / `sourceCount` is the number of `include` globs, not files (it reported 1 for a glob matching 10 files). Its `utilities` and `conditions` counts are still worth reading (the `presets` trap below). `panda` writes both outputs: `panda codegen` writes only `styled-system/` and `panda cssgen` only the CSS.
+`panda doctor` validates setup, not extraction. It prints `doctor: ok (0 diagnostics)` while the build warns, and its `sources` / `sourceCount` is the number of `include` globs, not files (it reported 1 for a glob matching 10 files). Its `utilities` and `conditions` counts are still worth reading (the `presets` trap below). `panda` writes both outputs: `panda codegen` writes only the code in `styled-system/` and `panda cssgen` only the CSS. `panda check` counts `styled-system/styles.css` too, so after `codegen` alone it fails with `missing 1`.
 
-**With `jsxFramework` set, that gate checks nothing.** Under `jsxFramework: 'react'` Panda reports no `panda_call_unextractable` at all: files that warn 10 times without it give `diagnostics: 0` and exit 0, on 2.1.0 and 2.4.0. Gate on a copy of the config without it, writing the CSS to a throwaway file (`cssgen` leaves `styled-system/` alone):
+**With `jsxFramework` set, that gate misses every unextractable call.** It still fails on `unknown_condition`, but under `jsxFramework: 'react'` Panda reports no `panda_call_unextractable` at all: files that warn without it give `diagnostics: 0` and exit 0. Gate on a copy of the config without it, writing the CSS to a throwaway file (`cssgen` leaves `styled-system/` alone):
 ```ts
 // panda.gate.config.ts
 import config from './panda.config'
@@ -92,7 +92,7 @@ css({ color: 'brand', bg: 'red.500', px: '4', _hover: { color: 'brand' } })
 // .color_brand { color: brand }  .bg_red\.500 { bg: red.500 }  .px_4 { px: 4px }
 // warns only: unknown condition `_hover`
 ```
-No preset is added implicitly. Without `@pandacss/preset-base` there are no shorthands, no token-aware utilities and no conditions, so a token name becomes a literal value and a shorthand becomes a property name. The only warnings are the conditions. `panda doctor` says `ok` with `utilities: 1, conditions: 1` (506 and 275 with the presets). `panda init` writes `presets: ['@pandacss/preset-base', '@pandacss/preset-panda']`. A hand-written or merged config must list them too.
+No preset is added implicitly. Without `@pandacss/preset-base` there are no shorthands, no token-aware utilities and no conditions, so a token name becomes a literal value and a shorthand becomes a property name. The only warnings are the conditions. `panda doctor` says `ok` with `utilities: 1, conditions: 1` (507 and 275 with the presets). `panda init` writes `presets: ['@pandacss/preset-base', '@pandacss/preset-panda']`. A hand-written or merged config must list them too. Install both as direct dev dependencies, whatever the package manager: `@pandacss/dev` doesn't depend on them, and without them every command stops with `preset_resolution_failed`. `panda init` installs them only when it writes a new config; over an existing one it installs nothing, and `--force` overwrites that config.
 
 ## A semantic token's value references other tokens with `{}`
 ```ts

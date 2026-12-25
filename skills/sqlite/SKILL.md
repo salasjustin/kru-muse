@@ -4,7 +4,9 @@ description: "SQLite recipes for an embedded `.db` file in node/bun and for Clou
 user-invocable: false
 ---
 
-**SQLite is not a small Postgres.** Three differences burn a Postgres-shaped instinct wherever SQLite runs: one writer at a time regardless of pool size · types are advisory unless the table is `STRICT` · `ALTER TABLE` cannot touch a constraint.
+**SQLite is not a small Postgres.** Three differences burn a Postgres-shaped instinct wherever SQLite runs: one writer at a time regardless of pool size · types are advisory unless the table is `STRICT` · `ALTER TABLE` cannot change a type, a foreign key or a `UNIQUE`.
+
+Reproduced on **SQLite 3.54.1** (2026-12-25) through `better-sqlite3@13.2.0` and `node:sqlite` on Node 24.24.0 and 26.15.1. Not reproduced here: `bun:sqlite`, macOS, and D1 (docs and Cloudflare's source only). Re-verify after a minor bump.
 
 Load **`sql`** first — modeling, NULL semantics, pagination and the expand/contract order are engine-agnostic and live there. Then this file, then **the branch for the host**, before the first line of schema:
 - **An embedded `.db` file** the app opens itself → `reference/embedded.md`, then the *Embedded recipes* below as the task needs.
@@ -13,8 +15,8 @@ Load **`sql`** first — modeling, NULL semantics, pagination and the expand/con
 ## Types — declare STRICT
 Without it, a column's declared type is an *affinity*, not a constraint: `age INTEGER` happily stores `'banana'`. The goal is column types the engine enforces: add `STRICT` to every `CREATE TABLE` you write (SQLite 3.37+). Under an ORM whose generator can't emit it — Drizzle — a hand edit to generated SQL is overwritten by the next `generate`; `drizzle` → `reference/sqlite.md` carries the three ways through. Note what STRICT does not give you: still no native boolean (store `0`/`1` with a `CHECK`), no date/time type (store ISO-8601 `TEXT` or an integer epoch, and be consistent — comparisons are lexical), and `INTEGER PRIMARY KEY` remains the one true rowid alias.
 
-## Schema changes — `ALTER` can't, so rebuild
-`ALTER TABLE` does four things only: add a column, rename a column, rename a table, drop a column. Every other change — a type, a `CHECK`, a `NOT NULL`, a foreign key, column order — is the official 12-step table rebuild, reproduced verbatim in `reference/migrations.md`. Two steps that get skipped and cost data: `PRAGMA foreign_keys=OFF` goes **outside** the transaction (it is a no-op inside one), and `PRAGMA foreign_key_check` runs **before** the commit, not after. D1 can't run step 1 at all — `reference/d1.md` carries its version.
+## Schema changes — what `ALTER` can't do is a rebuild
+`ALTER TABLE` adds, renames or drops a column and renames a table. **From SQLite 3.53 it also sets or drops `NOT NULL` and adds or drops a named `CHECK`** (`reference/migrations.md` has the forms); check `select sqlite_version()` on the driver that runs the migration. **On D1, rebuild instead**: Cloudflare's SQLite refuses these forms with `not authorized to use function` (`cloudflare/workerd#9106`, reported on Durable Objects, not reproduced on D1), and refuses `sqlite_version()` too. Every other change — a type, a `UNIQUE`, a foreign key, column order, `STRICT`, and those two below 3.53 or on D1 — is the official 12-step table rebuild (`reference/migrations.md`). Two steps that get skipped and cost data: `PRAGMA foreign_keys=OFF` goes **outside** the transaction (it is a no-op inside one), and `PRAGMA foreign_key_check` runs **before** the commit, not after. D1 can't run step 1 at all — `reference/d1.md` carries its version.
 
 ## Case-insensitive uniqueness lives on the index
 A user-visible name that must be unique regardless of case keeps its typed capitals in the row; the index carries the collation — `create unique index t_name on t(name collate nocase)`. Lower-casing the column rewrites what the user typed, and a second lower-cased column stores twice for a rule the index states in two words. `nocase` folds ASCII only; a Unicode fold is an application-side normalised column.

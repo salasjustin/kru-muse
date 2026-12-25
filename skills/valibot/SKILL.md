@@ -4,25 +4,24 @@ description: Valibot 1.x recipes. Use when writing or reviewing a Valibot schema
 user-invocable: false
 ---
 
-**Valibot's dangerous failure is the validation that never ran.** Every trap below returns a value: a type guard that says yes to an async schema it never awaited, a coerced truthy string, a fallback that replaced bad data with a typed default, a result whose `output` is populated on failure. Two consequences drive the rest: `success` and `typed` are different flags, and `tsc` is the gate for exactly half of these — the other half compiles clean under `strict`.
+**Valibot's dangerous failure is the validation that never ran.** Every trap below returns a value: a type guard that says yes to an async schema it never awaited, a coerced truthy string, a fallback that replaced bad data with a typed default, a result whose `output` is populated on failure. Two consequences drive the rest: `success` and `typed` are different flags, and `tsc` is the gate for the async half of these — the rest compile clean under `strict`.
 
-Reproduced on **`valibot@1.5.0`** (npm `latest`, 2026-09-23): `email()`/`rfcEmail()`.
-The rest on **`valibot@1.4.2`** (npm `latest`, 2026-06-28), TypeScript 7.0.2, `strict: true` + `exactOptionalPropertyTypes`, Node 24. Re-verify after a major bump. Version floors inside 1.x: `toNumber`/`toBoolean`/`toDate` need **1.2.0**, `summarize`/`parseJson` **1.1.0**, `exactOptional`/`rfcEmail`/Standard Schema **1.0.0**. A repo below 0.31 is on a different API (`string([email()])` instead of `v.pipe`) — read `package.json` before writing a line. Pin `valibot@^1`; the `beta` dist-tag resolves to `1.0.0-beta.14`, older than `latest`.
+Reproduced on **`valibot@1.6.0`** (npm `latest`, 2026-12-25) with `@valibot/to-json-schema@1.8.1`, TypeScript 7.1.2, `strict: true` + `exactOptionalPropertyTypes`, Node 24. Re-verify after a major bump. Version floors inside 1.x: `toNumber`/`toBoolean`/`toDate` need **1.2.0**, `summarize`/`parseJson` **1.1.0**, `exactOptional`/`rfcEmail`/Standard Schema **1.0.0**. A repo below 0.31 is on a different API (`string([email()])` instead of `v.pipe`) — read `package.json` before writing a line. Pin `valibot@^1`; the `beta` dist-tag resolves to `1.0.0-beta.14`, older than `latest`.
 
 ## A sync call over an async schema validates nothing
-The most dangerous line in this skill, because the type checker only catches part of it.
+The most dangerous line in this skill wherever the type checker isn't looking: a `.js` file, a schema behind an `any`, a build that strips types without running `tsc`. `tsc` rejects every line after the first.
 
 ```js
 const S = v.pipeAsync(v.string(), v.checkAsync(async () => false, 'nope'))
-v.is(S, 'x')                 // → true       — compiles clean under strict
-v.assert(S, 'x')             // no throw     — compiles clean under strict
-v.parse(S, 'x')              // → undefined  — tsc rejects this line
-v.safeParse(S, 'x')          // → { success: true }, no output — tsc rejects
-v.object({ a: S, b: v.string() })   // sync object, async entry: parses { a:'x', b:'y' } to { success: true, output: { b: 'y' } } — key dropped, tsc rejects
-v.pipe(v.string(), v.check(async () => false))   // Promise is truthy: always passes — tsc rejects
+v.is(S, 'x')                 // → true
+v.assert(S, 'x')             // no throw
+v.parse(S, 'x')              // → undefined
+v.safeParse(S, 'x')          // → { success: true }, output undefined
+v.object({ a: S, b: v.string() })   // sync object, async entry: parses { a:'x', b:'y' } to { success: true, output: { a: undefined, b: 'y' } }
+v.pipe(v.string(), v.check(async () => false))   // Promise is truthy: always passes
 ```
 
-The sync runners see a Promise where they expect a result and read no issues off it. `is`/`assert` accept the async schema at the type level, so a guard in a route handler passes every input and the program keeps its narrowed type. Rule: the `Async` suffix propagates **up** — one `checkAsync` makes its `pipeAsync`, its `objectAsync`, and its `parseAsync` — and `tsc --noEmit` is the gate for the four calls it can see. In a `.js` file or behind an `any`, none of this is caught.
+The sync runners see a Promise where they expect a result and read no issues off it, so a guard in a route handler passes every input. Rule: the `Async` suffix propagates **up** — one `checkAsync` makes its `pipeAsync`, its `objectAsync`, and its `parseAsync` — and `tsc --noEmit` in CI is the gate.
 
 ## `toBoolean()` is `Boolean()`, and `toNumber("")` is `0`
 ```js
@@ -110,7 +109,7 @@ Pull the one the task needs, not both.
 - `reference/errors.md` — the issue and path-item shape, `getDotPath`/`flatten`/`summarize`, `forward` + `partialCheck` for cross-field checks, the message ladder and i18n, `abortEarly`/`abortPipeEarly`/`config`.
 
 ## Not this skill's job
-- **The TypeScript around the schema** — inference, `satisfies`, `exactOptionalPropertyTypes` itself, tsconfig strictness: the **`typescript`** skill. The async gate above only exists under `strict`; that's that skill's floor.
+- **The TypeScript around the schema** — inference, `satisfies`, `exactOptionalPropertyTypes` itself, tsconfig strictness: the **`typescript`** skill.
 - **Drizzle's column types and `drizzle-valibot`** — the **`drizzle`** skill. A column constrains SQL, not input.
 - **Form-library wiring past the adapter** — the **`conform`**, **`react-hook-form`**, and **`superforms`** skills own everything after the schema is handed over. This skill ends at the Standard Schema seam (`reference/boundaries.md`).
 - **Which data belongs at which boundary** — a modeling question (`codebase-design`, or the data seats).

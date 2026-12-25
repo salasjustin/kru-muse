@@ -6,7 +6,7 @@ user-invocable: false
 
 **Base UI's dangerous failure is the composition that renders.** Every trap below mounts, opens and looks right: a trigger that lost its button semantics, a nested `<button>` from Radix muscle memory, a form field that submits a JSON blob where the server expects an id. The part anatomy itself is loud — a `Popup` outside its `Positioner` throws — so the anatomy is a docs lookup and this file is the quiet half.
 
-Reproduced on **`@base-ui/react@1.9.0`** (npm `latest`, 2026-11-02), React 19.3, jsdom 26, Node 24. A repo resolving `@base-ui-components/react` is a pre-1.0 install below the pin; migrate it as repo work first.
+Reproduced on **`@base-ui/react@1.10.0`** (npm `latest`, 2026-12-25), React 19.3.1, jsdom 31, Node 24. Re-verify after a minor bump. A repo resolving `@base-ui-components/react` is a pre-1.0 install below the pin; migrate it as repo work first.
 
 ## Consult current docs
 Component props and parts come from the source, never memory. `https://base-ui.com/llms.txt` indexes every page, and each page serves Markdown at its URL plus `.md` (`/react/components/select.md`) — props tables included. Context7 (`@base-ui/react`) when the site is unreachable. The handbook pages (*Composition*, *Animation*, *Forms*) carry the cross-component rules; read the matching one before the first part of that kind.

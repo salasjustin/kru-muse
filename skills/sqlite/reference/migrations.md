@@ -1,8 +1,17 @@
 # Migrations
 
+## `NOT NULL` and `CHECK` without a rebuild (SQLite 3.53+, not D1)
+```sql
+alter table t alter column c set not null;             -- "constraint failed" while any row holds NULL
+alter table t alter column c drop not null;
+alter table t add constraint c_pos check (c > 0);      -- same; 3.53.x also fails on a NULL result: write check (c is null or c > 0)
+alter table t drop constraint c_pos;                   -- a CHECK or a named NOT NULL; a UNIQUE says "constraint may not be dropped"
+```
+One change per statement. `add constraint … unique` and `… foreign key`, `alter column … type` and `… set default` are syntax errors: rebuild. The bundled engine is the driver's, not the machine's `sqlite3` binary: `select sqlite_version()` through the driver.
+
 ## The 12-step table rebuild
 
-`ALTER TABLE` supports exactly four operations: add column, rename column, rename table, drop column. Any other schema change — altering a type, adding or removing a `CHECK` / `NOT NULL` / `UNIQUE` / foreign key, reordering columns, adding `STRICT` — requires rebuilding the table. This is sqlite.org's official procedure, in this order:
+For any change `ALTER TABLE` has no form for — altering a type, adding or removing a `UNIQUE` or a foreign key, reordering columns, adding `STRICT` — rebuild the table. This is sqlite.org's official procedure, in this order:
 
 1. If foreign key constraints are enabled, disable them with `PRAGMA foreign_keys=OFF`. **Outside** the transaction — the pragma is a no-op inside one.
 2. Start a transaction.

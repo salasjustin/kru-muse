@@ -8,7 +8,7 @@ user-invocable: false
 
 Each of those fails **silent**: the build exits 0, the attribute keeps the class it was handed, and the element renders with no rule behind it — so the page reads as a styling mistake rather than the build one it is.
 
-All claims below reproduced on `tailwindcss@4.3.3` + `@tailwindcss/cli@4.3.3` unless cited otherwise. Read `package.json` before applying any of them: v4 is a different product rather than a version bump, and the `v3-lts` tag keeps v3 a live choice with a JS config, a `content` array and `@tailwind` directives.
+Reproduced on **`tailwindcss@4.3.5`** with the scanner the CLI and the Vite plugin share (`@tailwindcss/node`, `@tailwindcss/oxide`), 2026-12-25; the CLI's exit code and warnings on `@tailwindcss/cli@4.3.3`, and the `tailwind-merge` claims are from its release notes and source. Re-verify after a minor bump. Read `package.json` before applying any of them: v4 is a different product rather than a version bump, and the `v3-lts` tag keeps v3 a live choice with a JS config, a `content` array and `@tailwind` directives.
 
 ## The scan is text — an unwritten class name has no rule
 It matches **candidate strings**, per file, without resolving imports, types or expressions. Verified:
@@ -18,6 +18,7 @@ It matches **candidate strings**, per file, without resolving imports, types or 
 | a literal anywhere in a scanned file — `class="text-red-500"`, `{ ok: "text-emerald-500" }` | an interpolated name — `` `text-${color}-500` `` emits nothing, whatever `color` holds |
 | a literal inside a **comment** (over-inclusion is the safe direction) | anything under a path your `.gitignore` covers — reproduced with an `ignored/` entry |
 | a theme variable named in source — `style="color: var(--color-slate-200)"` keeps the variable | anything in `node_modules`, always |
+| | a malformed candidate — an unbalanced bracket (`w-[calc(1px]`), or a modifier the utility has no use for (`underline/50`; also `stroke-2/50` and `shadow-sm/foo`, which up to 4.3.3 rendered with the modifier ignored) |
 
 So the rule at every call site: **the class list is a complete literal, or the variable holds whole class strings** — `const tone = on ? "text-teal-500" : "text-red-500"`, never a stitched-together name.
 
@@ -38,7 +39,7 @@ The scan root is the **repo**, not the stylesheet's directory: from `apps/web/sr
 
 This is what breaks the override prop. `<Button className="p-8">` over a base `p-4` works or doesn't depending on which the sorter happened to place later — the same component, the same call, opposite padding as the base changes. **Merge before render** with `tailwind-merge`'s `twMerge(base, props.className)`, which resolves by utility group in argument order, or keep two utilities of the same group from reaching the attribute at all. Match its major to Tailwind's: `tailwind-merge` **3.x** is the v4 line — "this release drops support for Tailwind CSS v3 and in turn adds support for Tailwind CSS v4" (v3.0.0 release notes), so a repo left on 2.x is merging against v3's group table.
 
-**`twMerge` only merges what it recognizes as one group.** A project type role (`text-note`, registered under `--text-*` or as a custom utility) passed into a vendored shadcn component doesn't replace its stock `text-sm`: `tailwind-merge` reads the unknown `text-*` as a colour and keeps both, and Tailwind emits custom roles *before* stock sizes, so the stock size wins. Put the role on an ancestor the vendored component leaves classless, or teach `extendTailwindMerge` the role's group — and check the compiled sheet order rather than trusting the later class in `cn()`.
+**`twMerge` only merges what it recognizes as one group.** A project type role (`text-note`, registered under `--text-*` or as a custom utility) passed into a vendored shadcn component doesn't replace its stock `text-sm`: `tailwind-merge` reads the unknown `text-*` as a colour and keeps both, so the sheet's sort decides. A role that sets only size and line height sorts by name among the stock sizes (`text-note` before `text-sm`, which wins; `text-title` after it). One that also sets weight or tracking sorts before all of them, so the stock size wins. One that sets only `font-size` lands after them. Put the role on an ancestor the vendored component leaves classless, or teach `extendTailwindMerge` the role's group — and check the compiled sheet order rather than trusting the later class in `cn()`.
 
 ## `@theme` publishes a variable; `@theme inline` spends its value
 Both register a utility. What differs is what lands in the sheet — reproduced side by side:

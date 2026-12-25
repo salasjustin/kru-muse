@@ -1,7 +1,6 @@
 # Boundaries — a parse recipe per entry point
 
-Env vars, every `.prefault()`, unknown-key behavior and the email table verified on `zod@4.6.5` (2026-09-23).
-The rest verified on `zod@4.4.3`.
+Verified on `zod@4.6.7` (2026-12-25).
 
 The shared rule: parse **once**, at the edge, and pass the parsed value inward. A schema applied twice to the same data is a smell — the second call is either dead work or an admission the first one didn't own the boundary.
 

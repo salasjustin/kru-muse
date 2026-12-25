@@ -2,7 +2,7 @@
 
 The LLM is the caller. That changes the failure modes: an error has to be machine-readable, every input is attacker-influenced, and a green test suite routinely proves nothing about whether the tools work.
 
-Verified against **`mcp` 2.1.1** and **`mcp` 1.29.1** on Python 3.12/3.14 (2026-09-02) by driving `list_tools()` and `call_tool()` in-process. Check the lockfile's major before applying anything below.
+Verified against **`mcp` 2.4.1** and **`mcp` 1.30.0** on Python 3.15.3 (2026-12-25) by driving `list_tools()` and `call_tool()` in-process. `mcp` 2.4 needs Python 3.11; an older interpreter resolves to 2.3.0. Check the lockfile's major before applying anything below.
 
 ## The rename that breaks every published example
 
@@ -29,13 +29,13 @@ Nearly every tutorial, blog post and community skill still teaches `from mcp.ser
 |---|---|---|
 | `mcp` 1.x (official SDK) | `from mcp.server.fastmcp import FastMCP` | the original; still installable via `mcp<2` |
 | `mcp` 2.x (official SDK) | `from mcp.server.mcpserver import MCPServer` | current default install |
-| `fastmcp` (standalone, jlowin) | `from fastmcp import FastMCP` | a separate project — 4.0.0 depends on `mcp` 2.1.1 and layers its own API on top |
+| `fastmcp` (standalone, jlowin) | `from fastmcp import FastMCP` | a separate project; 4.x depends on `mcp` 2.x and layers its own API on top |
 
 Pick one and say which in the README; a repo with both `mcp` and `fastmcp` in its lockfile is two frameworks deep.
 
 ## A bare `-> dict` silently drops structured output
 
-The return annotation *is* the output schema. Verified on 2.1.1:
+The return annotation *is* the output schema. Verified on 2.4.1:
 
 | annotation | `output_schema` | `structured_content` |
 |---|---|---|
@@ -50,17 +50,19 @@ And the schema is **enforced on the way out**: a tool annotated `-> int` that re
 
 ## Which exceptions reach the model
 
-Also verified on 2.1.1 — the difference is stark:
+On 2.1 and later (verified on 2.4.1):
 
 ```python
 raise ValueError("secret-ish detail")   # caller sees: UnexpectedToolError: Error executing tool <name>
 raise ToolError("message for the model")  # caller sees: ToolError: Error executing tool <name>: message for the model
 ```
 
-`from mcp.server.mcpserver.exceptions import ToolError`. An ordinary exception is swallowed into a generic string with the tool name and nothing else — the model cannot see what went wrong, cannot retry differently, and cannot report it to the user. So:
+`from mcp.server.mcpserver.exceptions import ToolError`. An ordinary exception is swallowed into a generic string with the tool name and nothing else — the model cannot see what went wrong, cannot retry differently, and cannot report it to the user. The full traceback still goes to the server's stderr.
+
+**1.x and 2.0.x do the opposite**: the exception's own text reaches the model (`Error executing tool <name>: secret-ish detail`, verified on 1.30.0; 2.0.x read in source). Standalone `fastmcp` 4.x does too, unless you pass `FastMCP(..., mask_error_details=True)`; there, import `ToolError` from `fastmcp.exceptions`, because the SDK's class is masked like any other exception. Where the text gets through, catch before a message that carries a path, a query or a token gets out. So:
 
 - **Expected failures**: return a value in your documented shape (with an annotation that admits it), or raise `ToolError` with a message written *for the model*.
-- **Programming errors**: let them escape. The generic wrapper is the right behavior there, and it keeps a stack trace out of the transcript.
+- **Programming errors**: let them escape on `mcp` 2.1+. The generic wrapper is the right behavior there, and it keeps a stack trace out of the transcript.
 - **Pick one error shape and use it everywhere**, and document that callers must check for it. The common inconsistency: a single-item tool collects per-item errors while its "do this across a directory" sibling silently `continue`s past files that fail to load. For automation that is invisible data loss — every batch tool returns both results and a per-item `skipped`/`errors` list.
 
 ## Sync tools and the event loop — gated on the SDK major
@@ -70,7 +72,7 @@ raise ToolError("message for the model")  # caller sees: ToolError: Error execut
 | `mcp` 1.x | `return fn(**arguments)` — **inline on the protocol event loop** |
 | `mcp` 2.x | `await anyio.to_thread.run_sync(...)` — a worker thread |
 
-Verified in both: on 2.1.1 a sync tool reporting `threading.current_thread().name` returns `AnyIO worker thread`; 1.29.1's `func_metadata` has no `to_thread` call at all. So on **1.x** a five-second SQLite query, filesystem walk or synchronous HTTP call in a sync tool blocks pings and every unrelated request for those five seconds — make the tool `async` and move only the blocking boundary with `await asyncio.to_thread(...)`. On **2.x** that wrapper is redundant for a plain sync tool; what still needs it is blocking work inside a tool you wrote as `async`.
+Verified in both: a sync tool reporting `threading.current_thread().name` returns `AnyIO worker thread` on 2.4.1 and `MainThread` on 1.30.0. So on **1.x** a five-second SQLite query, filesystem walk or synchronous HTTP call in a sync tool blocks pings and every unrelated request for those five seconds — make the tool `async` and move only the blocking boundary with `await asyncio.to_thread(...)`. On **2.x** that wrapper is redundant for a plain sync tool; what still needs it is blocking work inside a tool you wrote as `async`.
 
 Test responsiveness rather than the slow tool's own timing — a timing assertion on the slow call cannot detect starvation. Block a repository call, invoke a lightweight tool before releasing it, and require the light one to finish first:
 
@@ -110,7 +112,7 @@ This also avoids **double registration**: a module-level registration loop *plus
 
 ## Sampling is an optional client capability
 
-`ctx.sample(...)` is not guaranteed to work just because the tool was called. The client may not support sampling, or its handler may raise — different failures at the framework layer, the same outcome at the tool layer. Catch at the sampling boundary *inside* the tool and convert to your normal error shape; by the time the framework's outer wrapper sees it, the caller gets an opaque error instead of your documented contract. Keep the `try` narrow so unrelated bugs aren't mislabeled, and test both branches — a client with no sampling support, and a handler that raises.
+`ctx.sample(...)` exists only on standalone `fastmcp` 3.x and older: 4.x removed it, and the official SDK's `Context` has none. On 4.x, call a model from the tool directly, or return an `InputRequiredResult` holding a `CreateMessageRequest`. On 3.x the call is not guaranteed to work just because the tool was called. The client may not support sampling, or its handler may raise — different failures at the framework layer, the same outcome at the tool layer. Catch at the sampling boundary *inside* the tool and convert to your normal error shape; by the time the framework's outer wrapper sees it, the caller gets an opaque error instead of your documented contract. Keep the `try` narrow so unrelated bugs aren't mislabeled, and test both branches — a client with no sampling support, and a handler that raises.
 
 ## Distribution
 

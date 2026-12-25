@@ -1,6 +1,6 @@
 # Node CLI traps
 
-Reproduced on Node v24.20.0 (macOS, 2026-10-05) and commander 15.0.0.
+Reproduced on **Node v24.24.0 and v26.15.1** with commander 15.1.0 (`linux/x64`, 2026-12-25).
 
 ## Exit and broken pipes
 `process.exit()` truncating piped stdout and the stdout `EPIPE` handler are runtime behavior, carried with their measurements by the **`node`** skill (*Streams and stdout*, *Exit and signals*). Install that handler before the first write.

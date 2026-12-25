@@ -6,7 +6,7 @@ user-invocable: false
 
 The layer under the engine skills: what holds on Postgres and SQLite alike. Load it first, then the engine's — **`postgres`** or **`sqlite`** — which carries what that engine changes.
 
-Claims marked *reproduced* ran on PostgreSQL 18.3 and SQLite 3.43.2 (2026-09-13). Book cites: **MM** *Database Design for Mere Mortals* (Hernandez) · **AoSQL** *The Art of SQL* (Faroult & Robson) · **RD** *Refactoring Databases* (Ambler & Sadalage).
+Reproduced on **PostgreSQL 19.0** and **SQLite 3.54.1** (2026-12-25): the claims marked *reproduced*. Re-verify at the next PostgreSQL major. Book cites: **MM** *Database Design for Mere Mortals* (Hernandez) · **AoSQL** *The Art of SQL* (Faroult & Robson) · **RD** *Refactoring Databases* (Ambler & Sadalage).
 
 ## NULL answers wrong, not loudly
 Every branch runs into these. Each is *reproduced* on both engines.

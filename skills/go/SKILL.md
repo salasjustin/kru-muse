@@ -6,8 +6,8 @@ user-invocable: false
 
 **Go's dangerous failure is the one that compiles and stays quiet.** The type checker proves the shape and `go vet` catches a slice of the rest; everything below passes both and ships as wrong data, a dead process, or a hole. Three consequences drive the file: a zero value is a *value* (not absent, not an error, not `null`) · a handler is a plain function (nothing ends it but `return`, nothing catches what it spawns) · the runtime has failures `recover` cannot see.
 
-Reproduced on **go1.27.1** (`darwin/arm64`, 2026-09-23) unless a line says otherwise; the JSON contract also on `GOEXPERIMENT=nojsonv2`, identical output.
-The `golangci-lint` lines in `reference/testing.md` on **go1.26.1** (2026-08-30), not rerun. Version-gated behavior follows the `go` directive in `go.mod`, not the installed toolchain — check it before reaching for anything marked with a version.
+Reproduced on **go1.27.5** (`linux`, 2026-12-25): the JSON contract, handler, error, goroutine, slice, timer, CSRF, path, log and `database/sql` claims, the last over a stub driver. Re-verify at the next minor (1.28).
+Still on **go1.27.1** (2026-09-23), not rerun: what `go vet`, `-race` and `go test` report, `GOEXPERIMENT=nojsonv2`, `http.Server` under a real client, and `reference/testing.md`, whose `golangci-lint` lines are on go1.26.1 (2026-08-30). Version-gated behavior follows the `go` directive in `go.mod`, not the installed toolchain — check it before reaching for anything marked with a version.
 
 ## The JSON contract
 These are `encoding/json`'s semantics, and from 1.27 they hold on the v2 implementation that now backs it — only error text may differ. Importing `encoding/json/v2` (GA in 1.27) flips several defaults: a nil slice is `[]`, `omitempty` drops only `""`/`null`/`[]`/`{}` (so `false` and `0` stay), names match case-sensitively and a duplicate name is an error. Unknown members are still accepted. Check the import before applying a line below.

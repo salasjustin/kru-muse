@@ -23,7 +23,7 @@ Reproduced: the bare call inside a custom action function is a **silent no-op** 
 ```ts
 await waitFor(actor, (snapshot) => snapshot.matches('done')); // no `timeout` option
 ```
-Reproduced: `waitFor`'s `timeout` defaults to **`Infinity`**, not a short default the way `expect.element` or `findBy*` queries do elsewhere on this team (`vitest`/`testing-library` skills) — a predicate that's never satisfied (a typo'd state name, a transition that doesn't fire the way the test assumes) leaves the `await` pending forever rather than failing fast. Always pass `{ timeout: <ms> }` in a test, and prefer the test runner's own timeout as the backstop rather than relying on this one. `toPromise(actor)` is the narrower sibling — it resolves when the actor reaches a **final** state and rejects on error, with no polling predicate to write.
+Reproduced: `waitFor`'s `timeout` defaults to **`Infinity`**, not a short default the way `expect.element` or `findBy*` queries do elsewhere on this team (`vitest`/`testing-library` skills) — a predicate that's never satisfied (a typo'd state name, a transition that doesn't fire the way the test assumes) leaves the `await` pending forever rather than failing fast. Always pass `{ timeout: <ms> }` in a test, and prefer the test runner's own timeout as the backstop rather than relying on this one. `toPromise(actor)` is the narrower sibling — it resolves when the actor reaches a **final** state and rejects on error, with no polling predicate to write. Both `waitFor` and `toPromise` also hang on an actor that was **already stopped** before the call (5.x; fixed in the 6 beta), so check `getSnapshot().status` first when a test stops actors itself.
 
 ## Watching a running system: `inspect`
 ```ts

@@ -1,6 +1,6 @@
 # Suite speed — isolation, pools, sharding
 
-Figures in `https://vitest.dev/guide/improving-performance.md` and `https://vitest.dev/guide/cli.md` (`vitest doctor`); the leak rows were reproduced on `vitest@5.0.1`, Node 24; the `fsModuleCache` and Browser Mode `maxWorkers` rows on `vitest@5.0.5` with `@vitest/browser-playwright@5.0.5`, `playwright@1.64.1` (Chromium 156), Node 24, 2026-10-24.
+Figures in `https://vitest.dev/guide/improving-performance.md` and `https://vitest.dev/guide/cli.md` (`vitest doctor`); the leak rows were reproduced on `vitest@5.1.2`, Node 24, 2026-12-25; the `fsModuleCache` and Browser Mode `maxWorkers` rows on `vitest@5.0.5` with `@vitest/browser-playwright@5.0.5`, `playwright@1.64.1` (Chromium 156), Node 24, 2026-10-24.
 
 ## Size a change in test count before you make it
 - **Judge growth by CPU time; judge a flag by elapsed time on the target runner.** For a change in test count or per-test setup, run `time -p <the repo's test command>` (the shell keyword; `/usr/bin/time -p` where installed) and add `user` and `sys`; divide by the CI runner's core count for a floor on its elapsed time. A many-core laptop hides extra work in parallel that a CI runner with few cores pays in full. Reported from one project, not reproduced here: a suite that grew from 825 tests to 2,200 by giving each test fresh state barely moved on a 16-core laptop and went past its 20-minute CI limit.

@@ -1,6 +1,6 @@
 # Errors — the issue shape, routing to a field, and the message ladder
 
-All examples verified on `valibot@1.4.2`. Issues are plain objects in an array — `ValiError.issues` when you `parse`, `result.issues` when you `safeParse` — and every formatter below is a pure function over that array.
+All examples verified on `valibot@1.6.0` (2026-12-25). Issues are plain objects in an array — `ValiError.issues` when you `parse`, `result.issues` when you `safeParse` — and every formatter below is a pure function over that array.
 
 ## Issue shape
 ```js
@@ -30,7 +30,7 @@ const Register = v.pipe(
   v.forward(v.partialCheck([['pw'], ['pw2']], i => i.pw === i.pw2, 'Passwords do not match'), ['pw2']),
 )
 v.flatten(v.safeParse(Register, { email: 'x', pw: 'a', pw2: 'b' }).issues)
-// → { nested: { email: ['Enter a valid email'], pw2: ['Passwords do not match'] } }
+// → { nested: { email: ['Enter a valid email'], pw: ['Invalid length: Expected >=8 but received 1'], pw2: ['Passwords do not match'] } }
 ```
 
 `forward` assigns the path; `partialCheck` decides *when* the check runs. Plain `check` runs whenever the object is typed — every entry has the right type — so a failed `email()` on a sibling doesn't stop it, but a missing `pw2` (a type failure) does. `partialCheck` runs when its listed paths are typed, which is what a form wants: the mismatch shows even while `email` is still empty, and doesn't fire on a half-filled form where `pw2` doesn't exist yet. The `forward` path is type-checked against the object's keys.

@@ -21,11 +21,11 @@ Verified at source (`pg-core/dialect.js` and `sqlite-core/dialect.js`, `migrate(
 if (!lastDbMigration || Number(lastDbMigration.created_at) < migration.folderMillis) { /* apply */ }
 ```
 
-**Consequence: a migration that merges in with an older timestamp than one already applied is skipped silently, forever.** Two developers generating migrations on parallel branches is enough to trigger it — branch A generates at 10:00, branch B at 10:05, B merges and deploys first, then A merges and its file is never applied. No error, no warning; the schema is just missing a change and the snapshot claims otherwise.
+**Consequence: a migration that merges in with an older timestamp than one already applied is skipped silently, forever.** Two developers generating migrations on parallel branches is enough to trigger it — branch A generates at 10:00, branch B at 10:05, B merges and deploys first, then A merges and its file is never applied. `migrate` reports no error and no warning; the schema is just missing a change and the snapshot claims otherwise.
 
 Two branches that each generate the next index (`0007_…`) leave two files sharing it, and the one merged second can be the skipped one. The ledger rows hold a hash and `created_at`, never a file name, so after a deploy match each row's `created_at` to the `when` of an entry in `drizzle/meta/_journal.json` (the entry names the file): an entry with no row was skipped.
 
-Defences: regenerate (don't merge) a migration whose branch was overtaken, run `drizzle-kit check` after any merge that touches `drizzle/`, and treat a migration file in a merge conflict as a rebase-and-regenerate, never a hand-merge.
+Defences: regenerate (don't merge) a migration whose branch was overtaken, run `drizzle-kit check` after any merge that touches `drizzle/` (from 0.31.11 it warns about a journal entry whose timestamp isn't greater than an earlier one's, and still exits 0, so read its output), and treat a migration file in a merge conflict as a rebase-and-regenerate, never a hand-merge.
 
 Ledger location: `__drizzle_migrations` in the `drizzle` schema on pg (both names configurable), a plain table on sqlite.
 

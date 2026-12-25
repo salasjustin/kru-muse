@@ -1,6 +1,6 @@
 # Go CLI traps
 
-Reproduced on go1.26.1 (macOS, 2026-10-05) and cobra v1.10.2 (pflag v1.0.9). Go already dies quietly by SIGPIPE on a closed stdout (status 141) — no handler needed.
+Reproduced on **go1.27.5** with cobra v1.10.2 and pflag v1.0.9 (`linux/x64`, 2026-12-25). Go already dies quietly by SIGPIPE on a closed stdout (status 141) — no handler needed.
 
 ## `flag`: help on stderr, positionals end parsing
 The default `flag.CommandLine` prints `-h` output to **stderr** (exit 0) and stops at the first non-flag argument, so `cmd file.txt -v` leaves `-v` in `flag.Args()`. A `FlagSet` with `ContinueOnError` gives you the streams:

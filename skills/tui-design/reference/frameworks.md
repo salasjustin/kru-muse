@@ -17,7 +17,7 @@ The repo usually decides before you do — a TUI in a Rust workspace is Ratatui.
 
 ## Bubble Tea (Go) — the Elm loop
 
-**Free:** panic catching and terminal cleanup by default; altscreen and mouse tracking disabled on exit; `WithAltScreen` handles enter/leave; `tea.WindowSizeMsg` delivers resize as a message.
+**Free:** panic catching and terminal cleanup by default; altscreen and mouse tracking disabled on exit; the alternate screen is a `tea.WithAltScreen()` option in v1 and `v.AltScreen = true` on the returned `tea.View` in v2; `tea.WindowSizeMsg` delivers resize as a message.
 
 **Yours:** request exclusion — no built-in cancellation, so stale `tea.Msg` arrivals are the generation counter's to drop. Debounce is a `tea.Tick` you write. Cell math is Lip Gloss's, but only if you route through it.
 
@@ -31,9 +31,9 @@ The repo usually decides before you do — a TUI in a Rust workspace is Ratatui.
 | `charmbracelet/glamour` | markdown rendered to the terminal |
 | `charmbracelet/x/ansi` | low-level ANSI — truncation, wrapping, escape parsing |
 
-**The version trap.** The v2 line is released and lives on a **different import path** — `bubbletea/v2`, `lipgloss/v2`, `bubbles/v2` — while the bare paths stay v1. pkg.go.dev's default page for a bare path is v1, so docs read casually describe the older API. Read the import path out of `go.mod` before writing a call, and keep one major across the whole Charm set in a binary.
+**The version trap.** The v2 line lives on a **different import path** — `charm.land/<name>/v2` for `bubbletea`, `lipgloss`, `bubbles`, `huh` and `glamour` (`x/ansi` stays where the table has it). The `github.com/charmbracelet/…` paths of those five are v1, deprecated since 2026-11-30 with no further updates: start new work on v2. pkg.go.dev's default page for a bare path is v1, so docs read casually describe the older API. Read the import path out of `go.mod` before writing a call, and keep one major across the whole Charm set in a binary. On v2, run Bubble Tea 2.1.3 or later when the app shows text it didn't write (logs, chat, model output): before that, one ANSI sequence with more than 32 parameters could panic the renderer. v1 has the same bug wherever a Lip Gloss style with a `Width` renders that text, and no v1 release pulls in the fix: pass the text through `ansi.Strip` first, which also drops its colors, or require `x/ansi` v0.11.10 together with `x/cellbuf` v0.0.15 yourself (both read in source, not run).
 
-**The color trap.** Lip Gloss v1's `AdaptiveColor` / `CompleteColor` / `CompleteAdaptiveColor` exist in v2 only under `compat`, kept for migration — they probe global stdin/stdout, which is what v2 moved away from. New v2 code detects once with `HasDarkBackground(os.Stdin, os.Stdout)` and branches through `LightDark`.
+**The color trap.** Lip Gloss v1's `AdaptiveColor` / `CompleteColor` / `CompleteAdaptiveColor` exist in v2 only under `compat`, kept for migration — they probe global stdin/stdout, which is what v2 moved away from. In a v2 Bubble Tea program, return `tea.RequestBackgroundColor` from `Init`, read `tea.BackgroundColorMsg` in `Update`, and pass `msg.IsDark()` to `lipgloss.LightDark`. `lipgloss.HasDarkBackground(os.Stdin, os.Stdout)` is for a program with no Bubble Tea loop, and it answers dark when the query fails.
 
 ## Ratatui (Rust) — immediate mode, your loop
 

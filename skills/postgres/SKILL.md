@@ -4,7 +4,7 @@ description: Postgres engine recipes — migrations that keep a live table open 
 user-invocable: false
 ---
 
-Reproduced on **PostgreSQL 18.3** (2026-09-13) unless a line says otherwise. A recipe gated on a major names it — check `select version()` on the target before reaching for one.
+Reproduced on **PostgreSQL 19.0** (2026-12-25), one connection; the two-connection lock queue below ran on 18.3 (2026-09-13). Re-verify at the next major. A recipe gated on a major names it — check `select version()` on the target before reaching for one.
 
 Load **`sql`** first: modeling, NULL semantics, pagination and the expand/contract order for a live schema change are engine-agnostic and live there. This file is what Postgres changes about them.
 
@@ -20,7 +20,14 @@ Each change below has a one-statement form that locks or rewrites the table, and
 
 **A foreign key.** `ADD CONSTRAINT … FOREIGN KEY … NOT VALID` skips the scan but still takes `SHARE ROW EXCLUSIVE` on **both** tables — brief, but it blocks writes to the parent too. Then `VALIDATE CONSTRAINT` scans under `SHARE UPDATE EXCLUSIVE` on the child and `ROW SHARE` on the parent, with reads and writes flowing. Two statements, ideally two transactions.
 
-**`NOT NULL`** (12+). `SET NOT NULL` alone scans the table under `ACCESS EXCLUSIVE`. A validated `CHECK (col IS NOT NULL)` lets Postgres skip that scan:
+**`NOT NULL`.** `SET NOT NULL` alone scans the table under `ACCESS EXCLUSIVE`. On 18+ the constraint itself can wait: new rows are checked at once, old rows at the validate.
+```sql
+alter table t add constraint t_col_nn not null col not valid;
+alter table t validate constraint t_col_nn;      -- scans under SHARE UPDATE EXCLUSIVE, writes keep flowing
+```
+**Commit between the two**: the `add` holds `ACCESS EXCLUSIVE` until its transaction ends, so in one migration file the validate scans with reads and writes blocked. Drizzle's migrator runs every pending file in one transaction, so there they need two deploys, or the validate runs outside the migrator. The same holds for the first two statements below.
+
+On 12 to 17, a validated `CHECK (col IS NOT NULL)` lets Postgres skip the scan:
 ```sql
 alter table t add constraint t_col_nn check (col is not null) not valid;
 alter table t validate constraint t_col_nn;      -- scans, writes keep flowing

@@ -3,7 +3,7 @@
 Read `SKILL.md` first; the generated table rebuild and its child-row deletion live there and are not repeated here.
 
 ## Drivers
-0.45.4 ships these sqlite-dialect entry points: `better-sqlite3` · `bun-sqlite` · `libsql` (+ `/http`, `/node`, `/sqlite3`, `/wasm`, `/web`, `/ws`) · `d1` · `durable-sqlite` · `expo-sqlite` · `op-sqlite` · `sqlite-proxy`.
+0.45.4 ships these sqlite-dialect entry points: `better-sqlite3` · `bun-sqlite` · `libsql` (+ `/http`, `/node`, `/sqlite3`, `/wasm`, `/web`, `/ws`) · `d1` · `durable-sqlite` · `expo-sqlite` · `op-sqlite` · `sql-js` · `sqlite-proxy`.
 
 **There is no `drizzle-orm/node-sqlite` in 0.45.4** — `node:sqlite` support is v1-era. A project on stable that wants the Node built-in driver either waits, or uses `sqlite-proxy` and hands Drizzle its own executor. For an embedded `.db` in node, `better-sqlite3` remains the default choice.
 
@@ -17,7 +17,7 @@ sqlite.pragma('journal_mode = WAL');
 sqlite.pragma('busy_timeout = 5000');
 sqlite.pragma('foreign_keys = ON');
 sqlite.pragma('synchronous = NORMAL');
-const db = drizzle(sqlite, { schema });
+const db = drizzle({ client: sqlite, schema });
 ```
 
 `db.$client` reaches the underlying driver afterwards, for pragmas an ORM has no API for (`optimize`, `wal_checkpoint`, `foreign_key_check`). Reach for it deliberately — it is the escape hatch, not the interface you hand builders.
@@ -29,10 +29,10 @@ db.transaction((tx) => { ... }, { behavior: 'immediate' });
 
 Verified at `better-sqlite3/session.js`: the behavior is `config.behavior ?? "deferred"`. A deferred transaction that reads and then tries to upgrade to a write gets `SQLITE_BUSY` **immediately, with no busy-handler retry** — see the `sqlite` skill. Drizzle's default is the failing case, so `{ behavior: 'immediate' }` is not a tuning knob, it is the rule for every writing transaction.
 
-The `better-sqlite3` and `bun-sqlite` transaction callback is **synchronous** (`(tx) => T`, not `Promise<T>`). An `async` callback commits before the awaited work runs. Keep transactions sync and free of I/O.
+The `better-sqlite3` and `bun-sqlite` transaction callback is **synchronous** (`(tx) => T`, not `Promise<T>`). better-sqlite3 answers an `async` callback with `TypeError: Transaction function cannot return a promise` and rolls back what ran before the first `await`; what runs after it still executes, outside any transaction, and stays. `bun-sqlite` raises nothing: it commits at the first `await`, and the rest runs outside the transaction (read in source, not run). Keep transactions sync and free of I/O.
 
 ## D1: inside `db.batch`, a column projected twice shifts every field after it
-A projection naming the same **underlying** column twice — two keys, one column — misassigns each row's values by position: the repeat keeps its first slot with its *last* value, one value drops out, every later field lands on its right-hand neighbour's key, and the final field is `undefined`. Nothing throws, and the TS type still claims every key, so a string field can hold an integer. Renaming the drizzle key changes nothing; a SQL alias (`sql\`${t.col}\`.as('x')`) or running the query outside the batch (`Promise.all`) does. The mechanism is `drizzle-orm/d1/session.js` (0.45.2), and `.get()` takes the same path — verified by probe on real D1.
+A projection naming the same **underlying** column twice — two keys, one column — misassigns each row's values by position: the repeat keeps its first slot with its *last* value, one value drops out, every later field lands on its right-hand neighbour's key, and the final field is `undefined`. Nothing throws, and the TS type still claims every key, so a string field can hold an integer. Renaming the drizzle key changes nothing; a SQL alias (`sql\`${t.col}\`.as('x')`) or running the query outside the batch (`Promise.all`) does. The mechanism is `drizzle-orm/d1/session.js` (still there in 0.45.4), and `.get()` takes the same path. Verified on real D1 with 0.45.2.
 
 ## No `STRICT` — the ORM branch of the `sqlite` skill's type rule
 `sqlite-core` has no strict-table option and `drizzle-kit generate` never emits `STRICT`. Verified generated DDL:
@@ -61,7 +61,7 @@ Either way the writes going through Drizzle are typed at the TS boundary — the
 | json | `text({ mode: 'json' }).$type<Shape>()` | stores a JSON string; the shape is a TS assertion (`SKILL.md`) |
 
 ## Collation is an index expression
-The `sqlite` skill puts case-insensitive uniqueness on the index; the spelling here is `uniqueIndex('t_name_nocase').on(sql`${t.name} collate nocase`)` — there is no column-level collation option, and `generate` emits `("name" collate nocase)` (reproduced on `drizzle-kit@0.31.10`).
+The `sqlite` skill puts case-insensitive uniqueness on the index; the spelling here is `uniqueIndex('t_name_nocase').on(sql`${t.name} collate nocase`)` — there is no column-level collation option, and `generate` emits `("name" collate nocase)` (reproduced).
 
 ## Migrations for a file you don't control
 An embedded database ships on someone's disk. On top of `reference/migrations.md`:

@@ -6,8 +6,7 @@ user-invocable: false
 
 **Zod's dangerous failure is not the throw — it's the parse that succeeds.** Every trap below returns a value: an unvalidated default, a coerced truthy string, an unchecked transform output, an error object that can't name the field that failed. Two consequences drive the rest: a schema that parses is not a schema that validated · the type checker proves the shape, never the boundary.
 
-Reproduced on **`zod@4.6.5`** (2026-09-23): `.default()`/`.prefault()`, `.catch()`, `flatten()`, records over enums, JSON Schema.
-The rest on **`zod@4.4.3`** (npm `latest`, 2026-08-04), TypeScript 7.0.2, `strict: true`. Re-verify after a major bump. Pin `zod@^4` rather than installing by dist-tag — `next`/`alpha` resolve to an older major and `beta` is currently behind `latest`.
+Reproduced on **`zod@4.6.7`** (npm `latest`, 2026-12-25), TypeScript 7.1.2, `strict: true`, Node 24. Re-verify after a major bump. Pin `zod@^4` rather than installing by dist-tag — `next`/`alpha` resolve to an older major and `beta` is currently behind `latest`.
 
 ## `.default()` never validates its own default
 The most dangerous line in this skill, because both layers stay quiet.
@@ -89,7 +88,7 @@ z.toJSONSchema(schema, { io: "input" })  // not required     — what a request 
 It also **throws** on any transform (`Transforms cannot be represented in JSON Schema`); `{ unrepresentable: "any" }` degrades to `{}` instead of throwing. Pass `io: "input"` for request/param schemas, and keep transforms out of schemas you intend to publish.
 
 ## Bundle: `zod/mini` is the real lever
-Measured with esbuild 0.28.2 (`--bundle --minify --format=esm`, not gzipped) on `zod@4.6.7`; the entry is one two-field object schema plus a `safeParse` call:
+Measured with esbuild 0.28.2 (`--bundle --minify --format=esm`, not gzipped); the entry is one two-field object schema plus a `safeParse` call:
 
 | import | minified |
 |---|---|

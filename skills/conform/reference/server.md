@@ -1,10 +1,16 @@
 # The action half
 
-Everything the server does with a Conform submission. Classic API (`@conform-to/react` + `@conform-to/zod/v4`); the future shape is the last section. Values below are reproduced on 1.21.1; *Constraints* on 1.21.2 with `zod@4.6.7`.
+Everything the server does with a Conform submission. Classic API (`@conform-to/react` + `@conform-to/zod/v4`); the future shape is the last section. Values below are reproduced on 1.21.5 with `zod@4.6.7`.
 
 ## The action, and its guard ladder
 ```ts
-const submission = parseWithZod(formData, { schema })          // add `async: true` for an async schema
+let submission
+try {
+  submission = parseWithZod(formData, { schema })              // async schema: `await` it, with `async: true`
+} catch (error) {                                              // hostile input (`SKILL.md`), and also a schema that throws
+  console.error(error)
+  return new Response('Bad request', { status: 400 })          // or your framework's 400
+}
 if (submission.status !== 'success') return submission.reply() // covers 'error' AND the intent branch (status undefined)
 await write(submission.value)                                  // `value` exists only on this side of the guard
 throw redirect('/done')                                        // or: return submission.reply({ resetForm: true })
@@ -29,9 +35,9 @@ Before hydration, `form.insert.getButtonProps({ name, defaultValue })` is just `
 
 - **`insert` / `remove` / `reorder`** apply to the payload before validation — `insert` on `tags` returns the payload with the new item appended, `remove` with it gone.
 - **`update`** replaces the named path — or, with no `name`, the **entire payload**. It's client-supplied; it decides only what is echoed back, never what you write, because there's no `value` on this branch.
-- **`reset`** empties the payload.
-- **`validate`** parses and reports errors for the named field.
-- An unrecognised `type` is ignored, and the request still returns the intent branch.
+- **`reset`** empties the payload, or only the named field when it carries a `name`.
+- **`validate`** changes nothing in the payload; the reply carries the errors of every field, not just the named one.
+- An unrecognised `type` with a `payload` object is ignored, and the request still returns the intent branch. Without a `payload` it throws (`SKILL.md` → *Hostile input throws*).
 
 So the action's correct response to any of them is `submission.reply()` — the same line the failure branch already returns. Skip it and a no-JS "Add item" click does nothing visible.
 
@@ -59,8 +65,8 @@ export function createSchema(options?: { isEmailUnique: (email: string) => Promi
   })
 }
 
-// action
-const submission = await parseWithZod(formData, {
+// action, inside the `try` above; rethrow a failed lookup, which is a 500 and not a 400
+submission = await parseWithZod(formData, {
   schema: createSchema({ isEmailUnique }),
   async: true,
 })
@@ -87,3 +93,5 @@ const result = coerceFormValue(schema).safeParse(submission.payload)
 if (!result.success) return report(submission, { error: formatResult(result) })
 ```
 `parseSubmission` does no validation and no coercion — the payload is raw strings, so a schema used without `coerceFormValue` fails every non-string field. `formatResult` returns `null` on success, which is what `report` wants. `report(submission, { hideFields })` mutates the payload the same way `reply` does, and `report(submission, { reset: true })` is the reset signal.
+
+`parseSubmission` is stricter than the classic parse about names: `user[name]` throws `ParseError` with `code: 'INVALID_NAME'`, where `parseWithZod` drops it. It throws `MISSING_LIST_ITEM` on a list gap too. Catch both with `isParseError(error)` from the same entry and answer 400. `ignoreInvalidFields` skips malformed names instead, but it also drops any list with a gap, whole and silently.

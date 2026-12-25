@@ -6,7 +6,7 @@ user-invocable: false
 
 **An email renders once, on the server, into a client you don't control — and React Email's own Tailwind decides what reaches it.** Its `<Tailwind>` is a second Tailwind that compiles at render time against the `config` prop and nothing else; a class it can't resolve stays in the markup as a bare `class=` that no inbox will ever style, and nothing fails. The preview server is the one place that hides the rest: it serves `static/`, and what it draws is the HTML part; the plain-text part your recipients' clients may fall back to sits only in its code panel's `md` tab. So check the output of `render()`, not the preview.
 
-Reproduced on **`react-email@6.11.1`** (`@react-email/render@2.1.0`, `@react-email/ui@6.11.1`) with `react@19.3.0` and `resend@6.32.1`, 2026-10-10; the plain-text block also on `react-email@6.11.6` + `@react-email/render@2.2.0` (`html-to-text@10`), 2026-10-29. Re-verify after a minor bump.
+Reproduced on **`react-email@6.11.23`** (`@react-email/render@2.3.2`) with `react@19.3.1` and `resend@6.51.2`, 2026-12-25; the preview server's behaviour on `@react-email/ui@6.11.1`, 2026-10-10. Re-verify after a minor bump.
 
 ## Import from `react-email`
 Components, `render`, `pixelBasedPreset` and `toPlainText` all export from **`react-email`**. **`@react-email/components`** — what most examples online, and older Context7 snippets, import from — is deprecated on npm at 1.0.12. In a repo still on it, keep its imports consistent within a file and move a file whole.
@@ -35,10 +35,10 @@ The `dark:` rules ship in the template's `<style>` block marked `!important`, so
 ```tsx
 await render(<Order />, { plainText: true })
 // <Preview>Your code is 123456</Preview>   → absent (Preview is data-skip-in-text)
-// <Row><Column>Qty</Column><Column>Price</Column></Row>   → "QtyPrice"
+// <Row><Column>Qty</Column><Column>Price</Column></Row>   → "Qty\nPrice" ("QtyPrice" before render 2.3)
 // <Button href=…>Reset</Button><Link href=…>Help</Link>   → "Reset https://…?t=abcHelp https://…"
 ```
-Anything that appears only in the preview, such as a code, is missing from the text part. Columns and adjacent inline links run together with no separator. Where the text part matters, as with an OTP or an order total, the value belongs in the body, and each column's content ends in its own block element. Read the `plainText` output once for every template that has a table.
+Anything that appears only in the preview, such as a code, is missing from the text part. Adjacent inline links run together with no separator, and a table row comes out as one line per cell, so a value lands on the line below its label. Where the text part matters, as with an OTP or an order total, the value belongs in the body, and two links side by side need a block element between them. Read the `plainText` output once for every template that has a table.
 
 Who produces the text part depends on the provider:
 - **Resend `react:`**: the SDK renders HTML only, and Resend's API derives the text part from that HTML when `text` is absent. That derivation is Resend's, not `plainText: true`'s.

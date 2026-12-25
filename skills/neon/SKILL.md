@@ -4,8 +4,7 @@ description: Neon's serverless driver — WebSocket vs HTTP transport, pooled vs
 user-invocable: false
 ---
 
-Reproduced on **`@neondatabase/serverless@1.2.0`**, 2026-10-10, run against a stubbed `fetchFunction` with no live endpoint: the listener latch, the HTTP path's connection string and function `password`, the `NeonDbError` shape, the `-pooler` rewrite.
-Reproduced on **`@neondatabase/serverless@1.1.0`** with **`drizzle-orm@0.45.2`**, 2026-09-17, read off the installed bundles rather than the docs: everything else — the WebSocket side, `webSocketConstructor`, the Drizzle transaction leak. Re-verify after a minor bump on either.
+Reproduced on **`@neondatabase/serverless@1.2.2`** with **`drizzle-orm@0.45.4`** on Node 24.24.0 and 26.15.1, 2026-12-25, against a stubbed `fetchFunction` and a local Postgres-over-WebSocket server, with no live Neon endpoint. The Node 19 to 21 constructor rule was read, not run. Re-verify after a minor bump on either.
 
 **Neon splits one connection string across two transports, and the driver decides per query which one carries it.** That decision is a global flag — `poolQueryViaFetch`, which returns zero results on `neon.com` — and it changes the error object's class and can erase its Postgres `code`.
 
@@ -23,19 +22,23 @@ neonConfig.webSocketConstructor = ws;
 // an http query carries no connection to lose; transactions still take the socket via pool.connect()
 neonConfig.poolQueryViaFetch = true;
 
-export const db = drizzle(new Pool({ connectionString: env.DATABASE_URL }), { schema });
+const pool = new Pool({ connectionString: env.DATABASE_URL });
+export const db = drizzle({ client: pool, schema });
 ```
 
 What turns that flag off, what it changes, and what it leaves alone:
 
 - **Any pool listener that isn't literally `error` turns it off.** `NeonPool.on` sets `hasFetchUnsupportedListeners` whenever the event name `!== "error"` — broader than `CONFIG.md`, which enumerates only `connect`/`acquire`/`release`/`remove`, so an event name pg never even emits trips it. `once` trips it too (it routes through the overridden `on`); **`prependListener` does not**, because it reaches `_addListener` directly — leaving a listener that never fires while queries still go over HTTP. The latch is **one-way**: nothing resets it, and `removeListener`/`off` are inherited untouched, so removing the listener never restores the HTTP path. A library handed your pool can reinstate the socket failure above.
+- **A session setting turns it off too, since 1.2.2.** `statement_timeout`, `query_timeout`, `lock_timeout`, `idle_in_transaction_session_timeout`, `application_name` or `options`, set on the `Pool`, in the URL (`?application_name=web`) or through `PGAPPNAME` / `PGOPTIONS` in the environment, sends every `pool.query` over the WebSocket, so keep these off a pool that should stay on HTTP. `sslmode`, `channel_binding`, `connect_timeout`, `max` and the pool's own timeouts leave HTTP on.
 - **It is global, and it changes the error class.** It lives in the driver's static defaults and cannot be set per `Client`. With it on, a non-transaction query throws `NeonDbError` where the WebSocket path throws pg's `DatabaseError` — so **duck-type on `code`, never `instanceof`**, or a guard keeps matching writes inside transactions while ceasing to match reads.
-- **The HTTP path rebuilds the connection string from four fields** — user, password, host, database; no port, no search params. What you configured on the `Pool` governs transactions and not single-statement queries. `neon()` itself keeps the port and params; only `pool.query` drops them.
-- **A function `password` breaks every HTTP read.** 1.2.0 accepts `new Pool({ ...parseIntoClientConfig(url), password: () => token })`, but `pool.query` never calls the function — it URL-encodes its source text as the password (`u:()%20%3D%3E%20%22tok%22@…`). With the flag on, single-statement reads fail auth while transactions, which take the socket, work. Pair a function password with `poolQueryViaFetch = false`, or send reads through `neon(url, { password: fn })`, which resolves it per query.
+- **The HTTP path rebuilds the connection string from four fields** — user, password, host, database; no port, none of your search params. What you configured on the `Pool` governs transactions and not single-statement queries. `neon()` itself keeps the port and params; only `pool.query` drops them.
+- **A function `password` needs 1.2.2.** There `pool.query` calls it, sync or async, once per query. 1.2.0 and 1.2.1 URL-encoded the function's source text as the password, so reads failed auth while transactions worked; before 1.2.0 the socket path failed too.
 - **Transactions stay atomic regardless.** `NeonPool` doesn't override `connect`, and the flag is consulted only inside `pool.query` — so a `BEGIN … COMMIT` on a checked-out client is one WebSocket session and genuinely atomic whatever the flag says.
 
 ## Code-keyed branching fails closed
-On the HTTP path the Postgres error fields exist **only when Neon answers HTTP 400**. Any other non-ok status throws with `code` and `constraint` `undefined`. A 429 or 5xx — a suspended or scaling compute, a rate limit, a gateway — therefore arrives Postgres-shaped with the code erased, and every `23505` / `40001` / `40P01` branch takes its *not that error* path. The WebSocket path erases it too: `Connection terminated unexpectedly` carries no `code`.
+On the HTTP path the Postgres error fields exist **only when Neon answers HTTP 400**. Any other non-ok status throws with `code` and `constraint` `undefined`. A 429 or 5xx — a suspended or scaling compute, a rate limit, a gateway — therefore arrives Postgres-shaped with the code erased, and every `23505` / `40001` / `40P01` branch takes its *not that error* path. The WebSocket path erases it too: `Connection terminated unexpectedly` carries no `code`, and on Node's global `WebSocket` an abnormal close rejects with an `ErrorEvent` whose `message` is empty.
+
+**Under Drizzle the code is one level down.** `drizzle-orm` 0.45 wraps every driver error, from either transport, in `DrizzleQueryError`: `e.code` is `undefined` and `e.cause.code` is `23505`. Read `e.code ?? e.cause?.code`.
 
 So a unique-violation branch that turns a duplicate signup into a friendly message becomes a 500 on exactly the day the compute is cold, and a serialization-failure retry stops retrying. Give every code-keyed branch a transport-error arm that retries or surfaces, rather than falling through to the generic handler.
 
@@ -59,7 +62,15 @@ It must be supplied on **Node 19–21**; Node 22+ ships a global `WebSocket` the
 ## Drizzle's Neon transaction leaks a pool slot
 In `NeonSession.transaction`, the `connect()` and the `begin` both sit *outside* the `try` whose `finally` releases the client — so a socket that dies in between is never returned, and a checked-out client is not idle, so no idle timeout reclaims it. Enough of those and the pool is exhausted with every slot held by a transaction that never started. `poolQueryViaFetch` does not cover this; it only intercepts `pool.query`.
 
-The same function's `catch` runs `rollback` unguarded before rethrowing, so on a dead socket the caller receives the connection error and **never sees the constraint violation that actually aborted the transaction** — the reason a transaction failure can be unexplainable from its own logs.
+**A socket that drops inside a transaction crashes the process.** The checked-out client emits `'error'`, the pool's own `error` listener covers only idle clients, and an unhandled `'error'` event ends Node. Give each client a listener, through `prependListener` so the pool stays on HTTP:
+
+```ts
+pool.prependListener("connect", (client) => client.on("error", (e) => log.warn(e)));
+```
+
+`NeonSession.transaction`'s `catch` runs `rollback` unguarded before rethrowing, so on a dead socket the caller receives the connection error and **never sees the constraint violation that actually aborted the transaction** — the reason a transaction failure can be unexplainable from its own logs.
+
+All three are 0.45 behavior: `1.0.0-rc.6` listens for the error, releases the client when `begin` fails and catches the failed rollback (read in source, not run).
 
 ## Serverless and edge runtimes
 A WebSocket cannot outlive a request there, so `Pool`/`Client` is constructed, used and closed **inside** the handler, never at module scope. On Cloudflare Workers, Neon's own README routes you to Hyperdrive instead of this driver — a different seam, owned by `cloudflare-builder`.

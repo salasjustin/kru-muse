@@ -49,7 +49,7 @@ The mock's `prototype` is chained to the implementation's, so a `vi.fn(Class)` o
 `vi.stubEnv` and `vi.stubGlobal` persist until `vi.unstubAllEnvs()` / `vi.unstubAllGlobals()` or the `unstubEnvs` / `unstubGlobals` config flags — reproduced, a value stubbed in one test read back in the next. `import.meta.env.MODE` is `'test'`, `process.env.NODE_ENV` is `'test'`, `process.env.VITEST` is `'true'`; `.env.test` loads through Vite's `mode`.
 
 ## Fake timers, precisely
-`vi.useFakeTimers()` fakes everything `@sinonjs/fake-timers` can reach **except `nextTick` and `queueMicrotask`** (`fakeTimers.toFake`), plus `Date`, `performance`, `Intl` and `Temporal` when present. Under the default `forks` pool `nextTick` is added to `toNotFake` automatically — faking it hangs `node:child_process`.
+`vi.useFakeTimers()` fakes everything `@sinonjs/fake-timers` can reach **except `nextTick` and `queueMicrotask`** (`fakeTimers.toFake`), plus `Date`, `performance`, `Intl` and `Temporal` when present. Timers imported from `node:timers` or `node:timers/promises` stay real unless `fakeNodeBuiltins: true` is passed (5.1+). Under the default `forks` pool `nextTick` is added to `toNotFake` automatically — faking it hangs `node:child_process`.
 
 - Advance with the **`Async` variants** (`advanceTimersByTimeAsync`, `runAllTimersAsync`, `advanceTimersToNextTimerAsync`) whenever the code under test has an `await` before it schedules — the sync forms run before that microtask.
 - `vi.setSystemTime` moves `Date` (and `Temporal`) without touching the timer queue; `vi.getMockedSystemTime()` reads it.
