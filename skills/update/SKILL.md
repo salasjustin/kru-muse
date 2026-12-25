@@ -14,9 +14,9 @@ Three grounds move under this plugin, each on its own schedule:
 
 Each sweep reads what shipped, keeps only what touches a surface the team stands on, and records a verdict so the next sweep starts where this one stopped.
 
-**Verdicts, not edits.** A sweep is reads — the binary, a diff, a registry, release notes — and it writes one file: `reviewed.md`, beside it. Everything it surfaces lands through `skills/roster/SKILL.md` (PM loads): a Claude Code adoption is a wiring change (`skills/roster/SKILL.md` → *Wiring map*); a vendored re-sync or a library re-verification is PM loads `skills/roster/author.md` (scope: <name>) → *Refresh*, the session that downloads, installs and reproduces. A `Reproduced on` pin and a provenance sha move only there.
+**Verdicts, not edits.** A sweep is reads and throwaway runs — the installed CLI, a diff, a registry, release notes — and it writes one file: `reviewed.md`, beside it. Everything it surfaces lands through `skills/roster/SKILL.md` (PM loads): a Claude Code adoption is a wiring change (`skills/roster/SKILL.md` → *Wiring map*); a vendored re-sync or a library re-verification is PM loads `skills/roster/author.md` (scope: <name>) → *Refresh*, the session that downloads, installs and reproduces. A `Reproduced on` pin and a provenance sha move only there.
 
-**The thing on disk is the authority; the announcement is the lead.** A changelog entry can be gated off this install, an upstream commit can touch only files the copy excludes, a release note can name an API the skill never claims. Every candidate is confirmed against the binary, the diff, or the skill's own lines before it reaches a verdict.
+**The thing on disk is the authority; the announcement is the lead.** A changelog entry can be gated off this install, an upstream commit can touch only files the copy excludes, a release note can name an API the skill never claims. Every candidate is confirmed by running the installed CLI, or against the diff or the skill's own lines, before it reaches a verdict.
 
 ## Dispatch
 

@@ -42,16 +42,13 @@ else
   reason='kru: your seat prompt carries `## The return pass` and this return states no `Return pass:` line. Run the pass over the slice as that section describes, then end your return with the line.'
 fi
 printf '%s' "$input" | jq -r '.last_assistant_message // ""' 2>/dev/null | grep -qE "$trace" && exit 0
-# a seat that hands back through a tool leaves its report out of
-# last_assistant_message; its own transcript still carries it
+# last_assistant_message holds the report, handed back through a tool or not. a
+# seat that states the line and then adds a closing remark has it one message
+# earlier, in its own transcript. that file also copies the brief, the system
+# prompt and this hook's own block reason, all of which name the line: only what
+# the seat said or handed back counts
 if [ -n "$tpath" ] && [ -f "$tpath" ]; then
-  if $lookback; then
-    # the transcript also copies the brief, the system prompt and this hook's own
-    # block reason, all of which name the line; only the text the seat said counts
-    tail -c 200000 "$tpath" 2>/dev/null | jq -Rr 'fromjson? | select(.type == "assistant") | .message.content | if type == "array" then map(select(.type == "text") | .text) | join("\n") else . end' 2>/dev/null | grep -qE "$trace" && exit 0
-  else
-    tail -c 200000 "$tpath" 2>/dev/null | grep -qE "$trace" && exit 0
-  fi
+  tail -c 200000 "$tpath" 2>/dev/null | jq -Rr 'fromjson? | select(.type == "assistant") | .message.content | if type == "array" then map(if .type == "text" then .text elif .type == "tool_use" and .name == "SubagentHandback" then .input.message else empty end | strings) | join("\n") else . end' 2>/dev/null | grep -qE "$trace" && exit 0
 fi
 
 active=$(printf '%s' "$input" | jq -r '.stop_hook_active // false' 2>/dev/null)

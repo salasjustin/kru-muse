@@ -4,7 +4,7 @@ description: Test-driven development. Use when the user wants to build features 
 user-invocable: false
 ---
 
-<!-- vendored from `mattpocock/skills` (v1.3.2, sha d1478fc) → `skills/tdd`. Red-green-refactor loop backing the `test-writer` + lead seats. Kept verbatim minus the Codex `agents/openai.yaml` metadata (unused here); re-sync: re-download from https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/tdd/. -->
+<!-- vendored from `mattpocock/skills` (v1.3.2, sha d1478fc) → `skills/tdd`. Red-green-refactor loop backing the `test-writer` + lead seats. Kept verbatim minus the Codex `agents/openai.yaml` metadata (unused here), plus one deviation to re-apply after any re-sync: the last rule names `simplify`, since Claude Code's `code-review` stopped reporting cleanups in 2.1.328; re-sync: re-download from https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/tdd/. -->
 
 # Test-Driven Development
 
@@ -38,4 +38,4 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+- **Refactoring is not part of the loop.** It belongs to the review stage (Claude Code's built-in `simplify` skill; its `code-review` reports bugs, not cleanups), not the red → green implementation cycle.

@@ -11,6 +11,10 @@ v=$(tr -d '[:space:]' < VERSION)
 [ "$(jq -r .version .claude-plugin/plugin.json)" = "$v" ] || bad "plugin.json version != VERSION ($v)"
 [ "$(jq -r '.plugins[] | select(.name == "kru") | .version' .claude-plugin/marketplace.json)" = "$v" ] \
   || bad "marketplace.json kru entry version != VERSION ($v)"
+# the floor a person reads and the one the CLI enforces. a harness build's README names none
+floor=$(sed -n 's/^- \*\*Claude Code \([0-9.]*\) or newer\.\*\*.*/\1/p' README.md)
+engine=$(jq -r '.engines["claude-code"] // empty' .claude-plugin/plugin.json)
+[ -z "$floor" ] || [ "$engine" = ">=$floor" ] || bad "plugin.json engines.claude-code '$engine' != README floor (>=$floor)"
 
 # 2–4. registration, orphans, model pins
 for f in agents/*.md; do

@@ -1,6 +1,6 @@
 # claude — what shipped to Claude Code
 
-Claude Code ships most weekdays, and a release can change the ground under a plugin. The installed CLI is the authority: a shipped entry can be gated to early access or to a plan the user isn't on, so a candidate is confirmed against `claude --version` and the binary (Step 5) before it earns a verdict.
+Claude Code ships most weekdays, and a release can change the ground under a plugin. The installed CLI is the authority: a shipped entry can be gated to early access or to a plan the user isn't on, so a candidate is confirmed against `claude --version` and by running it (Step 5) before it earns a verdict.
 
 ## Do
 
@@ -22,7 +22,7 @@ Claude Code ships most weekdays, and a release can change the ground under a plu
    | skill / slash-command frontmatter (`disable-model-invocation` · `allowed-tools` · `context` · `background` · `argument-hint`) | `skills/*/SKILL.md` |
    | plugin + marketplace manifest, install, loading, `${CLAUDE_PLUGIN_ROOT}` | `.claude-plugin/*.json`, README → *Install* |
    | subagent dispatch — concurrency caps, spawn depth, partial results, worktree isolation, `SendMessage` | `lead` SKILL.md → Steps 3–4 |
-   | the built-ins the team delegates to — `Explore`, `Plan`, the built-in code-review skill, `/run`, `/skill-doctor`, `/doctor prompt-audit` | `lead` SKILL.md, `ROSTER.md` → *Reused, not owned* |
+   | the built-ins the team delegates to — `Explore`, `Plan`, the built-in code-review and `simplify` skills, `/run`, `/skill-doctor`, `/doctor prompt-audit` | `lead` SKILL.md, `agents/code-reviewer.md`, `skills/tdd/SKILL.md`, `skills/roster/audit.md`, `ROSTER.md` → *Reused, not owned* |
    | hook events and their payloads | `agents/*.md` frontmatter, target-repo gates |
    | tool and permission names a seat lists | every `tools:` / `allowed-tools:` line |
    | MCP config for `chrome-devtools` and `context7` | README → *Requirements*, `SOURCES.md` |
@@ -31,13 +31,13 @@ Claude Code ships most weekdays, and a release can change the ground under a plu
 
    Read the kept entries; the rest of the range is done.
 5. **Confirm each candidate is reachable**, before it earns a verdict:
-   - a **frontmatter key** — the binary carries the zod schema, which is the only place the exact shape and enum are written:
+   - a **frontmatter or manifest key** — run it. The program is compiled since 2.1.339, so its schema is no longer readable text, and a name found in it proves only that the word exists. Its setting descriptions are still text, and often give the shape:
 
      ```bash
-     R=$(readlink -f "$(which claude)"); grep -ao '.\{300\}<key>:.\{200\}' "$R" | head -1
+     R=$(readlink -f "$(which claude)"); LC_ALL=C command grep -aoE '[ -~]{0,200}<words from the changelog entry>[ -~]{0,200}' "$R" | head -2
      ```
 
-     This is what separates `experimental:\n  cacheTtl: "1h"` from a key that parses and does nothing — `claude plugin validate` passes on any unknown agent key, even with `--strict`, so it answers a different question. The loader's `--debug` log names an unrecognized agent key (`skills/roster/audit.md` → *Floor*), which says a key is misspelled, not that a real one does anything.
+     No hit → `$R` may be a small wrapper script; search the program it starts. Then put the key in a throwaway plugin and watch what it does: `claude -p --plugin-dir <fixture>`, with a hook that logs its payload when the effect shows there (`effort`, `model` and `last_assistant_message` do). `claude plugin validate` passes any unknown agent key, even with `--strict`, so it answers a different question. The loader's `--debug` log names an unrecognized agent key (`skills/roster/audit.md` → *Floor*), which says a key is misspelled, not that a real one does anything.
    - a **CLI subcommand** — run its `--help`. Early access replies `<feature> is currently in early access` and that is the verdict for this install.
    - a **built-in's behavior** — check what the team's own text claims about it, and correct the claim.
 6. **Give every kept entry one verdict** (`SKILL.md` → *The verdicts*). The action verdict here is **Adopt** — the change is small, reversible, and the team's existing doctrine already argues for it. Say which line moves.

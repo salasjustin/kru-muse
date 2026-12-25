@@ -35,6 +35,7 @@ env -u ANTHROPIC_API_KEY claude -p --permission-mode acceptEdits --output-format
 - **Permissions.** Nobody is there to approve a call, so one that needs approval is denied. `acceptEdits` covers file edits and common filesystem commands (`mkdir`, `mv`, `cp`) inside the working directory. Allow every other command the brief needs, such as the test command, with `--allowedTools "Bash(<command> *)"`, or the run stops short of its done-check. The brief says to change files with `Edit` and `Write`, since a patch made from a `python` command needs approval.
 - **Protected paths.** `acceptEdits` leaves out writes to `.claude/`, `.husky/`, `.npmrc`, `.mcp.json` and other files that configure tools, and an allow rule in settings does not approve them. Make those edits in this session.
 - **Memory.** Runs on one machine share it, so run one heavy job (a full test suite, a build) at a time.
+- **Background seats.** The run waits 10 minutes for background subagents after its last turn. Then it stops them, prints a notice on stderr and exits 0, with the text before their reports as its result. For a run that dispatches seats, set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` to the longest wait you accept in milliseconds (`0` waits without a limit), and read stderr before you count it as done.
 
 Read the result file before you count the run as done:
 
@@ -49,7 +50,7 @@ Read the result file before you count the run as done:
 CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 env -u ANTHROPIC_API_KEY claude -p "/kru:reflect <branch>" --permission-mode acceptEdits --allowedTools "Bash(<command> *)" --output-format json < /dev/null > <check result file>
 ```
 
-Without the first setting, a run stops its seats 10 minutes after its last turn and drops what they had so far. A check can take longer than one foreground command may, so start it in the background. Commit all the work before each one, the first check's fixes included, because a check reads the branch you name. Only `Reflect: full pass` or `Text-fix: full pass` in the report counts; an `incomplete pass` line, no pass line, or a seat marked `unverified:` is a gap to report.
+The first setting keeps the check's seats running until they report. A check can take longer than one foreground command may, so start it in the background. Commit all the work before each one, the first check's fixes included, because a check reads the branch you name. Only `Reflect: full pass` or `Text-fix: full pass` in the report counts; an `incomplete pass` line, no pass line, or a seat marked `unverified:` is a gap to report.
 
 Done when the result has no error, every denied call is allowed and run again, made by you, or reported, and the done-check's proof is in it.
 

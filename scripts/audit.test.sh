@@ -9,7 +9,7 @@ ok() { pass=$((pass + 1)); }
 no() { fail=$((fail + 1)); echo "FAIL: $*"; }
 
 # a copy of the tree the audit reads
-for p in agents skills references hooks scripts ROSTER.md VERSION .claude-plugin; do cp -R "$here/$p" "$sandbox/"; done
+for p in agents skills references hooks scripts README.md ROSTER.md VERSION .claude-plugin; do cp -R "$here/$p" "$sandbox/"; done
 run() { bash "$sandbox/scripts/audit.sh" 2>&1; }
 
 out=$(run) && ok || no "the real tree should audit clean: $out"
@@ -76,6 +76,21 @@ tools_case "a YAML block list can spawn" fails $'\n  - Read\n  - Grep'
 # the bullet passes a seat whose tools: value can spawn
 { sed -n '1,/^model:/p' "$sandbox/seat.orig"; echo 'tools: *'; sed -n '/^model:/,$p' "$sandbox/seat.orig" | tail -n +2; } > "$seat"
 out=$(run) && ok || no "the bullet should cover a * tools value: $out"
+
+# the README floor and plugin.json engines: they agree, or the audit names both. a README without a
+# floor (a harness build's) asks for nothing, and gets a line here. a README that names a Claude Code version
+# gets none, so a rewording of its floor that the audit can't read fails here
+cp "$sandbox/seat.orig" "$seat"
+sed 's/^\(- \*\*Claude Code \)[0-9.]*/\12.1.900/' "$here/README.md" > "$sandbox/README.md"
+grep -q 'Claude Code [0-9]' "$sandbox/README.md" ||
+  echo '- **Claude Code 2.1.900 or newer.** Why.' >> "$sandbox/README.md"
+out=$(run) && no "an engines range behind the README floor should fail" || {
+  grep -q "engines.claude-code '.*' != README floor (>=2.1.900)" <<<"$out" && ok || no "expected both floors named: $out"
+}
+jq '.engines["claude-code"] = ">=2.1.900"' "$sandbox/.claude-plugin/plugin.json" > "$sandbox/p.json" && mv "$sandbox/p.json" "$sandbox/.claude-plugin/plugin.json"
+out=$(run) && ok || no "a matching engines range should pass: $out"
+echo 'no floor here' > "$sandbox/README.md"
+out=$(run) && ok || no "a README without a floor should pass: $out"
 
 echo "audit.test: $pass passed, $fail failed"
 [ "$fail" = 0 ]
