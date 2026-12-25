@@ -113,7 +113,7 @@ Load the relevant reference after identifying the mode:
 | `references/data-mode.md`        | Data Mode or RSC Data base behavior           |
 | `references/declarative-mode.md` | Declarative Mode                              |
 | `references/rsc.md`              | Any unstable RSC app                          |
-| `references/v8.md`               | `react-router` 8.x, or a v7 → v8 upgrade (Kru) |
+| `references/v8.md`               | `react-router` 8.x, a v7 → v8 upgrade, or a 7.x bump past 7.18.2 (Kru) |
 
 ## Mode Migration Doc Index
 
