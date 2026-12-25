@@ -78,7 +78,7 @@ All of them live in the tables at the top of `scripts/build-muse.sh`, which `--c
 
 Skills about other platforms use some of these words as their own vocabulary (`Agent` and `Workflow` are Cloudflare classes), and the update skill's Claude Code page names Claude Code's own tools, so the tool-name rules skip `workers-best-practices`, `agents-sdk`, `cloudflare`, `durable-objects`, `nextjs-on-cloudflare` and `skills/update/claude.md`. The rest of the rules still apply to them.
 
-The rules are mechanical. A skill whose subject is Claude Code itself (`update`, `eval-review`, `sky`, `claude-code-delegation`) is rewritten by the same rules and can read oddly where it quotes Claude Code's own tools or models.
+The rules are mechanical. A skill whose subject is Claude Code itself (`update`, `eval-review`, `claude-code-delegation`) is rewritten by the same rules and can read oddly where it quotes Claude Code's own tools or models.
 
 ### Native Muse passages
 
