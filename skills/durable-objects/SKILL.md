@@ -4,9 +4,12 @@ description: Build, debug, or review Cloudflare Durable Objects code for persist
 user-invocable: false
 ---
 
-<!-- vendored verbatim from `cloudflare/skills` main:skills/durable-objects @ 41e0d19 (Apache-2.0; LICENSE kept; `user-invocable: false` added to frontmatter).
+<!-- vendored verbatim from `cloudflare/skills` main:skills/durable-objects @ 5e8ada8 (Apache-2.0; LICENSE kept; `user-invocable: false` added to frontmatter).
      DO class + state/coordination playbook; the `cloudflare` skill routes here and no longer carries
-     references/durable-objects itself. re-sync: re-download skills/durable-objects/ from the cloudflare/skills repo. -->
+     references/durable-objects itself. re-sync: re-download skills/durable-objects/ from the cloudflare/skills repo.
+     deviations, re-applied on re-sync: upstream's `## Skill feedback` section and `references/skill-feedback.md`
+     left out (a seat can't get the user's approval for the public issue it drafts);
+     the *Config form* note here and in `references/workers.md`, and the binding lines that name `cloudflare.config.ts` first. -->
 
 # Durable Objects
 
@@ -39,7 +42,7 @@ Fetch the relevant doc page when implementing features.
 
 - `./references/rules.md` - Core rules, storage, concurrency, RPC, alarms
 - [Testing reference](./references/testing.md) - Current Vitest documentation, migration choices, and test selection
-- `./references/workers.md` - Workers handlers, types, wrangler config, observability
+- [Workers reference](./references/workers.md) - Workers handlers, types, configuration, tracing, and local debugging
 
 Search: `blockConcurrencyWhile`, `idFromName`, `getByName`, `setAlarm`, `sql.exec`
 

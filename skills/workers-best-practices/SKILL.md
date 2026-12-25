@@ -4,11 +4,9 @@ description: Cloudflare Workers best practices for production applications. Use 
 user-invocable: false
 ---
 
-<!-- vendored verbatim from `cloudflare/skills` main:skills/workers-best-practices @ 49a31e0 (Apache-2.0; LICENSE kept).
+<!-- vendored verbatim from `cloudflare/skills` main:skills/workers-best-practices @ d1b6ab2 (Apache-2.0; LICENSE kept; `user-invocable: false` added to frontmatter).
      production Workers practice — handler shape, config, runtime limits; the `cloudflare` skill routes here.
      re-sync: re-download skills/workers-best-practices/ from the cloudflare/skills repo.
-     one section ahead of that pin: `references/runtime-patterns.md` → *Test with @cloudflare/vitest-plugin* is upstream's
-     @ c9a7335, since the package it named before has no Vitest 5 build; the next full re-sync absorbs it.
      two deviations, re-applied on re-sync: upstream's `## Skill feedback` section and `references/skill-feedback.md`
      left out (a seat can't get the user's approval for the public issue it drafts); config, types and secrets lead
      with `cf` + `cloudflare.config.ts` and keep the Wrangler form only for a project still on Wrangler

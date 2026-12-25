@@ -32,7 +32,7 @@ const previews = import.meta.glob("./previews/*.tsx", { eager: true });
 
 A gallery that lists its components in a config has a second place to update, and the list is the half that gets forgotten — so a builder adds a component, ships it, and it is missing from the surface people open to find out what exists. Under convention the add is one file and the removal is a delete. The filename is the label; the import says what it renders.
 
-`import.meta.glob` is Vite's (SvelteKit, React Router 7, TanStack Start). Elsewhere the same move is whatever the stack reads a directory with — the format holds, the glob call is the stack's.
+`import.meta.glob` is Vite's (SvelteKit, React Router, TanStack Start). Elsewhere the same move is whatever the stack reads a directory with — the format holds, the glob call is the stack's.
 
 ## Stand one up
 

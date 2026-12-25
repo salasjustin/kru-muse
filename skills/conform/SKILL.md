@@ -90,7 +90,7 @@ Conform focuses the first invalid **input element** when a submit fails — it r
 ## Recipes
 Pull the one the task needs, not both.
 - `reference/server.md` — the action half: the canonical action and its guard ladder, intents arriving without JS, the two-phase async check, file uploads, constraints, and the future-API server shape.
-- `reference/client.md` — `useForm` options with their reproduced defaults, what each helper emits and drops, the accessibility wiring you still owe, dynamic lists, custom/UI-library controls, and the framework mounts (React Router 7 · Next.js · TanStack Start).
+- `reference/client.md` — `useForm` options with their reproduced defaults, what each helper emits and drops, the accessibility wiring you still owe, dynamic lists, custom/UI-library controls, and the framework mounts (React Router · Next.js · TanStack Start).
 
 ## Not this skill's job
 - **The Zod schema itself** — `.default()` vs `.prefault()`, transform output, error customization: the **`zod`** skill. This one starts where conform's coercion wraps it.

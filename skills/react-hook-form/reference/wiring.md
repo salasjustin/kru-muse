@@ -38,7 +38,7 @@ Reproduced, and the difference is the whole design: a field-scoped error is a st
 ```
 A `'use server'` action takes any serializable argument — it does not have to take `FormData` — so the typed object RHF already produced is the natural payload, and the action re-validates it with the same schema (the client's parse is a UX affordance; the server's is the boundary).
 
-**React Router 7** and **TanStack Start** are the same shape with their own callee: `useSubmit()`/`fetcher.submit(data, { method: 'post', encType: 'application/json' })` in a route module, or a `createServerFn` call in Start. In all three the route's own server side re-validates.
+**React Router** (7 and 8) and **TanStack Start** are the same shape with their own callee: `useSubmit()`/`fetcher.submit(data, { method: 'post', encType: 'application/json' })` in a route module, or a `createServerFn` call in Start. In all three the route's own server side re-validates.
 
 **Where the form must work before hydration**, the native `FormData` path is the only one that survives — and it carries only what the DOM holds, so every `Controller` field needs a `<input type="hidden">` shadowing it, and the server must validate `FormData` on its own terms. RHF's exported `<Form>` doesn't close that gap: once hydrated it posts RHF's values, flattened into a `FormData` with dotted keys and `Controller` fields included (reproduced), but before hydration it is a plain `<form action>` and the browser posts the DOM's. Decide which of the two paths the form is on rather than layering them.
 

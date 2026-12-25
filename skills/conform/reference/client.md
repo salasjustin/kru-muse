@@ -79,7 +79,7 @@ The hidden native control must be the **only named control for that field** — 
 `useField(name)` and `useFormMetadata()` read from context and **throw `Form context is not available`** without a provider — wrap in `<FormProvider context={form.context}>`. Passing `fields.x` down as a prop needs no provider and is the smaller move; reach for the provider when the child is far enough down that threading it is worse. `<FormStateInput />` (which persists validated-state across no-JS intent round trips, via the reserved `__state__` field) needs the provider too.
 
 ## Mounting it
-**React Router 7 / Remix** — the action returns `submission.reply()`; the route reads it back with `useActionData()` (or `fetcher.data`) into `lastResult`. Where the route also has loader defaults **and** the action resets, pass `lastResult` only while `navigation.state === 'idle'`: otherwise the form resets to stale loader data before revalidation lands.
+**React Router (7 and 8) / Remix** — the action returns `submission.reply()`; the route reads it back with `useActionData()` (or `fetcher.data`) into `lastResult`. Where the route also has loader defaults **and** the action resets, pass `lastResult` only while `navigation.state === 'idle'`: otherwise the form resets to stale loader data before revalidation lands.
 
 **Next.js App Router** — the Server Action's signature is `(prevState, formData)`, and the client half is `useActionState(action, undefined)` from `react`. The integration page still shows `useFormState` from `react-dom`; on React 19 that logs *"ReactDOM.useFormState has been renamed to React.useActionState"*. The schema is imported by both halves, so it lives in its own module, not next to `'use server'`.
 

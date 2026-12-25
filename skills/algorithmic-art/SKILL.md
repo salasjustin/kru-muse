@@ -5,7 +5,7 @@ license: Complete terms in LICENSE.txt
 user-invocable: false
 ---
 
-<!-- vendored verbatim from anthropics/skills main:skills/algorithmic-art (official Anthropic skill; LICENSE.txt kept).
+<!-- vendored verbatim from anthropics/skills main:skills/algorithmic-art @ b9e19e6 (official Anthropic skill; LICENSE.txt kept).
      the designer library's code-generated-art path — complements the gen-asset script (AI images/Veo video/rembg cutouts)
      with deterministic p5.js generative art (flow fields, particles, parametric). not installed via a plugin, so vendored like
      react-router. re-sync: re-download SKILL.md + LICENSE.txt + templates/ from

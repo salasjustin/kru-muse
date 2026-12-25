@@ -13,13 +13,13 @@ metadata:
 user-invocable: false
 ---
 
-<!-- vendored verbatim from `vercel/turborepo` main:skills/turborepo @ 53629a0, v2.11.3 (MIT; LICENSE kept; `user-invocable: false` added to frontmatter).
+<!-- vendored verbatim from `vercel/turborepo` main:skills/turborepo @ 53629a02b776, v2.11.3 (MIT; LICENSE kept; `user-invocable: false` added to frontmatter).
      backs the `toolchain-engineer` seat — the monorepo task-graph + caching half (turbo.json, dependsOn,
      remote cache, --filter/--affected, boundaries). the pnpm (package graph) + Biome (lint/format) halves
      are backed by their own official docs (pnpm.io, biomejs.dev llms.txt) + Context7, not vendored.
-     not installed via a plugin, so vendored like react-router. kept verbatim except some sections moved to references/ (KRU-129, 24,000-byte skill body limit); re-apply on re-sync.
+     not installed via a plugin, so vendored like react-router. kept verbatim except some sections moved to references/ (24,000-byte skill body limit); re-apply on re-sync.
      re-sync: re-download SKILL.md + command/ + references/ from
-     raw.githubusercontent.com/vercel/turborepo/main/skills/turborepo/. symlinked at ~/.claude/skills/turborepo. -->
+     raw.githubusercontent.com/vercel/turborepo/53629a02b776/skills/turborepo/ (v2.11.3; not `main`, where b19f6a5 replaces the guide with a pointer). symlinked at ~/.claude/skills/turborepo. -->
 
 # Turborepo Skill
 

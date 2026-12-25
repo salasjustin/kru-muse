@@ -2,10 +2,10 @@
 name: copy-editing
 description: Line-edit existing marketing copy when the task asks to tighten, proofread, or refresh shipped page copy — not a new page from scratch.
 metadata:
-  version: 2.2.1
+  version: 2.2.5
 ---
 
-<!-- vendored from `coreyhaines31/marketingskills` (main, sha 15b38b5) → `skills/copy-editing`.
+<!-- vendored from `coreyhaines31/marketingskills` (main, sha 59619f9) → `skills/copy-editing`.
      Corey Haines is a recognized SaaS-marketing authority; no first-party source exists for
      conversion copy-editing, so this curated community skill is the backing (same tier as the
      mattpocock pack). User-invoked line-edit pass (`skills/copy-editing/SKILL.md` (PM loads when the task names it), runs inline) — on-page copy
@@ -111,7 +111,7 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 
 ❌ "Our platform uses AI-powered analytics"
 *So what?*
-✅ "Our AI-powered analytics surface insights you'd miss manually, so you can make better decisions in half the time"
+✅ "Our AI-powered analytics surface insights you'd miss manually, so you can make better decisions in `[NEED: verified time savings from customer data]`"
 
 **Common So What failures:**
 - Feature lists without benefit connections
@@ -174,15 +174,15 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 - Round numbers that feel made up
 - Missing details that would make it real
 
-**Specificity upgrades:**
+**Specificity upgrades (replace only with verified numbers — never invent a metric; see the [FTC Policy Statement Regarding Advertising Substantiation](https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation)):**
 
-| Vague | Specific |
-|-------|----------|
-| Save time | Save 4 hours every week |
-| Many customers | 2,847 teams |
-| Fast results | Results in 14 days |
-| Improve your workflow | Cut your reporting time in half |
-| Great support | Response within 2 hours |
+| Vague | Specific (with required source) |
+|-------|---------------------------------|
+| Save time | Save `[NEED: verified hours/week from customer study or telemetry]` |
+| Many customers | `[NEED: verified active customer count from CRM/billing]` teams |
+| Fast results | Results in `[NEED: verified median time-to-value from onboarding data]` |
+| Improve your workflow | Cut reporting time by `[NEED: verified % from benchmark or case study]` |
+| Great support | Response within `[NEED: verified SLA or median first-response time]` |
 
 **Common specificity issues:**
 - Adjectives doing the work nouns should do
@@ -193,8 +193,8 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 **Process:**
 1. Highlight vague words and phrases
 2. Ask "Can this be more specific?"
-3. Add numbers, timeframes, or examples
-4. Remove content that can't be made specific (it's probably filler)
+3. Replace with verified numbers, timeframes, or examples — if the fact isn't available, mark `[NEED: ...]` instead of inventing one
+4. Remove content that can't be backed or made concrete (it's probably filler)
 
 **After this sweep:** Return to Prove It, So What, Voice and Tone, then Clarity.
 

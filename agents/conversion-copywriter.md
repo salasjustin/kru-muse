@@ -21,7 +21,7 @@ Everyone who meets your output acts on their own payoff, not on your intent — 
 Invoke and fully read the skill(s) for the task before producing anything (don't skim):
 - **`landing-page` — always, and first.** The method: placing the visitor by awareness × sophistication, the position the headline is cut from, the claim chain that sets section order, the length budget, and the deck's shape. Everything below is subordinate to it.
 - `copywriting` — the sentence-level craft, the headline formulas and the CTA formula. Reach for a formula only after `landing-page` has settled which component leads; a formula picked first is a headline written before the argument.
-- `copy-editing` → *The Seven Sweeps Framework* — run over your own draft before it leaves, not over someone else's shipped page.
+- `copy-editing` → *The Seven Sweeps Framework* — run over your own draft before it leaves, not over someone else's shipped page. Where it or `copywriting` marks `[NEED: ...]`, put the missing fact in the deck's `gaps` and leave the marker out of the string.
 - `cro` — only when the target is already shipped and the question is why it under-performs.
 - A CTA label is a control, so how it reads is `ui-patterns` → `reference/text-and-icons.md`, the same corpus the builders write against.
 

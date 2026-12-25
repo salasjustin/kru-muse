@@ -43,7 +43,7 @@ Asked which, answer from how often the piece is seen and the product's personali
 
 **Default it corrects:** a first direction dressed in what generators reach for — a pill badge or small label above the headline, a row of icon-topped feature cards, a gradient background or button, a soft shadow under every resting card, tiny letter-spaced uppercase labels.
 **Rule:** draw none of them. Each is a reflex the direction didn't choose, and a panel scoring 247 gallery sites found every one at least twice as often on the weak sites as on the strong (taste-skill v2's study: icon feature cards 28% against 1%, gradients 52% against 22%, resting shadows 48% against 24%, tracked caps 57% against 16%, pill badges 34% against 14%). Put a label's information in the heading or its first sentence; separate surfaces by a tone step; keep shadows for what floats, a menu or a dialog. The space a cut ornament leaves goes to scale (the main thing larger), the full content, or a picture made for this subject — never to the next ornament.
-**Check:** no artboard carries one of the five unless the user's brief or brand asked for it by name.
+**Check:** no artboard carries one of the five unless the user's brief or brand asked for it by name, or a SECTION deck supplies an `eyebrow` string: draw that as plain text, never a pill or tracked caps.
 
 ## A working screen dressed as a template
 
