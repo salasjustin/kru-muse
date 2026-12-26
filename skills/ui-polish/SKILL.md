@@ -15,6 +15,7 @@ user-invocable: false
      - `reference/reporting.md` drops upstream's `better-interface` orchestrator line.
      - *A mark that carries its own ground fills its box*, its four *Before you finish* rows and the description's logo branch are team-added, with no upstream counterpart.
      - the separation count and the all-the-way-round border rule under *Shadows for elevation, borders for structure*, with their two *Before you finish* rows, are team-added.
+     - dividers are off upstream's list of borders to keep, and follow `ui-patterns`' rule on lines between groups.
      re-sync: re-download the pinned folder from https://github.com/jakubkrehel/skills, diff against this copy, re-apply the adaptations above. -->
 
 # UI polish
@@ -39,7 +40,7 @@ Where geometric centering looks off, nudge by eye. Give a button that has a labe
 
 ## Shadows for elevation, borders for structure
 
-Where a border exists only to create depth, replace it with layered transparent `box-shadow` values. Keep borders on dividers, separators, table cells and selected states, on Radix steps 6 to 8. Keep them on form inputs too, whose boundary stays visible at the Lc the design records for UI. The focus ring is the accent step 8 and `accessibility-review`'s to judge.
+Where a border exists only to create depth, replace it with layered transparent `box-shadow` values. Keep borders on table cells and selected states, on Radix steps 6 to 8. Keep them on form inputs too, whose boundary stays visible at the Lc the design records for UI. A divider takes steps 6 to 8 as well, where `ui-patterns` → `reference/lists-and-rows.md` → *A rule between neighbours needs a reason spacing can't give* still calls for one. The focus ring is the accent step 8 and `accessibility-review`'s to judge.
 
 Forced-colors mode removes every `box-shadow`. Keep `border: 1px solid transparent` under a shadow ring so that mode still draws an edge. Recipes are in [reference/surfaces.md](reference/surfaces.md#shadow-recipes).
 

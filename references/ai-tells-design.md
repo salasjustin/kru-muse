@@ -23,7 +23,7 @@ Each line: the tell, what to draw instead, the source.
 - **A purple or blue gradient default, or an oversaturated accent**: neutral surfaces and one desaturated accent. `v2 §4.2` (max one accent, the Lila rule), `§9.A`.
 - **More than one accent, or an accent that changes between frames**: pick one and use it on every frame of one direction. `v2 §4.2` (color consistency lock).
 - **Pure black (`#000`)**: off-black. `v2 §9.A`.
-- **A card on everything**: a card only where elevation signals hierarchy; otherwise a divider or space. `v2 §4.4`.
+- **A card on everything**: a card only where elevation signals hierarchy; otherwise space. Stricter than `v2 §4.4`, which also allows a divider.
 - **Mixed corner radii with no rule**: one radius scale on every frame of one direction. `v2 §4.4` (shape consistency lock).
 - **A cream or beige ground by reflex** for anything "warm, bookish or for children": choose the ground from the use scene, not the subject. `imp detector cream-palette`, `imp new-work`.
 - **Glass and backdrop blur as decoration**: blur only where real content passes beneath it, such as a sticky bar over a scroller. `imp craft-floor`.
@@ -56,7 +56,7 @@ Each line: the tell, what to draw instead, the source.
 - **A pulsing status dot**: a pulse only for data that is live and changing; otherwise a still, labelled indicator. `imp detector pulsing-dot`.
 - **A colored status dot on every row, nav item or badge**: a dot only for a real state, and rarely. `v2 §9.F` (separators and dots).
 - **Facts strung on one line with middle dots** (`Ends 3 Dec · 41 supporters`), or with `•`, `|`, `/` or a dash, or a second fact in parentheses in a row or meta line, sample text included: each fact in its own element, line or column, or one phrase in words (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/lists-and-rows.md` → *Each fact about an item gets its own place*). Stricter than `v2 §9.F` (separators and dots), which rations the dot.
-- **A hairline above and below every row of a list**: one rule between rows, or none. `v2 §9.F` (lists and dividers).
+- **A hairline between groups** (list rows, label and value pairs, sections): no line, and gaps that set them apart (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/lists-and-rows.md` → *A rule between neighbours needs a reason spacing can't give*). Stricter than `v2 §9.F` (lists and dividers), which allows one rule between rows.
 - **Emoji as UI**: a glyph from the repo's icon list. `v2 §3.D`.
 - **Hand-rolled icons and decorative SVGs**: a named glyph from the repo's list; a mark or illustration is a deliberate addition in the part map. `v2 §3.C`, `§4.8`, `§9.E`.
 - **A fake screenshot drawn from divs** inside a screen (an onboarding preview, an empty-state picture): the real component in use, or an image the run made. `v2 §4.8`, `§9.E`, `§9.F`.

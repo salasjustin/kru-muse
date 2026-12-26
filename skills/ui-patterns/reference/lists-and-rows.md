@@ -38,14 +38,14 @@ The frame scrolls; the page never does. When the table holds no focusable contro
 
 ## A per-row boundary is a margin that adds to the grid gap
 
-**Trigger:** a grid or flex list where one row needs more separation than the rest — a divider before a total, a break between groups.
-**Pattern:** `gap` is uniform by definition, so put the extra on the item as a margin, and write it one step *down* the ladder so `gap + margin` totals the value you meant.
-**Default it corrects:** reaching for a per-row `row-gap`, or setting the margin to the full intended value and shipping a boundary one step too wide.
+**Trigger:** a grid or flex list where one row needs more separation than the rest — the space before a total, a break between groups.
+**Pattern:** `gap` is uniform by definition, so put the extra on the item as a margin, and make it the value you meant less the gap. Between groups that value is at least twice the gap (`composition` → `reference/layout.md` → *The space around a group is larger than the space inside it*), so the margin is at least the gap again.
+**Default it corrects:** reaching for a per-row `row-gap`, or setting the margin to the full intended value and shipping a boundary that is too wide.
 **Why:** the margin stacks on the gap rather than replacing it. The result is off by exactly the gap — small enough to read as intentional in review, large enough to break the rhythm every other row keeps.
 **Shape:**
 ```css
 .list { display: grid; gap: var(--space-3); }
-.list > .group-end { margin-block-end: var(--space-2); } /* totals --space-4 */
+.list > .group-end { margin-block-end: var(--space-3); } /* gap + margin: twice the gap */
 ```
 
 ## A row's active or open state never changes the label's width
@@ -231,11 +231,11 @@ A case of `../SKILL.md` → *Different things look different*.
 
 ## A rule between neighbours needs a reason spacing can't give
 
-**Trigger:** adding a divider, border or hairline between sections, rows, fields or the parts of a card.
-**Pattern:** group by space first. Draw a rule only where space leaves two things reading as one, and be able to say which two.
-**Default it corrects:** a hairline between every section and row by reflex, so the page reads as boxes inside boxes.
-**Why:** grouping and spacing already do the job. Each line is another edge to parse, and equal lines flatten a hierarchy the spacing had already ranked.
-**Applies when:** always. A tab strip's joins and a table's row rules have a reason of their own. A design system that settles dividers in writing wins.
+**Trigger:** sections, rows, fields, label and value pairs or the parts of a card that have to read as separate, or a line already drawn between them.
+**Pattern:** what belongs together sits close, groups sit further apart, and nothing is drawn between them. Set both gaps by `composition` → `reference/layout.md` → *The space around a group is larger than the space inside it*. In a list of labels and values, that puts each label close to its value and more space between the pairs. Where two things would still read as one with those gaps set, take the next step in *Separate with space first, then a background step, then a border* (same file). A line comes last, and only where you can say which two things it parts.
+**Default it corrects:** a hairline between every section, row or pair by reflex, so the page reads as boxes inside boxes; or the hairlines taken out with the gaps left as they were, so the groups run together.
+**Why:** the gaps already say what belongs together. Each line is another edge to parse, and equal lines flatten a hierarchy the spacing had already ranked.
+**Applies when:** always, even beside screens that draw lines: a line already in the repo is no reason to add another. A line in an approved mockup is built as drawn and reported to the designer. The row rules of a table (columns under headings; a list whose parts only line up isn't one) and a tab strip's joins have a reason of their own. An input's border, a focus ring, a selected state and a card's own outline aren't lines between groups. A design system that asks for the line in writing wins; a component that only draws one hasn't asked for it, so take the line off and set the gaps where you use it, leaving a library's own file as it is.
 
 ## A page that lists a collection leads with it; adding opens from one action
 

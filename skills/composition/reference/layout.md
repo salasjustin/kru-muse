@@ -17,12 +17,12 @@ The entries here yield to `composition/SKILL.md` → *A relation the repo's syst
 
 **Default it corrects:** a border on every card, a divider under every row and an outline on the panel holding them — separation drawn three times, so the lines out-shout the content. Or a background change *and* a border on the same edge, when either alone separates.
 **Rule:** more space is the cheapest separator and adds no UI. Next, a background one step apart. Next, a shadow on a surface that already differs from the page. A border comes last.
-**Check:** every border on the artboard does a job neither spacing nor a background step already does. Where two separators stack on one edge, cut one.
+**Check:** every border on the artboard does a job neither spacing nor a background step already does, and no line between neighbours does one that wider gaps could (`ui-patterns` → `reference/lists-and-rows.md` → *A rule between neighbours needs a reason spacing can't give*, which names the lines that stay). Where two separators stack on one edge, cut one.
 
 ## A group keeps an edge when its lines go
 
 **Default it corrects:** dividers removed for being too many, with nothing in their place, so the groups lose their edges and the screen reads as lines of text scattered on one ground.
-**Rule:** a reader can draw a box around every group by eye. When a line goes, the group's edge comes from a surface or tint one step off the page, or from a gap around it at least twice the gaps inside it. A heading alone does not bound a group.
+**Rule:** a reader can draw a box around every group by eye. When a line goes, the group's edge comes from a surface or tint one step off the page, or from a gap around it at least twice the gaps inside it. A heading alone does not bound a group. A group found without an edge gets one of these, not its line back.
 **Check:** on the grayscale screenshot, trace each group on the frame; every group's edge is visible, and each traced box matches one group.
 
 ## A row's parts sit within a reading width

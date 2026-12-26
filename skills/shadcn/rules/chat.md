@@ -172,7 +172,10 @@ Status lines ("Sarah joined the conversation"), date dividers ("Today"), and
 labeled separators are `Marker`, not a `Separator` plus a centered span.
 
 - `variant`: `default` (plain row), `separator` (centered label with rules on
-  each side), `border` (bottom-bordered row).
+  each side), `border` (bottom-bordered row). Use `default`; the other two draw
+  a line (`ui-patterns` → `reference/lists-and-rows.md` → *A rule between neighbours needs a reason spacing can't give*).
+- A date or section label gets a wider gap above it. A status line keeps the
+  thread's own gap.
 - `MarkerIcon` holds a leading icon; `MarkerContent` holds the label.
 
 **Incorrect:**
@@ -188,7 +191,7 @@ labeled separators are `Marker`, not a `Separator` plus a centered span.
 **Correct:**
 
 ```tsx
-<Marker variant="separator">
+<Marker className="mt-8 justify-center">
   <MarkerContent>Today</MarkerContent>
 </Marker>
 ```
@@ -237,9 +240,12 @@ steps, sources, file reads) is a `TraceLine` in a `Trace`, not a hand-rolled
   `onOpenChange` (aria: `defaultExpanded`, or `isExpanded` with
   `onExpandedChange`).
 - Use `Marker` for notes and dividers between turns, not for activity.
-- A checkpoint marks a turn the reader can return to. Render a `Marker`
-  separator after that message, with a Button that calls `setMessages` with the
-  messages up to and including it. See /docs/ai-elements/base/checkpoint.
+- A checkpoint marks a turn the reader can return to. Render a
+  default `Marker` after that message, with the wider gap below it, not
+  above, because it belongs to the turn it follows. Give it a Button that
+  calls `setMessages` with the messages up to and including it. See
+  /docs/ai-elements/base/checkpoint, and leave out the `variant="separator"`
+  its example uses.
 - A folder of files is nested `Collapsible`s, one folder per row, and a file is
   a `Button`. See /docs/ai-elements/base/file-tree. A single file the assistant
   read is still a `TraceLine`.

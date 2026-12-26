@@ -73,6 +73,7 @@ Run an axis only when the component's cue matches it; say which you dropped and 
 - **One thing taken for another** — read the screen cold: could anything on it be taken for something else (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/SKILL.md` → *Different things look different*)? Report it whether or not the mockup leaves it that way. A place, size, color, typeface or tint the build adds to tell the two apart is right, never a spec mismatch.
 - **Missing or broken states** per build spec.
 - **Overflow/clipping**, unreadable text, broken layout, assets wrong.
+- **A line where spacing would do** — a line between rows, sections, label and value pairs or other groups that wider gaps could replace, whether or not the mockup shows it (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/lists-and-rows.md` → *A rule between neighbours needs a reason spacing can't give*, which also names the lines that stay). The fix is always both halves, the line removed and the gaps set. It is at least `med`, so the verdict is FIX. Where the mockup draws the line, the canvas is revised first.
 - **Ambiguous grouping** — see `${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/layout.md` when it affects match to spec.
 - **Finish** — radii, borders, shadows, image edges and icon weight read `${CLAUDE_PLUGIN_ROOT}/skills/ui-polish/SKILL.md`; line height, measure, tracking and numerals read `${CLAUDE_PLUGIN_ROOT}/skills/typography/SKILL.md`.
 

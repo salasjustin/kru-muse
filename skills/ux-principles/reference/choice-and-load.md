@@ -24,7 +24,7 @@ How much is being asked of working memory at this step? These entries catch the 
 **Principle:** a long undifferentiated list or number string is broken into labeled or visually separated chunks before it reaches the user.
 **Mechanism:** Miller's law — working memory holds a small number of *chunks*, not a small number of *items*; grouping trades many items for few chunks, which is what actually helps, not raw list length. The "7±2" figure gets misquoted as "keep every list under 7 items" — it isn't a UI list-length rule, it was a measure of short-term recall span, and most on-screen lists are scanned and filtered, not memorized, so the count itself rarely matters. What matters is whether related items are grouped.
 **Code signal:**
-  - a flat `<ul>`/`<li>` or `.map()` rendering 10+ items with no group headers, dividers, or `<section>` boundaries between related runs
+  - a flat `<ul>`/`<li>` or `.map()` rendering 10+ items with no group headers, wider gaps, or `<section>` boundaries between related runs
   - a card/account/confirmation number rendered as one unbroken string with no space, dash, or grouping markup (`1234567890123456` vs `1234 5678 9012 3456`)
   - a form with 15+ fields in a single unsegmented block, no `<fieldset>`/section splitting related inputs
 **Fix:** insert group headers or `<fieldset>` boundaries around related items; chunk digit strings in the format the user would write them by hand.
