@@ -27,7 +27,7 @@ Optional but useful: motion dials, coverage-ledger gaps handed to the PM as buil
 
 ## How a builder reads the spec
 
-The UI builders read the spec in this order, whatever the mockup's source. On a doop canvas the reads are `get_frame` (structure, copy, values, drawn width) and `get_frame_screenshot` (the render), plus the canvas's token reads (`${CLAUDE_PLUGIN_ROOT}/skills/doop/SKILL.md` → *Build from the frame*). A screenshot or exported image alone has no values: sizes are ratios to the capture, so state the scale assumed and call every measurement an estimate. Scope the run to the frames named; frames of one thing at several widths are one piece at several breakpoints.
+The UI builders read the spec in this order, whatever the mockup's source. On a doop canvas the reads are `get_frame` (structure, copy, values, drawn width) and a screenshot from your own browser, plus the canvas's token reads (`${CLAUDE_PLUGIN_ROOT}/skills/doop/SKILL.md` → *Seeing a frame*, *Build from the frame*). A screenshot or exported image alone has no values: sizes are ratios to the capture, so state the scale assumed and call every measurement an estimate. Scope the run to the frames named; frames of one thing at several widths are one piece at several breakpoints.
 
 1. **Map before building.** Read the token file and the component library, then put each design value in a table:
 

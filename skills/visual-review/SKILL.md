@@ -27,7 +27,7 @@ You review the UI as it actually renders, in a real browser, against the **appro
 
 **Numbers are evidence, not output.** Measure when the eye is unsure; never table computed styles across a page. Tap targets and WCAG criteria → `${CLAUDE_PLUGIN_ROOT}/skills/accessibility-review/SKILL.md`. Off-token values → the repo's conformance gate.
 
-**Mockups on a doop canvas** (a `/c/<id>` link): the dispatching thread follows `${CLAUDE_PLUGIN_ROOT}/skills/doop/SKILL.md` → *Handing frames to a seat that has no doop tools* before the spawn.
+**Mockups on a doop canvas** (a `/c/<id>` link): the dispatching thread follows `${CLAUDE_PLUGIN_ROOT}/skills/doop/SKILL.md` → *Handing frames to a seat that has no doop tools* before the spawn. A frame handed over as an HTML file alone is opened first, as *Seeing a frame* there says from step 3 on.
 
 **Target**: URL, pages, or states named in the task; otherwise pages touched by the slice. **Context**: paths/links to the approved mockups and build spec from the brief — without them, stop and return that the sweep cannot run; the lead should have stopped at the design-spec gate and must not dispatch UI builders.
 
