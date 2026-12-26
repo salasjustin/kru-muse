@@ -58,7 +58,7 @@ How much is being asked of working memory at this step? These entries catch the 
   - several similarly-worded CTAs or plan/tier cards where the option intended for most users is not first in DOM order
   - a search/results list rendered in raw insertion or alphabetical order when a relevance or popularity signal exists elsewhere in the same payload and goes unused
 **Fix:** sort by likelihood/recommendation, or mark one option explicitly "recommended" and place it first.
-**Applies when:** inverts where order is externally mandated — alphabetical country/state pickers, legally required disclosure ordering. Flag as a question there, not a defect.
+**Applies when:** inverts where order is externally mandated — alphabetical country/state pickers, legally required disclosure ordering. Flag as a question there, not a defect. A list of records people work through isn't a choice: `ui-patterns` → `reference/lists-and-rows.md` → *A list people work through opens on what needs them* orders it.
 **Detect:** HEURISTIC — "most likely to be correct" is a judgment on user intent the code doesn't state; report as a question, citing the actual sort/order source as evidence.
 **Source:** *Don't Make Me Think*, ch. 1 · https://www.nngroup.com/articles/ten-usability-heuristics/ (1994, rev. 2024)
 

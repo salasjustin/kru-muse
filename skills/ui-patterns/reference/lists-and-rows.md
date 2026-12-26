@@ -144,6 +144,22 @@ A case of `../SKILL.md` → *Different things look different*.
 **Why:** the mark tells the reader there is a reason, and the tooltip gives it to the one who asks. The status stays in its own ink (`text-and-icons.md`, *A status is bare text in its own ink, never a chip*); the (!) adds the reason without a second row to scan.
 **Applies when:** the reason is short and only some rows have one. The icon button is named for its row (*A repeated control names its own row*, above). A (?) tooltip that explains the interface rather than a row's status is cut (`text-and-icons.md`, *Explanatory prose enters on request, and the request is a defect report*). A design system that settles the mark in writing wins.
 
+## A list people work through opens on what needs them
+
+**Trigger:** a list whose rows change state and wait on the reader in some of those states, such as a review queue.
+**Pattern:** open with the rows that wait on this reader, then the other states, finished ones last, newest first inside each. Where the waiting rows have an order of their own (a due date, first come first served), it replaces newest first among them. Sorting by a column still works, and reorders the whole list. The server applies the order before it cuts the list into pages (`sql` → `reference/queries.md` → *Pagination: keyset, not OFFSET* has the query).
+**Default it corrects:** newest first over every state, so a row that needs a decision sits under ten finished ones; or the right order applied in the browser to the loaded rows only, so "View more" adds urgent rows below old ones.
+**Why:** the reader came to act, and the first rows are the ones they act on. Rows that wait below the fold, or on a page nobody opens, look like no work at all.
+**Applies when:** some rows wait on this reader. A list read as a record in time order (a ledger, an activity log) keeps time order, and a list people look things up in (a directory) keeps the order they look by, even where the reader can act on a row.
+
+## A missing name says so
+
+**Trigger:** the name a reader knows a row, card or page by, where a record can lack or withhold one.
+**Pattern:** put words in the name's place that say it is missing, in the quiet text color: "No name yet". The words do the name's job, so they open the item where a name would. The accessible names of that link and of the row's controls add a fact this reader may see that tells the rows apart, such as an email address (*A repeated control names its own row*, above).
+**Default it corrects:** an empty cell, a lone dash or `null` where the name goes, and a link with nothing in it to press.
+**Why:** the reader needs something to identify the row by. With the name's place empty, the row looks broken and the gap says nothing about why.
+**Applies when:** the field is the one the row is known by. "Yet" fits a name that can still arrive; for one that never will, say what is true ("Anonymous"). An optional field left blank, such as a phone number, isn't a missing name and gets no such line. A design system that settles the look of missing text in writing wins; the words stay.
+
 ## A table's filter is a bare icon button in its column header
 
 **Trigger:** filtering a data table by status, date, assignee or type.
@@ -178,10 +194,18 @@ A case of `../SKILL.md` → *Different things look different*.
 ## A total under a filter is the sum of the filtered rows, rounded once
 
 **Trigger:** a total, average or rate shown above or under a list or table the reader can filter.
-**Pattern:** recompute every total and rate from the filtered rows' raw counts, then round the result once, at display.
+**Pattern:** recompute every total and rate from the unrounded figures of every row the filter matches, then round the result once, at display. Where the screen holds only some of those rows, the server does the sum (next entry).
 **Default it corrects:** the unfiltered total from the API left beside filtered rows, a rate averaged from per-row percentages, or a sum of values already rounded for display.
-**Why:** the reader checks a total against the rows they can see; one that doesn't add up makes every figure on the screen suspect. Rounding before summing drifts by a unit per row, and an average of rates weights a row of 3 like a row of 3,000.
-**Applies when:** the figure describes the rows on screen. A figure scoped to all records says so in its label (`text-and-icons.md`, *A figure's scope rides in its label*). How a summary words its figures is `ux-copy`'s.
+**Why:** the reader takes the total as the sum of everything the filter matches; one that doesn't add up makes every figure on the screen suspect. Rounding before summing drifts by a unit per row, and an average of rates weights a row of 3 like a row of 3,000.
+**Applies when:** the figure describes the filtered rows. A figure scoped to all records says so in its label (`text-and-icons.md`, *A figure's scope rides in its label*). How a summary words its figures is `ux-copy`'s.
+
+## A count or total covers every record, or it isn't shown
+
+**Trigger:** a count or total on a list, its heading, tabs or filters.
+**Pattern:** the server counts every record the figure's label claims, under the filters in force. Show the figure once that answer is in; one still loading or that failed to load says so (`ux-principles` → `reference/states-and-feedback.md` → *An empty collection must say so*). Where the server gives no such figure, leave it out.
+**Default it corrects:** the length of the loaded rows shown as the count, for good or until the server answers, so 15 loaded rows with more to come read "All 15".
+**Why:** the reader takes a count as the whole, and decides from it that the work is done or the money adds up. A figure that grows when they press "View more" was false when they read it.
+**Applies when:** the screen can hold fewer records than exist: pages, "View more", a query with a limit. A screen that loads the whole list at once may count it there. A count of the reader's own selection ("3 selected") is already whole, and a cap that says it is one ("99+") is true.
 
 ## "Open now" is computed in the business's time zone
 

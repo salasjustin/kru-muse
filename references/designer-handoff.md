@@ -57,10 +57,38 @@ Invoke the bundled Claude Code `design` skill (designer loads) for artboards and
 - Marketing pages: draw around the **SECTION deck** from engineering's `conversion-copywriter` (via the PM) at real length, not placeholder copy.
 - **Research and IA:** load `user-research` / `research-synthesis` when the brief needs discovery; `ux-principles` for flow critique; `ux-copy` for microcopy that ships on product screens.
 - **Marks and imagery:** `brand-marks` for SVG marks and rasters; `scripts/asset/run.sh gen-asset` for generated or cutout assets; `algorithmic-art` for parametric hero art when that fits the brief.
-- **Motion:** check every row of a motion spec against `${CLAUDE_PLUGIN_ROOT}/skills/motion/SKILL.md` (`Read` it), and name the principle each row follows; reduced motion gets its own version of each row.
+- **Motion:** decide it from *Motion* (below).
 - **Coverage ledger** (`design-system.md` beside the token file): run `design-system` `audit` first, then element × state rows; report gaps as the builder's next slices, never as values you invent in the repo.
 
 Mockups on a doop canvas (a `/c/<id>` link): `${CLAUDE_PLUGIN_ROOT}/skills/doop/SKILL.md`.
+
+## Motion
+
+<!-- a short reading of `skills/motion/`, whose values these are; change a value there first. -->
+
+**The product's own design system wins over this section**: its times, its curves, and whether things close faster than they open. What it settles for one thing in a row holds for the rest of that row. Where it settles nothing in a row, take the table's time, moved to the nearest of the product's own (the shorter on a tie), on the curve the product uses for that kind of movement. With no motion of its own, the product takes the table as it is.
+
+| What moves | Opens or changes | Closes or changes back | Curve | Reduced motion |
+|---|---|---|---|---|
+| Color, fill or edge: hover, chosen | 150ms | 150ms | `ease` | The same |
+| Tooltip, popover, menu, select | 200ms | 150ms | `ease-out` | Fades in place |
+| Dialog or panel, with the dimmed layer behind it | 250ms | 150ms | `ease-out` | Fades in place |
+| Sheet or drawer from the screen's edge, with its layer | 300ms; 500ms across a phone's full width | 200ms | `ease-drawer` | Fades in place |
+| Toast | 400ms | 150ms | `ease` | Fades in place |
+| Small part that slides or turns: switch thumb, chevron, tab indicator, a row moved by a sort | 250ms | 250ms | `ease-in-out` | Lands at once; its color still fades |
+| Accordion, or anything that changes size in the page | 250ms | 150ms | `ease-out` | Takes its new size at once; the content fades in |
+| Icon that swaps for another on a rare change, such as copy to copied | 200ms | 200ms | `ease-out` | Fades, with no scale or blur |
+
+`ease-out` is `cubic-bezier(0.23, 1, 0.32, 1)`, `ease-in-out` is `cubic-bezier(0.77, 0, 0.175, 1)`, `ease-drawer` is `cubic-bezier(0.32, 0.72, 0, 1)`, and `ease` is the browser's own.
+
+- **Direction:** a popup fades in and grows from `0.97` out of what opened it, a dialog does the same at its own center, and a sheet or toast slides in from its edge. An icon that swaps cross-fades, from scale `0.9` and `4px` of blur.
+- **Moving together:** a part that moves with another takes that one's times and curve, as an accordion's chevron does. A fade under reduced motion takes its row's times.
+- **Never animates**, unless the product's system names that case: anything started from the keyboard (a tab's indicator may still travel), a menu or palette opened many times a day, the rows and height of a list after a filter, a search, a page change or a sort that brings in other rows, the focus ring, a theme change, and a control's state as the page first loads.
+- **A press looks the way the product already does it.** Where it has no press yet, the button scales to `0.97` over 160ms on `ease-out`, and a change of color does the same job under reduced motion.
+- **What changed still shows with the motion gone**, as a color, an icon or a word.
+- **The build spec** gets one line per thing that moves, with its row's values and the why-list line it serves. Motion that serves no line is cut.
+
+Anything else that moves, such as a spinner, a number that changes, a tab's content, a drag, a staged entrance or a card that grows into its dialog: read the one section of `${CLAUDE_PLUGIN_ROOT}/skills/motion/SKILL.md` that covers it, and the reference file it links. Motion tied to scrolling: `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/scroll.md`.
 
 ## Doop component library
 

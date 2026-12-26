@@ -39,5 +39,15 @@ limit 20;
 ```
 The `id` tiebreaker is what makes the order total; without it rows sharing a timestamp repeat or vanish at page boundaries.
 
+A list that opens on one state (rows waiting on the reader first, then newest) puts a rank at the head of the key:
+```sql
+-- rank: 2 waiting on the reader, 1 in progress, else 0, never null: the same case expression in both lines
+where (rank, created_at, id) < (:last_rank, :last_created_at, :last_id)
+order by rank desc, created_at desc, id desc
+```
+- **Every column in the key sorts the same way**, so give the first group the highest rank. With `rank asc, created_at desc`, no single row comparison matches the order, and pages repeat some rows and never reach others.
+- **A rank changes while the reader pages.** A row finished after page 1 comes back on a later page, in its new group, and a row that starts waiting after page 1 never comes. Merge pages by `id`, the newer copy winning, and refetch from page 1 once the reader acts on a row or returns to the list.
+- **A group with an order of its own gets its own query.** For waiting rows oldest first, page those to their end with `asc` and `>`, then page the rest. A due date that can be null takes a `coalesce` to a far date in both lines and in the last value the next page starts from; a null there matches nothing, and the list ends early.
+
 ## Cascades are off the books
 *Reproduced*: a parent `DELETE` reports its own rows only — Postgres `DELETE 1`, SQLite `changes() = 1` — while `ON DELETE CASCADE` removed the children too. A test that asserts on the reported count passes while child rows vanish; assert on the child table.

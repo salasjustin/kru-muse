@@ -16,7 +16,7 @@ The rules live in these files; read each one at its heading on every run, so a r
 |---|---|
 | The repo's design system | what `${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md` step 1 read: token file, ledger, closed lists, the sources `## Design system` names |
 | The part map | `designer/SKILL.md` step 3: the why list, every element tied to a why-list line and a ledger row or class, every icon to a named glyph |
-| The designer's rules | `${CLAUDE_PLUGIN_ROOT}/references/designer-handoff.md` → *Draw it right*, *Match the existing app*, the canvas list's *Motion* bullet, *Questions and approval* |
+| The designer's rules | `${CLAUDE_PLUGIN_ROOT}/references/designer-handoff.md` → *Draw it right*, *Match the existing app*, *Motion*, *Questions and approval* |
 | The generic AI look | `${CLAUDE_PLUGIN_ROOT}/references/ai-tells-design.md`: every tell |
 | The spec's rules | `${CLAUDE_PLUGIN_ROOT}/references/design-spec.md` → the build spec list (render conditions, copy, states) and *Current state only* |
 | Component patterns | `${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/SKILL.md` → the index, then the one `reference/` group per kind of thing the frame draws |
