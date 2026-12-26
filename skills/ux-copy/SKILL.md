@@ -18,14 +18,15 @@ user-invocable: false
      - control status follows `ui-patterns` → *The control that caused the mutation reports its outcome*; upstream's status
        table stays for what the control doesn't carry (background saves, partial counts).
      - confirmations follow `ui-patterns` → *A confirm dialog itemises only what the press will touch* and `ux-principles` →
-       reversible actions get undo, not a confirm; upstream's verb-plus-object buttons and typed-name confirmation stay.
+       reversible actions get undo, not a confirm; upstream's verb-plus-object buttons and typed-name confirmation stay,
+       with the name marked as code instead of quoted.
      - no em dash or en-dash separator in any UI string, examples included; ranges take a hyphen. Only links are underlined.
      - the empty-state example sets its title by size and colour step, not weight.
      - sibling routes: upstream's `better-*` skills are pointed at this team's owners (`accessibility-review`,
        `composition`, `ui-patterns`, `design-system`) or dropped. Upstream's `agents/openai.yaml` (Codex metadata) is left out.
      - kept from the earlier copy: where the team gets context instead of a connector, and the system-level error structure.
      - `reference/reporting.md` drops upstream's `better-interface` sentence; `reference/patterns.md` takes the same
-       adaptations (undo toast, partial counts and field errors).
+       adaptations (undo toast, partial counts, field errors and the marked typed name).
      - adapted from `vercel-labs/web-interface-guidelines` (main, sha 434b7f91364665f2f733b310ec54809bf8f37937, MIT © 2025 Vercel Labs), not upstream, so a re-sync keeps them: the `…` on a command that asks
        for more (Verb-first buttons), active voice (Plain words), digits for counts (One voice), language from settings
        never location (`reference/patterns.md` → Locale formatting).

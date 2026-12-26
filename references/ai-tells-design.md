@@ -39,7 +39,7 @@ Each line: the tell, what to draw instead, the source.
 - **A heading that screams**: set hierarchy with a size step and an ink step the scale already has, not a jump off the scale. `v2 §9.B`.
 - **A training-data face as the display voice** (Fraunces, Playfair Display, Cormorant, Lora, Crimson, Newsreader, Syne, Space Grotesk, Space Mono, IBM Plex, DM Sans or Serif, Outfit, Plus Jakarta Sans, Instrument Sans, Inter set as display; Impact or Arial Black): it needs a stated reason, and "it feels literary" is not one. `imp new-work`, `imp craft-floor`, `imp detector overused-font`.
 - **An italic serif as the hero face**: the current generated "editorial" look; only for a register that is actually editorial. `imp detector italic-serif-display`.
-- **Monospace as a "technical" costume**: mono is for code, parameters, data and measurement, never running text or headings by default. `imp craft-floor`, `imp mode-read`.
+- **Monospace as a "technical" costume**: mono is for code, parameters, data and measurement, never running text or headings by default. A value the reader must match, type or copy inside a sentence is the exception (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/text-and-icons.md` → *A value the reader must match exactly stands out in its sentence*). `imp craft-floor`, `imp mode-read`.
 
 ## Layout
 
@@ -55,7 +55,7 @@ Each line: the tell, what to draw instead, the source.
 - **Step labels** (`Step 1`, `Phase 01`): the verb and its object is the label. `v2 §9.F`.
 - **A pulsing status dot**: a pulse only for data that is live and changing; otherwise a still, labelled indicator. `imp detector pulsing-dot`.
 - **A colored status dot on every row, nav item or badge**: a dot only for a real state, and rarely. `v2 §9.F` (separators and dots).
-- **Facts strung on one line with middle dots** (`Ends 3 Dec · 41 supporters`), or with `•`, `|`, `/` or a dash, sample text included: each fact in its own element, line or column, or one phrase in words (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/lists-and-rows.md` → *Each fact about an item gets its own place*). Stricter than `v2 §9.F` (separators and dots), which rations the dot.
+- **Facts strung on one line with middle dots** (`Ends 3 Dec · 41 supporters`), or with `•`, `|`, `/` or a dash, or a second fact in parentheses in a row or meta line, sample text included: each fact in its own element, line or column, or one phrase in words (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/lists-and-rows.md` → *Each fact about an item gets its own place*). Stricter than `v2 §9.F` (separators and dots), which rations the dot.
 - **A hairline above and below every row of a list**: one rule between rows, or none. `v2 §9.F` (lists and dividers).
 - **Emoji as UI**: a glyph from the repo's icon list. `v2 §3.D`.
 - **Hand-rolled icons and decorative SVGs**: a named glyph from the repo's list; a mark or illustration is a deliberate addition in the part map. `v2 §3.C`, `§4.8`, `§9.E`.

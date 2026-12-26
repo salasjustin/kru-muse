@@ -11,7 +11,7 @@ Templates for destructive flows and status copy, and recipes for plurals and loc
 | Irreversible, one item | Title: "Delete 'Q3 report'?" Body: "This permanently deletes the report and its 4 comments." Buttons: `Delete report`, `Cancel` |
 | Irreversible, many items | Title: "Delete 12 files?" Body: "You can't undo this." Buttons: `Delete 12 files`, `Cancel` |
 | Affects other people | Body names who: "The 8 members of Design lose access." |
-| Account, workspace or repository | Field label: "Type 'harbor-dental' to confirm". The button stays disabled until it matches |
+| Account, workspace or repository | Field label: "Type `harbor-dental` to confirm". The name is marked, never quoted, in the label and wherever else the dialog says it (`ui-patterns` → `reference/text-and-icons.md` → *A value the reader must match exactly stands out in its sentence*). The button stays disabled until it matches |
 
 An undo toast carries an action, so how long it stays on screen is `accessibility-review`'s.
 

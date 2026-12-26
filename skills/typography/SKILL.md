@@ -13,6 +13,7 @@ user-invocable: false
      - contrast is APCA and the design's: no measuring or ratio here; the focus colour in the 16px input recipe is the design's ring token.
      - `16px` inputs on iOS and tabular numerals in a column point at `modern-css` → `reference/defensive.md` and `ui-patterns` → `reference/lists-and-rows.md`; upstream's second recipe (a scaled input) is dropped.
      - the measure and line-height relations stay in `composition` → `reference/text.md`, which points here for the values; the scale's steps are `design-system`'s, and the scale here is the start where it has none.
+     - a monospace face for a value to match, type or copy inside a sentence is allowed beside the one UI family (Fewer fonts); the rule is `ui-patterns`'.
      - sibling `better-*` routes point at this team's owners or are dropped; `agents/openai.yaml` left out.
      - adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f, Apache-2.0), not upstream, so a re-sync keeps them: light text on dark
        (Line-height by role), the hand break (Wrap deliberately), caps only for short labels (Natural case), one family on a
@@ -38,7 +39,7 @@ Letter-spacing, pairing and scale ratios are heuristics. Report them only where 
 
 ## Fewer fonts, sizes and weights
 
-Rarely use more than three fonts; marketing pages can carry more than apps. Size and colour step carry hierarchy before weight does (`composition` → `reference/hierarchy.md`), so each extra size, ink or weight dilutes it. Pair for contrast. A serif headline over a sans body reads as deliberate, two near-identical sans-serifs read as a mistake. A working screen usually needs one UI family, and a display face never goes into labels, buttons or data, where its quirks cost legibility at small sizes.
+Rarely use more than three fonts; marketing pages can carry more than apps. Size and colour step carry hierarchy before weight does (`composition` → `reference/hierarchy.md`), so each extra size, ink or weight dilutes it. Pair for contrast. A serif headline over a sans body reads as deliberate, two near-identical sans-serifs read as a mistake. A working screen usually needs one UI family, plus a monospace face where a sentence holds a value to match, type or copy (`ui-patterns` → `reference/text-and-icons.md`, *A value the reader must match exactly stands out in its sentence*). A display face never goes into labels, buttons or data, where its quirks cost legibility at small sizes.
 
 Below `18px`, use weight `400` or heavier. Weights `100`–`300` belong at `28px` and up, checked against the background even there. `Display` and `Text` cuts, formats and fallback stacks are in [reference/choosing-fonts.md](reference/choosing-fonts.md).
 

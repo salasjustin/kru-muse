@@ -10,7 +10,7 @@ Four classes of text, four standards, and a real target almost always carries mo
 
 ## Do
 
-1. **Resolve the target** from the invoking task, by the table at `${CLAUDE_PLUGIN_ROOT}/skills/comment-fix/SKILL.md` → step 1 — the four-row one, and the bound under it that a *diff* target audits what the change wrote while a *path* target means whole files. That bound is what keeps four passes from becoming four sweeps. The task picks the target, and what it leaves out stays out. It can't lower a standard: inside the target, a fix a pass's own file calls required stays required even where the task calls it optional.
+1. **Resolve the target** from the invoking task, by the table at `${CLAUDE_PLUGIN_ROOT}/skills/comment-fix/SKILL.md` → step 1 — the four-row one, and the bound under it that a *diff* target audits what the change wrote while a *path* target means whole files. That bound is what keeps four passes from becoming four sweeps. A diff target also takes in what the change is the first to show or send (`prose-fix` step 1, *First use*). The task picks the target, and what it leaves out stays out. It can't lower a standard: inside the target, a fix a pass's own file calls required stays required even where the task calls it optional.
 
 2. **Classify every file the target resolved to.** A file firing more than one pass is the normal case, not an edge:
 
@@ -22,7 +22,7 @@ Four classes of text, four standards, and a real target almost always carries mo
    | `CLAUDE.md`, `AGENTS.md`, `.agents/rules/*.md`, `.claude/CLAUDE.md` | agent docs, always-loaded | `${CLAUDE_PLUGIN_ROOT}/skills/setup/SKILL.md` → *3. The bars, and the pass* |
    | `skills/*/SKILL.md` and the reference files beside them, `agents/*.md`, any doc a pointer names | agent docs, reached by a pointer | `${CLAUDE_PLUGIN_ROOT}/skills/writing-for-agents/SKILL.md` — plus `SKILL-MECHANICS.md` when the file is a skill, `REFUSALS.md` when the line is a gate's block message |
 
-   A `.ts`/`.tsx`/`.svelte`/`.go`/`.py` file fires **comments**, and also **rendered copy** when it holds a string a user reads. A marketing route's copy is `copy-editing`'s and stays out, as does everything each pass's own file excludes.
+   A `.ts`/`.tsx`/`.svelte`/`.go`/`.py` file fires **comments**, and also **rendered copy** when it holds a string a user reads. A file in the target only by *First use* fires rendered copy alone. A marketing route's copy is `copy-editing`'s and stays out, as does everything each pass's own file excludes.
 
 3. **Run pass by pass, not file by file.** Load one standard, run it over every file that fired it, then move to the next — each pass's classes are a lens, and two cut-lists read at once blur both. A pass no file fired is skipped, and step 6 says so.
 

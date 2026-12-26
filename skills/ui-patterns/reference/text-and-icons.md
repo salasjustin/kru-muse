@@ -124,6 +124,21 @@ Text only a screen reader gets, such as a live-region announcement or a visually
 **Why:** two maps of one concept diverge on the first entry either side adds or changes, and nothing fails while they do: both render. The divergence surfaces as one thing wearing two marks in a single view, at which point picking a winner per entry by hand fixes the symptom and leaves the second map to drift again. Deleting the second map is the only fix that holds.
 **Applies when:** the two maps carry the same concept in one medium. A deliberately different mark for a different audience or medium — an operator's dense table against a reader's page, an email that cannot render the set's SVG (*An icon is drawn from the icon set…*, above) — is one map with a variant, or a rendering of the same map, not a second map.
 
+## A value the reader must match exactly stands out in its sentence
+
+A case of `../SKILL.md` → *Different things look different*.
+
+**Trigger:** a sentence holding a value the reader has to match, type or copy character for character, such as a key's name, a code or the word a confirm asks for.
+**Pattern:** mark it as `<code>` in place of any quote marks, every time it appears: the design's monospace face, or the platform's (`ui-monospace, monospace`) where it has none, on a quiet tint with no border. A value the reader only reads stays plain, such as a name, an amount, a date or a count. So do an email address, a phone number and a web address, in a confirm too: their shape already sets them apart.
+**Default it corrects:** the value in the sentence's own style, or in quote marks that can end up typed. Or every name and number marked, so the one to copy is lost among them.
+**Why:** a value that reads as a word gets skipped, capitalised or swapped for something similar, and one wrong character fails or goes to the wrong place.
+**Shape:**
+```html
+<p>Paste the <code translate="no">live</code> key into the plugin.</p>
+<!-- code { font-family: var(--font-mono); background: var(--surface-quiet); overflow-wrap: anywhere } -->
+```
+**Applies when:** the value sits inside a sentence; one with its own row or line is already set apart. The tint has a value in each theme, and an email writes both as literal colours (`react-email` → *Every colour needs a `dark:` class beside it*). Where only plain text fits (a subject line, an `aria-label`, a notification, an `<option>`, an email's text version), the words around the value say what it is: `the key named live`. An email's text version is usually made from its HTML, so word that sentence the same way. A design system that settles inline code in writing wins.
+
 ## A figure the reader would not act on is not stated
 
 **Trigger:** a difference, saving, delta or percentage the code can compute because both numbers are on hand — a fee comparison between two methods, a price difference between two plans, time saved.

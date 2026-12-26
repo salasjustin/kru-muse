@@ -57,6 +57,8 @@ Five groups: `forms-and-mutations` · `lists-and-rows` · `text-and-icons` · `t
 
 A pattern fitting two groups goes in the one matching the **build target that summons it**, cross-referenced from the other — never duplicated. Two files stating one rule is the failure this corpus exists to prevent, and it's the failure that killed the seat-prompt version of these patterns.
 
+A rule every group needs is stated once in `SKILL.md`, and an entry that is a case of it says so under its heading.
+
 ## Framework spread
 
 Shapes are written framework-agnostically. An `aria-label` reads the same in React and Svelte; where a pattern genuinely differs by stack (validation modes, submission state, flash messages), name the behavior the stack has to produce and leave the API to the framework seat's own prompt. The builder knows its own stack; it needs the rule, not a port.

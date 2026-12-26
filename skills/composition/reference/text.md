@@ -22,7 +22,7 @@ Relations, except *Choosing type*, which is values craft. The exact numbers a re
 
 **Default it corrects:** a chain of facts on one line, joined by middle dots, any other separator or commas: `author · date · 4 min · category`.
 **Rule:** each fact is its own element, set apart by a gap, a line or a column: a byline is an author, a date and a reading time with space between them. Facts that truly make one phrase are written as one ("Opened 3 days ago by Mara"). The full rule, which also covers error messages, notices and help text, and what to search for: `ui-patterns` → `reference/lists-and-rows.md` → *Each fact about an item gets its own place*.
-**Check:** no meta line on the artboard, sample text included, joins facts with a character.
+**Check:** no meta line on the artboard, sample text included, joins facts with a character or puts a second fact in parentheses.
 
 ## Line-height tracks size and measure
 
