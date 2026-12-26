@@ -1,6 +1,8 @@
 <!-- *A flat section is strengthened by structure, not volume* is technique adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f) → `plugin/skills/impeccable/reference/bolder.md`, Apache-2.0. *Every text section on a page opens with a heading*, the twin-copy limit in *At most one primary action per view* and the hero-headline line in *A heading's size follows its job* are technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → `CHANGELOG.md`, `references/system.md`, `copy.md`, `sections.md`, `gate.md`, MIT © 2026 Leonxlnx. -->
 # Hierarchy
 
+The entries here yield to `composition/SKILL.md` → *A relation the repo's system sets in writing wins*.
+
 ## Hierarchy survives grayscale
 
 **Default it corrects:** colour doing the ranking — the primary is the blue one, the warning is the red one — so the screen has no order once colour is removed, or for a reader who can't tell the hues apart.

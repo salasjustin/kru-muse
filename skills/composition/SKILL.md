@@ -8,7 +8,7 @@ A token file says which gaps, inks and weights exist. It never says which gap go
 
 Two kinds of file, and the kind decides who loads it:
 
-- **Relations** hold on any token file, so they bind every screen, every seat that composes one, every turn.
+- **Relations** hold on any token file, so they bind every screen, every seat that composes one, every turn, except where the repo's system sets a layout or hierarchy relation in writing (below).
 - **Values** are craft for the **designer's** work — choosing a palette, a type set or a shadow when drafting mockups or a system-change preview. Where a settled system exists in the repo, its token file answers every value question in engineering and these files stay closed; a value it lacks is a **named gap**, never one picked from here.
 
 ## The index
@@ -23,6 +23,17 @@ Two kinds of file, and the kind decides who loads it:
 | choose type: faces, a scale, line-height, tracking | `reference/text.md` → *Choosing type*; the exact values are `typography`'s |
 | add finish to a plain but correct direction | `reference/directions.md` → *Finish* |
 
+## A relation the repo's system sets in writing wins
+
+The entries in `reference/layout.md` and `reference/hierarchy.md` are for relations nobody has set. Where the repo's design system sets one in writing (a gap, an indent, a group's edge, a width, a type size, which part leads), a screen that draws it as written passes: record the value and where it is written.
+
+- **Counts:** a rule for that part or that relation, in a shared component, a shared stylesheet, the ledger or a written note such as the repo's `## Design system` section.
+- **Doesn't count:** a value that only sits on the repo's scale; one screen's own CSS; room left over when a shared row stretches (`justify-content: space-between`) and nothing written says where its parts sit; a rule added by the work being checked.
+- **Only one side written:** where an entry compares two gaps and the system sets one, change the other. A part whose place the system sets, such as a switch at the right edge of its row, has no gap to compare.
+- **A written rule that breaks an entry** is reported once to the system's owner, with its source and the entry, not once per screen, so it can be fixed where it is set.
+
+The entries on what a person can reach, read or operate (source order, keyboard, a cue for hidden content, meaning without colour) hold whatever the system says.
+
 ## The pass
 
 Run it on every artboard before mockups publish to the PM (designer: `${CLAUDE_PLUGIN_ROOT}/references/designer-handoff.md`), and on any screen or section whose layout a UI builder touches before a build returns — a string fix, a token swap or a handler change skips it.
@@ -33,7 +44,7 @@ Run it on every artboard before mockups publish to the PM (designer: `${CLAUDE_P
 4. **Pick each step by its neighbours.** Guess a step, then try the one either side; two of the three usually look wrong at once. When an outer one wins, re-centre on it and compare again.
 5. **Check the draft against every entry in the files the index mapped.**
 
-**Done when** every node in the tree has a gap to its siblings larger than any gap inside it, no view has more than one distinct primary action, and every entry in the loaded files has been checked against the draft.
+**Done when** every node in the tree has a gap to its siblings larger than any gap inside it, or the gaps the repo's system sets in writing; table cells pass the column check in `layout.md`; no view has more than one distinct primary action; and every entry in the loaded files has been checked against the draft.
 
 ## Owned elsewhere
 

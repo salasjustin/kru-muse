@@ -5,11 +5,13 @@
 
 # Layout
 
+The entries here yield to `composition/SKILL.md` → *A relation the repo's system sets in writing wins*.
+
 ## The space around a group is larger than the space inside it
 
 **Default it corrects:** one gap for everything — a `gap` or `space-y` on a parent whose children are themselves groups, so the label sits as close to the previous field as to its own box, and the list reads as a flat run of equals.
 **Instances that recur:** a section heading equidistant from the section above and the content below (it belongs to what follows, so more space above than below); list items spaced at the text's own line-height, so a wrapped item reads as two; a meta row where the date sits as close to the next card's title as to its own; a button cluster the same distance from the field above as the buttons are from each other; card-internal padding equal to or larger than the gutter between cards. The compact form case is `ui-patterns` → `reference/forms-and-mutations.md`.
-**Check:** for each node, measure the smallest gap to a sibling and the largest gap inside it. Sibling gap ≤ internal gap is the defect, horizontal and vertical alike, and under twice it still reads as one run: 8px inside a group wants 16px or more between groups.
+**Check:** for each node, measure the smallest gap to a sibling and the largest gap inside it. Sibling gap ≤ internal gap is the defect, horizontal and vertical alike, and under twice it still reads as one run: 8px inside a group wants 16px or more between groups. Table cells are measured by their column (*A row's parts sit within a reading width*).
 
 ## Separate with space first, then a background step, then a border
 
@@ -28,6 +30,7 @@
 **Default it corrects:** a list row stretched to the frame, with its name at the left edge and its status, time or account pushed to the right edge, so a part sits closer to the next row's or column's item than to its own.
 **Rule:** a row's parts stay together inside a reading width set by their content, whatever the frame's width. A wide frame takes the extra room as a margin, a second column or a side panel, never as gaps inside the row. A grid of items keeps each item's parts nearer each other than the next item.
 **Check:** at the widest artboard, the largest gap inside each row is at most half the gap between rows, and every part sits nearer its own item than any other.
+**In a table**, cells in aligned columns under headings are measured by their column instead: the edges line up down the table, and no column is so much wider than its longest value or heading that a value floats alone. A short value in a column sized to a long one is fine, and a column of checkboxes or row actions needs no heading. A list with no headings keeps the rule above, even when its parts line up.
 
 ## Indent only for a nested level
 
