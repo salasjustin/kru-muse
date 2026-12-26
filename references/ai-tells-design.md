@@ -21,10 +21,10 @@ Each line: the tell, what to draw instead, the source.
 - **Glows and neon**: an inner border; a shadow only on what floats, tinted to the surface. `v2 §9.A`, `§4.4`.
 - **Gradient text** on a large heading: one solid color. `v2 §9.A`.
 - **A purple or blue gradient default, or an oversaturated accent**: neutral surfaces and one desaturated accent. `v2 §4.2` (max one accent, the Lila rule), `§9.A`.
-- **More than one accent, or an accent that changes between frames**: pick one and use it on every frame. `v2 §4.2` (color consistency lock).
+- **More than one accent, or an accent that changes between frames**: pick one and use it on every frame of one direction. `v2 §4.2` (color consistency lock).
 - **Pure black (`#000`)**: off-black. `v2 §9.A`.
 - **A card on everything**: a card only where elevation signals hierarchy; otherwise a divider or space. `v2 §4.4`.
-- **Mixed corner radii with no rule**: one radius scale on every frame. `v2 §4.4` (shape consistency lock).
+- **Mixed corner radii with no rule**: one radius scale on every frame of one direction. `v2 §4.4` (shape consistency lock).
 - **A cream or beige ground by reflex** for anything "warm, bookish or for children": choose the ground from the use scene, not the subject. `imp detector cream-palette`, `imp new-work`.
 - **Glass and backdrop blur as decoration**: blur only where real content passes beneath it, such as a sticky bar over a scroller. `imp craft-floor`.
 - **A mask faking an organic outline** (a many-point `polygon()` or curved `path()` clip standing in for a torn edge, blob or silhouette): an alpha matte or a cut-out image; `clip-path` is for real geometry. `imp craft-floor`, `imp detector organic-clip-path`.
@@ -96,4 +96,4 @@ Each line: the tell, what to draw instead, the source.
 
 ## Count before handoff
 
-Counted on every frame; a count the owning rule or the design system exempts in writing passes: 1 accent hue (a second only as `${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/color.md` allows); every radius from one stated scale or derived from it (`ui-polish` → *Outer radius equals inner radius plus padding*); 0 emoji in the interface's own chrome; 0 gradients without a brand reason or a legibility scrim (`${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/media.md`); 0 duplicate labels for one action; 0 controls that do nothing; a loading, empty and error state drawn for every data view. A failed count is a fix. `uizze` (step 4).
+Counted on every frame; a count the owning rule or the design system exempts in writing passes: 1 accent hue (a second only as `${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/color.md` allows); every radius from one stated scale or derived from it (`ui-polish` → *Outer radius equals inner radius plus padding*); 0 emoji in the interface's own chrome; 0 gradients without a brand reason or a legibility scrim (`${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/media.md`); 0 duplicate labels for one action; 0 controls that do nothing; a loading, empty and error state drawn for every data view. A failed count is a finding, fixed or reported as `${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 4 says. `uizze` (step 4).

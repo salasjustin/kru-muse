@@ -2,7 +2,7 @@
 
 The team's UI doctrine, read by the four UI component builders, `design-system`, `design-gallery`, and `lead`'s from-scratch path. Read when any UI build starts: from scratch at *Bootstrap*, an existing repo at *Steady state*.
 
-**Design is made outside this team.** A designer (standalone bot or human) uses the plugin's design skills (the bundled Claude Code `design` skill (designer loads), `composition`, `landing-page`, and the rest — `${CLAUDE_PLUGIN_ROOT}/references/designer-handoff.md`). The **owner approves** mockups and build spec; the **PM** attaches that approved package to engineering (`references/design-spec.md`). Engineering never runs a mockup or canvas step.
+**Design is made outside this team.** A designer (standalone bot or human) uses the plugin's design skills (the bundled Claude Code `design` skill (designer loads), `composition`, `landing-page`, and the rest — `${CLAUDE_PLUGIN_ROOT}/references/designer-handoff.md`). The **PM (or owner) approves** mockups and build spec; the **PM** attaches that approved package to engineering (`references/design-spec.md`). Engineering never runs a mockup or canvas step.
 
 **The approved spec is authoritative.** Every value it settled ships as authored. The repo's token file is where values live in code, transcribed from the build spec.
 
@@ -14,7 +14,7 @@ The team's UI doctrine, read by the four UI component builders, `design-system`,
 
 | | owns |
 | --- | --- |
-| **Designer** (outside engineering) | mockups, build spec (flows, IA, copy, brand paths, imagery), owner approval before PM handoff |
+| **Designer** (outside engineering) | mockups, build spec (flows, IA, copy, brand paths, imagery), handed to the PM for approval |
 | **PM** | attaches the approved design spec to the brief; product calls on gaps |
 | `conversion-copywriter` | marketing argument and SECTION deck — often **before** the designer draws |
 | the UI builder | token file, **conformance gate**, components — built to the spec |
@@ -43,7 +43,7 @@ A **named gap** — the spec lacks a value the slice needs — goes to the **PM*
 
 ## System change — the trip that moves the token file
 
-Most trips round the loop compose a screen out of parts that already exist and settle no new value. A **system change** is the other kind: the token file itself moves. Two things start one — a builder's **named gap**, blocked and reported (*The conformance gate*, below), or a deliberate improvement the owner approves through an **updated design spec** from the designer. Both run the same steps; what differs is what the landing step lands and what closes it.
+Most trips round the loop compose a screen out of parts that already exist and settle no new value. A **system change** is the other kind: the token file itself moves. Two things start one — a builder's **named gap**, blocked and reported (*The conformance gate*, below), or a deliberate improvement the PM (or owner) approves through an **updated design spec** from the designer. Both run the same steps; what differs is what the landing step lands and what closes it.
 
 - **The token edit is its own slice, and it lands first.** A value that is retuned, renamed or retired reaches every consumer in the tree, so it goes in ahead of the components that consume it rather than riding along inside one of them. Where the repo generates its token file from `design-system.ts`, the edit is to `design-system.ts` and the emitted CSS rides along in the same commit — never the reverse.
 - **A change to a ladder's *shape* is a different animal from a change to a value in it.** Adding a step, splitting a ladder, or restating what a step is for changes what every future value choice resolves against, so it runs `skills/design-system/SKILL.md` (scope in the invoking task: audit) first and lands as its own slice ahead of any value edit.

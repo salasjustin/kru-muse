@@ -18,7 +18,7 @@ The contract is **data-agnostic components**: everything crosses as serializable
 
 ## Conformance is prevented, not detected
 
-Design intent is settled **upstream** when the owner approves the designer's mockups; engineering's job is to match the **approved spec**, not to re-decide the look. Don't try to catch token drift at the end — make it unavailable at the start. Two halves, both yours to enforce on the handoff:
+Design intent is settled **upstream** when the PM (or owner) approves the designer's mockups; engineering's job is to match the **approved spec**, not to re-decide the look. Don't try to catch token drift at the end — make it unavailable at the start. Two halves, both yours to enforce on the handoff:
 
 - **The approved design spec and the token file are authoritative and closed.** Mockups + build spec come from the PM (`references/design-spec.md`). The token file is the *only* source of values in code. A builder writes **no literal value** that isn't in it. If the spec or system doesn't cover what the slice needs, it comes back as a **named gap** to the **PM** with the token name it would need. No seat extends the design system without an updated approved spec from the designer.
 - **The handoff names the closed set and the spec.** Point at the token file and the approved mockups/build spec — never paraphrase values. Name components, variants, states, and breakpoint behavior from the build spec. **An unnamed value is a named gap; states the spec names must be built and named in the return.**

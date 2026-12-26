@@ -10,12 +10,12 @@ For the **designer** (standalone bot or human) using kru's design skills — the
 
 When the design is ready for build, hand the PM a single package they can attach to an engineering brief (`${CLAUDE_PLUGIN_ROOT}/references/design-spec.md`):
 
-1. **Approved mockups** — on a doop canvas, the canvas link, or a frame link for one screen; the reviewer opens and comments on the canvas itself, so the frames are not exported or attached as images. Off a canvas, a link or export path. Either way at the viewports engineering will check (**1440** and **375** minimum).
+1. **Mockups** — on a doop canvas, the canvas link, or a frame link for one screen; the reviewer opens and comments on the canvas itself, so the frames are not exported or attached as images. Off a canvas, a link or export path. Either way at the viewports engineering will check (**1440** and **375** minimum).
 2. **Build spec** — everything a builder needs without guessing: **flows and IA** (screen inventory, journeys, conventions corpus / `design/conventions.md` when the repo uses it), tokens (or explicit mapping into the repo's token file), components and variants, states per screen, **the decisions no frame shows** (`${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md` → *What and why, before anything*), each with the why-list line it serves and the frames it belongs to, motion notes, final in-product copy on the design, breakpoints, and **asset paths** (marks, icons, imagery, video or generative art exports).
-3. **Part map** (`${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md`, step 3) — the why list first, then each drawn element tied to the why-list line it serves and its ledger row or class, each icon to a glyph on the repo's list, additions listed with reasons; then the **reflect-design list** (`${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md`) of what the designer's own look-back fixed, then the **data range**: one line per record shape, naming the frame that shows it, or the build-spec line that carries it where the spec marks it no mockup.
-4. **Approval line** — state that the PM (or owner) signed off; engineering treats the spec as authoritative.
+3. **Part map** (`${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md`, step 3) — the why list first, then each element drawn on the picked screens tied to the why-list line it serves and its ledger row or class, each icon to a glyph on the repo's list, additions listed with reasons; then the **reflect-design list** (`${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 6) of what the designer's own look-back measured, fixed and left open, opening with the pass line that says whether it covered every frame, then the **data range**: one line per record shape, naming the frame that shows it, or the build-spec line that carries it where the spec marks it no mockup.
+4. **Approval line** — left for the PM to add once the PM (or owner) signs off; from then on engineering treats the spec as authoritative.
 
-Working files (artboards, `canvas.json`, images) stay **local and uncommitted** beside `.design-work/` in the repo or in the designer's store — they are inputs to the mockups, not something the lead serves or commits. Only the approved mockups (on a canvas, its link) and the build spec cross to the PM.
+Working files (artboards, `canvas.json`, images) stay **local and uncommitted** beside `.design-work/` in the repo or in the designer's store — they are inputs to the mockups, not something the lead serves or commits. Only the package above and the rest of the final message (`${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md`, step 5) cross to the PM.
 
 ## Match the existing app
 
@@ -52,7 +52,7 @@ A single layout, refined, is never compared with anything, so its first weakness
 
 Invoke the bundled Claude Code `design` skill (designer loads) for artboards and publish:
 
-- **Directions at bootstrap, screen mockups after** — 2–4 genuinely different directions when the look is unsettled; draw in the system's values once a system exists. Directions compare the look; *Compare layouts before finishing one* compares how one screen is laid out, in the system's values.
+- **Directions at bootstrap, screen mockups after** — 2–4 genuinely different directions when the look is unsettled; draw in the system's values once a system exists. Directions compare the look; *Compare layouts before finishing one* compares how one screen is laid out, in the system's values. Once one is picked or recommended, the others go on the `Directions` page as well.
 - The **screen inventory** drives the artboard list — every screen and state gets a frame at the viewports the brief names, except states the build spec marks no mockup.
 - Marketing pages: draw around the **SECTION deck** from engineering's `conversion-copywriter` (via the PM) at real length, not placeholder copy.
 - **Research and IA:** load `user-research` / `research-synthesis` when the brief needs discovery; `ux-principles` for flow critique; `ux-copy` for microcopy that ships on product screens.
@@ -75,13 +75,13 @@ Where the repo names a library, the workflow above runs with these changes; the 
 A run briefed to revise from a doop canvas's comments leaves `resolve_comment` to the PM, who checks the round on the server.
 
 - Read every comment on the canvas with `get_comments`, open and resolved. A resolved comment is a standing rule for this canvas.
-- Apply each comment's intent to every frame where the same part or pattern appears: both widths, every tab and state, and shared parts such as headers, tabs, cards and borders. The frame the pin sits on is only where it was noticed.
+- Apply each comment's intent to every frame where the same part or pattern appears: both widths, every tab and state, and shared parts such as headers, tabs, cards and borders. The frame the pin sits on is only where it was noticed. A layout or direction that wasn't picked stays as drawn unless the comment is on it.
 - A comment that changes what a screen shows (a layout, an element, a state, a change of meaning) is drawn in this round, never left as a note for the build: a design that exists only in the build was never designed or reviewed as one. A comment that is no design change (a bug, a build question) is answered in the `comments` list.
 - The final message gets a `comments` list: one line per comment, with the frames it changed, or why it applies to only one.
 
 ## Questions and approval
 
-You talk to the **PM**, not the engineering lead. Decide what you can answer yourself, and say the choice in the spec. Only a question the PM alone can answer (a direction pick between real options, a copy gap nobody has the facts for) goes to the PM in your return; the PM approves before the spec ships to engineering.
+You talk to the **PM**, not the engineering lead. Decide what you can answer yourself, and say the choice in the spec. Only a question the PM alone can answer (a direction pick between real options, a copy gap nobody has the facts for), or a finding the look-back sends to the open questions (`${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md`), goes in your return's open questions; the PM approves before the spec ships to engineering.
 
 ## Sync lane (optional)
 
