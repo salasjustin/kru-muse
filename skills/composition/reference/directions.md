@@ -56,6 +56,6 @@ Asked which, answer from how often the piece is seen and the product's personali
 For a direction that is correct but plain. Each lever is optional; pick one or two, never all.
 
 - **Supercharge a default** — bullets become icons (a check, an arrow, or one specific to the content), a testimonial's quote mark is promoted into a large coloured element, a link gets a custom thick or offset underline, checkboxes and radios take the brand colour when selected.
-- **An accent border** — a colour strip across a card's top, beside an alert, under an active nav item or a headline, or across the top of the whole layout.
+- **An accent border** — a colour strip under an active nav item or a headline, or across the top of the whole layout. Cards and alerts keep an even edge (`ui-patterns` → `reference/lists-and-rows.md` → *A box is a plain panel*).
 - **A decorated background** — a panel or section in a different flat colour; a low-contrast repeating pattern, full-bleed or along one edge; a single shape or illustration placed deliberately. Whatever sits behind text stays low-contrast.
 - **Rethink a component's form** — a dropdown with sections, columns, icons and supporting text; a table whose non-sortable columns merge into one cell with its own hierarchy, images and colour; a critical radio set drawn as selectable cards.

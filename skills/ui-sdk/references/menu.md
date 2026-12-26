@@ -59,7 +59,7 @@ export function ProjectActions({ project, onRename, onArchive }: { project: Proj
 
 ## Style
 
-Style `data-highlighted`, `data-disabled`, and `data-checked` on checkbox and radio items. Style `MenuSeparator` as space between the sections, with no line: `@ui-sdk/core/web.css` draws a 1px one, so override it (`ui-patterns` → `reference/lists-and-rows.md` → *A rule between neighbours needs a reason spacing can't give*). A link item is your `a`, so reset the page's link color and underline there. Set `max-height: var(--available-height)` with `overflow-y: auto` on a long menu.
+Style `data-highlighted`, `data-disabled`, and `data-checked` on checkbox and radio items. Style `MenuSeparator` as space between the sections, with no line: `@ui-sdk/core/web.css` draws a 1px-high `background` with 4px above and below, so set `background: none` and a wider `margin-block` (`ui-patterns` → `reference/lists-and-rows.md` → *A rule between neighbours needs a reason spacing can't give*). A link item is your `a`, so reset the page's link color and underline there. Set `max-height: var(--available-height)` with `overflow-y: auto` on a long menu.
 
 ## Check
 
