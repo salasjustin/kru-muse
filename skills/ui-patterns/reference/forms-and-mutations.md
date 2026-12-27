@@ -20,7 +20,7 @@ Every entry here is the behavior the stack has to produce; the API that produces
 **Pattern:** on failure, move focus to the first control the pass marked invalid — the control on screen for that decision, so where a tray of shortcuts gave way to a free-entry box, the box.
 **Default it corrects:** re-rendering the form with its errors painted in and leaving focus where it was — on the submit button, or reset to the top of the document by the round trip — or moving it to the hidden control behind the one the operator can see.
 **Why:** the first invalid field is often several screens above the button that was just pressed, so from where the user is standing the page looks unchanged and the submit looks broken. One focus move does three jobs at once: it scrolls the field into view, it announces the error to a screen reader, and it puts the caret in the control that has to be edited. A summary at the top of the form supplements this; it doesn't replace it, because a summary still leaves the user to find the field.
-**Applies when:** every validated form. On a server round trip the error map comes back with the render, and the focus move is the component's to make.
+**Applies when:** every validated form, unless the first error is reported at the button (*An error sits closer to what caused it than to anything else*, below), where focus stays. On a server round trip the error map comes back with the render, and the focus move is the component's to make.
 
 ## A screen whose job is one input focuses it on desktop only
 
@@ -42,7 +42,7 @@ Every entry here is the behavior the stack has to produce; the API that produces
 
 **Trigger:** a submit button, a per-row Save, a toggle that writes, a load-more button, an inline action — anything the user presses that then succeeds or fails, including one that only adds rows to the page.
 **Pattern:** the control carries its own state in place — `Save` → `Saving…` → `Saved` — and settles back after the moment passes. A failure is reported the same way: in the control's own spot and at its size, in a few quiet words (`You're offline`). After a short pause the spot turns back into the control, now labelled `Try again`.
-**Default it corrects:** firing a toast for something the user is already looking at, so the confirmation appears in a corner while their eye is on the button they just pressed — and holding the press back with `disabled`, which drops focus off the button the operator is standing on. For a failure: a banner, an alert icon or a second line under the control, so one failed press draws a panel larger than the control.
+**Default it corrects:** firing a toast for something the user is already looking at, so the confirmation appears in a corner while their eye is on the button they just pressed — and holding the press back with `disabled`, which drops focus off the button the operator is standing on. For a failure that the same press may fix and whose words fit the control: a banner, an alert icon or a second line, so one failed press draws a panel larger than the control.
 **Why:** the eye is already on the control; feedback anywhere else is a second thing to find, and a corner toast is the one region reliably tuned out. Reporting at the origin also makes the outcome unambiguous when several rows each have their own Save.
 **Shape:**
 ```html
@@ -61,8 +61,8 @@ Swapping the text changes the button's width, which pulls a neighbour such as Ca
   <span class="off">Try again</span>
 </button>
 ```
-`visibility: hidden` takes the inactive labels out of the accessible name, so only the current one is read. Let the label wrap only in a button with a row to itself. A failure message longer than the label goes beside the button, not inside it.
-**Applies when:** the outcome lands on the screen the control is on. Cross-screen outcomes are the next entry. A failure that needs the person to do something else (fix a field, sign in again) still renders as an error at the control's field, not only in the button's label; the in-place failure above is for a retry of the same press that the person has a reason to make, such as after going offline. A failure the person didn't cause and can't fix, such as a page of results that fails because pagination is broken, gets no UI: the control goes away, what already loaded stays, and the failure goes to the repo's error reporting. Neither this failure nor the in-place retry gets a mockup: the build spec carries a build note that hides the control for the first, and lists the control's state for the second. Where the repo's design system settles error appearance in writing, it wins on looks; this entry decides placement and behavior.
+`visibility: hidden` takes the inactive labels out of the accessible name, so only the current one is read. Let the label wrap only in a button with a row to itself. A failure message too long for the control's spot goes on a line of its own against the button (*An error sits closer to what caused it than to anything else*, below).
+**Applies when:** the outcome lands on the screen the control is on. Cross-screen outcomes are the next entry. A failure that needs the person to do something else (fix a field, sign in again) goes where *An error sits closer to what caused it than to anything else* (below) puts it, not in the button's label; the in-place failure above is for a retry of the same press that the person has a reason to make, such as after going offline. A failure the person didn't cause and can't fix, such as a page of results that fails because pagination is broken, gets no UI: the control goes away, what already loaded stays, and the failure goes to the repo's error reporting. Neither this failure nor the in-place retry gets a mockup: the build spec carries a build note that hides the control for the first, and lists the control's state for the second. Where the repo's design system settles error appearance in writing, it wins on looks; this entry decides behavior, and the one on where an error sits decides placement.
 
 ## A toast is for an outcome that lands on a different screen
 
@@ -71,7 +71,7 @@ Swapping the text changes the button's width, which pulls a neighbour such as Ca
 **Default it corrects:** a persistent banner on the destination that stays until dismissed, or the message stuffed into a query parameter so the URL carries it — and a `role="status"` region that mounts on the destination already holding the message.
 **Why:** on the destination there is no originating control left to report at, so a toast is the only thing that ties the message to the action. It has to be one-shot because the message describes a moment: a query param survives a refresh, a bookmark, a share and a back-navigation, and reappears long after the thing it described is gone. A banner has the same problem in a shape that also takes layout space. A live region announces what changes inside it after it mounts; one that arrives with the text already in it is announced by nobody, and the scroll reset the navigation performs is not a focus move.
 **Shape:** set the flash server-side on the redirect, read and clear it on the next render — a cookie cleared on read, or the framework's session flash. Render the status region on every screen, empty, and write the flash into it — or move focus to the outcome itself.
-**Applies when:** the outcome genuinely lands elsewhere. Same-screen is the previous entry. Errors that block the operation are neither — they belong at the field or control that produced them, where the user can act on them.
+**Applies when:** the outcome genuinely lands elsewhere. Same-screen is the previous entry. An error that blocks the operation is neither: it goes where *An error sits closer to what caused it than to anything else* (below) puts it.
 
 ## A live region stays rendered while it is empty
 
@@ -203,7 +203,7 @@ Swapping the text changes the button's width, which pulls a neighbour such as Ca
 ## An error message on a form takes no icon
 
 **Trigger:** any message saying that something the person entered, chose or attached was refused — under a field, on a group of checkboxes or radios, on a whole block, at the button that was pressed, on a refused upload, or in a summary of those errors.
-**Pattern:** the words alone, in the error colour, in the place its own entry gives it. No icon, glyph or badge beside them, above them or in a corner of their box.
+**Pattern:** the words alone, in the error colour, where *An error sits closer to what caused it than to anything else* (below) puts them. No icon, glyph or badge beside them, above them or in a corner of their box.
 **Default it corrects:** a circle-alert or a warning triangle in front of the message, drawn by reflex or carried in by an alert component, most often on a group's or a block's error because it looks bigger than a field's.
 **Why:** the words say it is an error and what to do, and the colour and the place already mark it, so an icon says it once more. A colour-blind reader has the words, so nothing rests on colour alone.
 **Applies when:** the message refuses what the person put in, whatever its shape on the form: `choose at least one day` in a tinted box is still this message. A form already in the repo that draws an icon is no reason to add another. Toasts keep their icons, and so do banners, notices and warnings that refuse nothing the person put in (a card about to expire, an accepted email that looks mistyped). So do marks that aren't the message's own: a file's remove button or type icon, the tick or cross on each rule of a requirement checklist. A refused file's line is this message, not a status, so it takes no glyph. A press that failed for a reason of its own, such as going offline, follows *The control that caused the mutation reports its outcome*, which draws none either. An icon in an approved mockup is built as drawn and reported to the designer. A design system that settles error marks in writing wins; a component that only draws one hasn't settled it, so leave the icon out where you use it.
@@ -224,13 +224,18 @@ Swapping the text changes the button's width, which pulls a neighbour such as Ca
 **Why:** one strip with two occupants swaps hint for error and shifts the layout. The hint is tied to the control with `aria-describedby` (entry above).
 **Applies when:** the field has a hint. A field with none is label, control, error.
 
-## A field's error sits in that field's column, also when a button shares its row
+## An error sits closer to what caused it than to anything else
 
-**Trigger:** an input with an action on the same row — *Add*, *Save* and *Cancel*, a search box and its button.
-**Pattern:** the input and its error form one column, the error under the input and aligned with its start edge; the button sits beside that column.
-**Default it corrects:** the error rendered under the whole row, so a right-aligned error line lands under the button and reads as the button's.
-**Why:** an error is read against the box directly above it. Under the row, it sits closer to the action than to the field, and the operator looks for the fault in the wrong place.
-**Applies when:** the design system doesn't settle error placement in writing.
+**Trigger:** any error on a screen: an invalid field, a refused group, a press that failed or was refused, on a page or in a dialog.
+**Pattern:** the gap from the error to its cause is smaller than its gap to any other text or control. The cause is the field or group the person has to fix, or else the button they pressed:
+- **A field, or a group refused as one:** under it, from its start edge, in its own column even when a button shares the row. Where a group is so tall that the line would be off screen after the press, the button counts as the cause: the group is still marked, and the line goes at the button and names the group. When that is the first error, focus stays on the button.
+- **A press that failed, or was refused with no field to mark** (*add at least one recipient*, an email and password that don't match): in the button's own spot when the same press is worth trying again, as after going offline, and the words fit (*The control that caused the mutation reports its outcome*, above). Otherwise it goes on a line of its own against the pressed button, lined up with the button's outer edge (the one away from its neighbour), and stays until the next press, or until the person has done what it asks; the button points at it with `aria-describedby`. The line goes under the button. On a sheet, on a bar fixed to the bottom of the screen, or in a dialog whose text scrolls, it goes above the button instead, outside the part that scrolls. The pressed button keeps its place and width, so a dialog centred in the window holds its top edge still as it grows. A line wider than its button may run on past the other button in the row. That is the one tie allowed: as near to the other button as to its own, never nearer. When the button shares its row with a field, the line keeps to the button's width. A button too narrow for that, such as an icon button, counts as one cause with its field: the line goes under both and ends at the button's outer edge.
+- **Neither is on the screen**, because the menu that held the button closed after the press, or nobody pressed anything, as when a panel fails to load: the row, panel or thing the error is about counts as the cause, and the error goes on it.
+
+After a press, the first error on the screen and its cause are both in view, on a phone with the keyboard open too.
+**Default it corrects:** a failed press reported as the last line of a dialog's text, nearer the details than the button. A field's error under the whole row, nearer the button. A refusal filed under a field name the form doesn't have, so it shows nowhere, or where focus never goes.
+**Why:** an error is read as being about whatever it is nearest to. Anywhere else, the person looks for the fault in the wrong place, or takes the press for one that did nothing.
+**Applies when:** the error lands on the screen the person is already on; an outcome that lands on another one is a toast (above). A summary at the top of a long form is a second aid, and each error still sits at its cause. A design system may settle an error's look and which side of its cause it takes. No design system, mockup or neighbouring screen moves it nearer to something else: build it at its cause and name the difference in your return.
 
 ## A choice of real options is a select whose options carry their own mark
 
@@ -259,18 +264,18 @@ Swapping the text changes the button's width, which pulls a neighbour such as Ca
 ## Two actions are two buttons, and the done one goes
 
 **Trigger:** a step that ends in one of two outcomes — Mark paid or Skip payment — drawn as tabs or a segmented control.
-**Pattern:** show both as buttons side by side, ranked as the entry below says: here Mark paid is the primary and Skip payment the secondary. Once one has been done, the button that no longer applies is removed.
+**Pattern:** show both as buttons, ranked and laid out as the entry below says: here Mark paid is the primary and Skip payment the secondary. Once one has been done, the button that no longer applies is removed.
 **Default it corrects:** tabs that switch a panel, then a third press to confirm the choice made there.
 **Why:** a tab says "view", a button says "act", and the person came to act.
 **Applies when:** each side is an act. Tabs that show views of one thing are `lists-and-rows.md`.
 
 ## A panel holds one primary press, its secondary beside it
 
-**Trigger:** a panel, form, stage or dialog with more than one button.
-**Pattern:** one primary per panel, with the secondary beside it. The primary is the answer the panel is there to get; in a confirm, that is the act the person just asked for, destructive or not. The primary comes last in the code, so it ends the row: on the right, or on the left in a right-to-left language. Enter in a field presses a form's first submit button, so make sure Enter still presses the primary. Two buttons with visible labels that fill their row split it about one third to two thirds, the primary wider; buttons sized to their labels keep those widths. Side by side, labels stay on one line: in a split row a long label may shift the split, as long as the primary stays the wider. When the labels no longer fit that way, or a label-sized pair outgrows its row, the buttons stack full width in the same order, the primary last. A primary drawn as disabled keeps its place, its width and a dimmed fill, so it never passes for the secondary. The primary's name follows `ux-copy`'s errand-button rule.
+**Trigger:** a panel, form, stage, banner or dialog with more than one button.
+**Pattern:** one primary per panel, with the secondary beside it. The primary is the answer the panel is there to get; in a confirm, that is the act the person just asked for, destructive or not. The primary comes last in the code, so it ends the row: on the right, or on the left in a right-to-left language. Enter in a field presses a form's first submit button, so make sure Enter still presses the primary. When two buttons with visible labels fill their row, they split it about one third to two thirds, the primary wider; buttons sized to their labels keep those widths. Side by side, labels stay on one line: in a split row a long label may shift the split, as long as the primary stays the wider. When the labels no longer fit that way, or a label-sized pair outgrows its row, the buttons stack full width in the same order, the primary last. A primary drawn as disabled keeps its place, its width and a dimmed fill, so it never passes for the secondary. The primary's name follows `ux-copy`'s errand-button rule.
 **Default it corrects:** the wanted answer and the way past it drawn as two equal buttons, or a primary labelled with the state it leads to.
 **Why:** the person is finishing one errand; one obvious press answers "what now". Equal widths say both answers weigh the same, whatever their colours.
-**Applies when:** the buttons answer one question and one answer is wanted. Where the product wants neither answer more, as in approving or rejecting a claim, both take equal widths and the same secondary style. So do the answers to a choice the person must make unsteered, such as accepting or refusing cookies. An offer the product hopes they take, such as turning on notifications, still has a primary. A panel with two independent tasks is two panels. A design system that settles button rank, width, side or stacking order in writing wins; a component that only ships another order or equal columns hasn't settled it, and neighbours that draw them are no reason to repeat them.
+**Applies when:** the buttons answer one question and one answer is wanted. Where the product wants neither answer more, as in approving or rejecting a claim, both take equal widths and the same secondary style. So do the answers to a choice the person must make unsteered, such as accepting or refusing cookies. Enter in a field presses neither of such a pair: a hidden, disabled submit button placed first in the form stops it. An offer the product hopes they take, such as turning on notifications, still has a primary. A panel with two independent tasks is two panels. A design system that settles button rank, width, side or stacking order in writing wins; a component that only ships another order or equal columns hasn't settled it, and neighbours that draw them are no reason to repeat them.
 
 ## A sticky action bar on a phone never doubles or covers what it repeats
 
@@ -299,7 +304,7 @@ Swapping the text changes the button's width, which pulls a neighbour such as Ca
 ## A refused group is marked once, on the group
 
 **Trigger:** validation refusing a set of controls that fail together — a date range, an address, a mode and its box.
-**Pattern:** mark the group's outermost box invalid and place the predicate once beneath it, with no icon (*An error message on a form takes no icon*, above); the controls inside stay unmarked.
+**Pattern:** mark the group's outermost box invalid and place the predicate once beneath it, or at the button when the group is too tall (*An error sits closer to what caused it than to anything else*, above), with no icon (*An error message on a form takes no icon*, above); the controls inside stay unmarked.
 **Default it corrects:** painting every control in the group invalid and repeating the message under each.
 **Why:** the refusal is one decision about one thing; several marks say several things went wrong and send the operator fixing each. One mark on the box that bounds the decision matches what the check tested, and one `aria-describedby` on the group carries the predicate once.
 **Applies when:** the check tests the controls together. A control that fails on its own is marked on its own.
@@ -349,14 +354,6 @@ Swapping the text changes the button's width, which pulls a neighbour such as Ca
 **Default it corrects:** returning the bare promise, with dismissal left to the dialog's own buttons.
 **Why:** the promise and its dialog live in the host, not in the caller's tree, so an owner that goes away mid-prompt — a route change, a closed drawer — leaves a dialog nothing can close over a promise nothing will settle. The operator is left holding a prompt whose subject no longer exists.
 **Applies when:** the host outlives its callers, which is the point of an imperative API. A dialog rendered inside the component that owns it unmounts with it and needs no disposer.
-
-## An error no control carries is drawn at the control that was pressed
-
-**Trigger:** a form-level or array-level refusal — *add at least one recipient*, *these dates overlap* — keyed to a name no input on the form has.
-**Pattern:** render it at the button that submitted, with no icon (*An error message on a form takes no icon*, above), and point that button at it with `aria-describedby`.
-**Default it corrects:** rendering it in the field-message slot for its key, where the framework's error map files it — a message that mounts against nothing, or mounts somewhere no focus move will ever reach.
-**Why:** submit-time focus walks the form's own controls to find the first refused one, so a key matching no control is skipped: the press validates, refuses, moves nothing and scrolls nothing, and reads as a button that did nothing. The pressed control is the one element the operator is certainly standing on.
-**Applies when:** the key names no control. A key that does name one is marked at that field — or once on its group, above.
 
 ## In a compact field stack, fields separate more than a label from its box
 

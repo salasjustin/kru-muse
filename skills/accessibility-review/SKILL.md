@@ -12,7 +12,8 @@ disable-model-invocation: true
        target removed; the audit names 1.4.3, 1.4.11 and 2.4.13 unassessed. 2.4.7, 2.4.11 and forced-colors stay assessed.
      - hit areas: 2.5.8 is the AA finding, 44×44 a recommendation; an icon button is the bare glyph and its hit area
        is an invisible overlay (a pseudo-element), so upstream's "44px box" alternative is dropped.
-     - forms: `reference/forms.md` points at `ui-patterns` → `reference/forms-and-mutations.md` for every rule that entry owns,
+     - forms: *Errors that announce* keeps focus on the button when the first error is reported there; `reference/forms.md`
+       points at `ui-patterns` → `reference/forms-and-mutations.md` for every rule that entry owns,
        and keeps the `autocomplete` and `inputmode` tables, never blocking paste, `novalidate` and labels.
      - announcements: a change the screen shows without text is announced in visually hidden text, never an added visible line (`reference/screen-readers.md`).
      - sibling routes: upstream's `better-*` skills are pointed at this team's owners (`ux-copy`, `composition`,
@@ -84,7 +85,7 @@ Give fields about the user a valid `autocomplete` token. Add a descriptive `name
 
 ## Errors that announce
 
-Mark failing fields `aria-invalid="true"`, point `aria-describedby` at the inline error text and focus the first invalid field. When submit validates, how an error is placed, and what a pending submit does are `ui-patterns` rules, pointed to from [reference/forms.md](reference/forms.md).
+Mark failing fields `aria-invalid="true"`, point `aria-describedby` at the inline error text and focus the first invalid field, unless the first error is reported at the button. When submit validates, how an error is placed, and what a pending submit does are `ui-patterns` rules, pointed to from [reference/forms.md](reference/forms.md).
 
 ## Accessible names everywhere
 

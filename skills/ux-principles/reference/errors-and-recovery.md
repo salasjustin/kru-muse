@@ -41,7 +41,7 @@ Prevention, recovery, undo. This is the most directly greppable group in the cor
   - a single top-of-form error banner/alert with no matching error state (`aria-invalid`, error styling) on the individual field it refers to
   - a validation-error object keyed by field name that's rendered only as one joined string, never mapped back onto each field's own error slot
   - an error summary with no anchor (`href="#field-id"`) into the field it names
-**Fix:** render each field's own error inline beside or below it, and mark the control `aria-invalid`; keep a top summary only as a second, optional aid.
+**Fix:** render each field's own error inline below it, and mark the control `aria-invalid`; keep a top summary only as a second, optional aid.
 **Applies when:** a summary at the top is additionally useful for long forms and screen-reader users navigating by heading — its *presence* isn't the defect, being the *only* signal is.
 **Detect:** STATIC
 **Source:** *10 Usability Heuristics* (help users recognize, diagnose, and recover from errors) · https://www.nngroup.com/articles/error-message-guidelines/ (2023)

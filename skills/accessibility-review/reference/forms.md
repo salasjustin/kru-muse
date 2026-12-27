@@ -22,7 +22,7 @@ Clicking "Send me updates" toggles the checkbox, with no dead zone between them.
 
 ## Error messaging
 
-When validation runs, where focus goes, and where the error sits are `ui-patterns` rules: `skills/ui-patterns/reference/forms-and-mutations.md` → *A form's first validation pass is its submit; the correction pass is on change*, *A failed submit moves focus to the first invalid field*, *A field reads label, hint, control, error* and *A field's error is the predicate its label completes*. The ARIA wiring this audit checks:
+When validation runs, where focus goes, and where the error sits are `ui-patterns` rules: `skills/ui-patterns/reference/forms-and-mutations.md` → *A form's first validation pass is its submit; the correction pass is on change*, *A failed submit moves focus to the first invalid field*, *A field reads label, hint, control, error*, *An error sits closer to what caused it than to anything else* and *A field's error is the predicate its label completes*. The ARIA wiring this audit checks:
 
 ```html
 <label for="email">Email</label>
@@ -77,5 +77,5 @@ Never block paste (no `onPaste` that prevents default, no `autocomplete="off"` o
 ## Submit behavior
 
 - Keep submit enabled until the request starts. A pending control is held with `aria-disabled`, never native `disabled`, and its label stays beside the spinner: `ui-patterns` → `reference/forms-and-mutations.md` → *The control that caused the mutation reports its outcome*.
-- Announce results through a live region that is rendered while empty: *A live region stays rendered while it is empty* in the same file ([screen-readers.md](screen-readers.md) for the choice of mechanism). On failure, focus the first invalid field, which is itself the announcement. Reserve `role="alert"` for form-level errors not tied to a field.
+- Announce results through a live region that is rendered while empty: *A live region stays rendered while it is empty* in the same file ([screen-readers.md](screen-readers.md) for the choice of mechanism). On failure, focus the first invalid field, which is itself the announcement. Where the first error is reported at the button, focus stays there (`ui-patterns` → *An error sits closer to what caused it than to anything else*) and the live region announces it. Reserve `role="alert"` for form-level errors not tied to a field.
 - Warn on unsaved changes before navigation. A re-render or hydration must never reset a field's typed value or move focus out of it.

@@ -126,7 +126,7 @@ The hidden bold copy, for tabs and nav links:
 | A row of items rearranges when one expands | Expanding inline | Expected when the user clicked it. If it happens on its own (an auto-expanding preview), reserve the space or use an overlay |
 | Content moves a second after a click, not during it | The click's result arrived late and was inserted | Expected-movement doesn't cover late results: show the pending state at the final size immediately, then fill it |
 
-Kru: for a "Saved" or "Copied" label, reserve the space (`ui-patterns` → *The control that caused the mutation reports its outcome*); a toast only for an outcome on another screen.
+Kru: for a "Saved" or "Copied" label, reserve the space (`ui-patterns` → *The control that caused the mutation reports its outcome*); a toast only for an outcome on another screen. An error stays at its cause (`ui-patterns` → *An error sits closer to what caused it than to anything else*), never moved to a summary to avoid a shift: to stop one under a field, reserve the error's line there. Let a panel grow for the line at a button whose press failed.
 
 ## Overlays and scrollbars
 

@@ -14,7 +14,8 @@ user-invocable: false
      - field errors are `ui-patterns` → `reference/forms-and-mutations.md` → *A field's error is the predicate its label
        completes*: a lowercase instruction in the operator's figures, no full stop, never restating the label. Upstream's
        full-sentence field error is that predicate; system-level errors keep the fix and where, and are written as
-       separate strings where they get their own block (`ui-patterns` → `reference/lists-and-rows.md`).
+       separate strings where they get their own block (`ui-patterns` → `reference/lists-and-rows.md`). Where an error
+       goes is `ui-patterns` → *An error sits closer to what caused it than to anything else*.
      - control status follows `ui-patterns` → *The control that caused the mutation reports its outcome*; upstream's status
        table stays for what the control doesn't carry (background saves, partial counts).
      - confirmations follow `ui-patterns` → *A confirm dialog itemises only what the press will touch* and `ux-principles` →
@@ -139,7 +140,7 @@ Link straight to a referenced setting rather than describing the path to it: a "
 
 ## Errors say how to fix, next to where it broke
 
-An error is an instruction, and it belongs beside what failed. There are two kinds.
+An error is an instruction. Where it goes is `ui-patterns` → `reference/forms-and-mutations.md` → *An error sits closer to what caused it than to anything else*. There are two kinds.
 
 **A field's error** is the predicate its label completes (`ui-patterns` → `reference/forms-and-mutations.md` → *A field's error is the predicate its label completes*): a lowercase instruction in the operator's own figures, no full stop, never restating the label.
 

@@ -17,6 +17,7 @@ export function RenameProject({ name, onRename }: { name: string; onRename: (nam
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (saving) return
     const next = String(new FormData(event.currentTarget).get("name"))
     setSaving(true)
     setFailed(false)
@@ -48,9 +49,14 @@ export function RenameProject({ name, onRename }: { name: string; onRename: (nam
           <Input defaultValue={name} required readOnly={saving} />
           <FieldError />
         </Field>
-        {failed && <p role="alert">Couldn't rename the project. Try again.</p>}
-        <DialogClose disabled={saving}>Cancel</DialogClose>
-        <button type="submit" disabled={saving}>{saving ? "Saving…" : "Save"}</button>
+        <div style={{ marginTop: 16, textAlign: "end" }}>
+          <DialogClose disabled={saving}>Cancel</DialogClose>
+          <button type="submit" aria-disabled={saving} aria-describedby={failed ? "rename-failed" : undefined} style={{ display: "inline-grid" }}>
+            <span style={{ gridArea: "1 / 1", visibility: saving ? "hidden" : "visible" }}>Save</span>
+            <span style={{ gridArea: "1 / 1", visibility: saving ? "visible" : "hidden" }}>Saving…</span>
+          </button>
+          {failed && <p id="rename-failed" role="alert">Couldn't rename the project. Try again.</p>}
+        </div>
       </form>
     </DialogContent>
   </Dialog>
@@ -64,7 +70,7 @@ To open it from a menu item, move `open` to the parent and leave out `DialogTrig
 - **Closing throws away what was typed.** The content leaves the page, so the next open starts from `defaultValue`. That suits a one-field form. For a longer one, set `dismissible={false}` once something has changed and ask in `onDismissAttempt`: Escape, a press outside and Android's back button then keep it open, while `DialogClose` still closes it. Notice the change with the form's `onInput`, because `onChange` misses a choice in a Select, Combobox or Date Picker.
 - **`keepMounted` on `DialogContent` keeps the text between opens.** Without the `key` above, it also carries one record's text into the next record's dialog.
 - **Every open and close goes through `onOpenChange`,** except your own `setOpen`. To stop one, call `details.cancel()` and leave `open` as it was.
-- **For a single button with no form,** `DialogClose action={fn}` holds the dialog open while `fn` runs and closes it when the promise resolves. A failure only sets the button's `error` state, so call `reportError` and throw again inside `fn`, and show a message when `error` is set.
+- **For a single button with no form,** `DialogClose action={fn}` holds the dialog open while `fn` runs and closes it when the promise resolves. A failure only sets the button's `error` state, so call `reportError` and throw again inside `fn`, and show a message under the button when `error` is set.
 - **A script that adds its own overlay to the page,** such as a card check or bank login, can't be used over an open modal dialog. Close the dialog before the script starts and open it again after. Use `keepMounted` to keep the form's text.
 
 ## Style
@@ -72,11 +78,11 @@ To open it from a menu item, move `open` to the parent and leave out `DialogTrig
 ```css
 .dialog {
   position: fixed;
-  inset: 0;
-  margin: auto;
+  inset: 15dvh 0 auto;
+  margin: 0 auto;
   width: min(28rem, calc(100vw - 2rem));
   height: fit-content;
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(85dvh - 1rem);
   overflow-y: auto;
 }
 .backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.4); }

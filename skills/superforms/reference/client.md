@@ -71,10 +71,19 @@ A checkbox binds directly (`bind:checked={$form.agree}`) — no proxy. A `<selec
   const { value, errors, constraints } = formFieldProxy(superform, field)
 </script>
 
-<label for={field}>{label}</label>
-<input id={field} name={field} bind:value={$value}
-       aria-invalid={$errors ? 'true' : undefined} {...$constraints} />
-{#if $errors}<span class="error">{$errors}</span>{/if}
+<div class="field">
+  <label for={field}>{label}</label>
+  <input id={field} name={field} bind:value={$value}
+         aria-invalid={$errors ? 'true' : undefined}
+         aria-describedby={$errors ? `${field}-error` : undefined} {...$constraints} />
+  {#if $errors}<p id="{field}-error" class="error">{$errors}</p>{/if}
+</div>
+
+<style>
+  .field { margin-bottom: 16px; }
+  label { display: block; }
+  .error { margin: 4px 0 0; }
+</style>
 ```
 
 `formFieldProxy` returns `{ path, value, errors, constraints, tainted }` and takes the `SuperForm` object rather than a store — as does `arrayProxy`, while the string/number/date proxies accept either. `FormPathLeaves<T>` restricts `field` to leaf paths — nested objects and arrays are not bindable this way. Everything above the field (layout, labels, submit button, error summary) is ordinary props and stays on the normal component seam.

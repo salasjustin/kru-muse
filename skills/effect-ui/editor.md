@@ -1,6 +1,6 @@
 # An edit while a save is running
 
-Save as `editor.ts` in a Node ESM fixture with the [pinned version](SKILL.md), TypeScript and Node types (`"types": ["node"]`). Compile with strict NodeNext settings, `exactOptionalPropertyTypes` and ES2023. Run the emitted module directly (`import.meta.main` keeps imports side-effect free). The command returns either outcome as a message, so even the offline outcome uses `resolve`. A service with an error channel would need a failure mapping.
+Save as `editor.ts` in a Node ESM fixture with the [pinned version](SKILL.md), TypeScript and Node types (`"types": ["node"]`). Compile with strict NodeNext settings, `exactOptionalPropertyTypes` and ES2023. Run the emitted module directly (`import.meta.main` keeps imports side-effect free). The command returns either outcome as a message, so even the offline outcome uses `resolve`. A service with an error channel would need a failure mapping. A failure's reason can be any length, so it gets a line of its own under Save.
 
 ```ts
 import { strict as assert } from "node:assert"
@@ -20,11 +20,11 @@ export const Editor = Html.component({
   name: "Editor",
   props: Schema.Struct({}),
   model: Schema.Struct({
-    draft: Schema.String, saved: Schema.String, error: Schema.String, saving: Schema.Boolean
+    draft: Schema.String, saved: Schema.NullOr(Schema.String), error: Schema.String, saving: Schema.Boolean
   }),
   message: Msg
 }).make({
-  init: () => ({ draft: "", saved: "", error: "", saving: false }),
+  init: () => ({ draft: "", saved: null, error: "", saving: false }),
   update: {
     Edited: ($, { text }) => $.evolve({ draft: text }),
     Submitted: $ => $.model.saving
@@ -33,12 +33,22 @@ export const Editor = Html.component({
     Saved: ($, { text }) => $.evolve({ saved: text, saving: false }),
     Failed: ($, { reason }) => $.evolve({ error: reason, saving: false })
   },
-  view: (h, model) => h.section(
-    h.input.attr("aria-label", "Title").value(model.draft)
-      .on("input", ({ value }) => Msg.Edited({ text: value })),
-    h.button.disabled(model.saving).on("click", Msg.Submitted()).children("Save"),
-    model.error !== "" && h.p.attr("role", "alert").children(model.error)
-  )
+  view: (h, model) => {
+    const saved = model.error === "" && model.saved === model.draft
+    const label = model.saving ? "Saving…" : saved ? "Saved" : "Save"
+    // every label shares one grid cell, so the widest sets the button's width
+    const layer = (text: string) =>
+      h.span.attr("style", `grid-area: 1 / 1; visibility: ${text === label ? "visible" : "hidden"}`).children(text)
+    return h.section(
+      h.div(h.label.children("Title ", h.input.value(model.draft)
+        .on("input", ({ value }) => Msg.Edited({ text: value })))),
+      h.div(h.button.attr("style", "display: inline-grid")
+        .attr("aria-disabled", model.saving ? "true" : undefined)
+        .attr("aria-describedby", model.error !== "" ? "save-error" : undefined)
+        .on("click", Msg.Submitted()).children(layer("Save"), layer("Saving…"), layer("Saved"))),
+      model.error !== "" && h.p.attr("id", "save-error").attr("role", "alert").children(model.error)
+    )
+  }
 })
 
 if (import.meta.main) {

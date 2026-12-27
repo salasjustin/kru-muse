@@ -242,7 +242,7 @@ Three changes reach several parts:
 | `trapFocus` without `modal` | `modal="trap-focus"` |
 | `Dialog.Positioner` that scrolls | `DialogViewport` |
 
-`Dialog.Positioner` usually did the centering. Move it to the content, as in the [Dialog](dialog.md#style) styles.
+`Dialog.Positioner` usually placed the dialog. Place the content itself, as in the [Dialog](dialog.md#style) styles.
 
 ## Drawer
 

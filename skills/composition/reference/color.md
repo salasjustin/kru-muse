@@ -7,6 +7,8 @@
        upstream's WCAG table, its "report WCAG and add APCA" default and every ratio are removed; the APCA table stays.
      - Radix roles as `design-system` states them: borders on steps 6 to 8, focus ring on step 8 (upstream: ring on 7, hovered border on 8).
      - `token-naming.md` is not here: it is folded into `skills/design-system/audit.md` as checks.
+     - the good example under *One colored action per view* in `color/color-usage.md` puts Cancel first, as `type="button"`, and Save last
+       (`ui-patterns` → `reference/forms-and-mutations.md` → *A panel holds one primary press, its secondary beside it*).
      - upstream's `better-accessibility` and `better-ui` routes point at `accessibility-review`, `design-system` and `depth.md`; `reporting.md` is kept for a standalone review.
      - *Section grounds change on purpose* is not upstream: technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → `references/scene.md`, `grounds.md`, `sections.md`, MIT © 2026 Leonxlnx;
        its L* and screen-length thresholds are kit values and are left out, so a re-sync keeps the entry as written.

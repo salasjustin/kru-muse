@@ -19,7 +19,7 @@ export function StayDates({ locale }: { locale: string }) {
       <DateInput locale={locale} value={from} defaultValue={null} onValueChange={setFrom} min="2000-01-01" required />
       <FieldError />
     </Field>
-    <Field name="to">
+    <Field name="to" style={{ marginTop: 16 }}>
       <FieldLabel>To</FieldLabel>
       <DateInput locale={locale} value={to} defaultValue={null} onValueChange={setTo} min={from ?? "2000-01-01"} required />
       <FieldError />
@@ -52,7 +52,7 @@ export function DueDate({ due, onSave }: { due: string | null; onSave: (due: str
       <DateInput locale="en-GB" value={date} defaultValue={due} onValueChange={setDate} min="2000-01-01" />
       <FieldError />
     </Field>
-    <button type="submit">Save date</button>
+    <button type="submit" style={{ marginTop: 16 }}>Save date</button>
   </form>
 }
 ```
