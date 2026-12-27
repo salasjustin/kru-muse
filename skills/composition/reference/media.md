@@ -67,7 +67,7 @@
 ## A picture's edge keeps clear ground or is clearly cut
 
 **Default it corrects:** a screenshot or fragment that stops a few pixels short of its card's edge, which reads as a misalignment, not a crop; a fade laid over the very row the card is about.
-**Rule:** each edge either keeps at least the card's own padding of ground or runs past the edge by at least as much. A fade goes only on an edge that cuts, and covers only context (later rows, an input, the rest of a list); the thing the card is about sits clear of it.
+**Rule:** each edge either keeps at least the card's own padding of ground or runs past the edge by at least as much. A product screen cut by its section's edge reads as a page that failed to load, so it stops clear of that edge, on one of its own (a finished row, its border). Inside its own frame, on a phone too, it may be cropped. A fade goes only on an edge that cuts, and covers only context (later rows, an input, the rest of a list); the thing the card is about sits clear of it.
 
 ## A label on an object sits on its part
 

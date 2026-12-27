@@ -13,7 +13,7 @@ user-invocable: false
 
 Seven steps in order; each one's output is the next one's input. Before the first, settle whether the page is new.
 
-**A page that is already live (visitors use it today, with its real copy) keeps its sections, their claims and their order, unless the task asks for a new structure.** The live structure is its owner's, and a redesign changes how each section shows its point. A task that asks for one structure change opens only that one.
+**A page that is already live (visitors use it today, with its real copy) keeps its sections, their claims and their order, unless the task asks for a new structure.** The live structure is its owner's, and a redesign changes how each section shows its point. A task that asks for one structure change (defined below) opens only that one.
 
 - List the live sections in order with the claim each makes. Each gets its section in the deck, in the same place. A live claim with no evidence keeps its place and its live words, and a gap asks the owner for the source.
 - The steps below then test the structure instead of choosing it. Each **structure change** you would make (a section added, moved, merged, split or cut, or a claim replaced) is a line of its own in the return, with the reason. The owner answers that list before anything is drawn, and until then the deck keeps the live structure.
@@ -33,8 +33,8 @@ They are independent: awareness picks the template, sophistication sets the hero
 |---|---|
 | the ad creative or email the click came from | the visitor arrives already holding that claim — the page starts *after* it, and the hero repeats its words. Check it: put the ad's line beside the headline; a visitor who can't see the same promise in both thinks they landed on the wrong page |
 | search intent — a problem phrase vs. the product's own name | problem-aware vs. product-aware |
-| the referring context — a comparison post, the docs, an in-app upgrade banner, a cold list | solution-aware · product-aware · most-aware · unaware, in that order |
-| reachable from site navigation | mixed, whatever else places the visitor: the deck takes the widest stage the page serves. See `reference/selector.md` → *The mixed-awareness page* |
+| the referring context — a comparison post, the docs or an in-app feature prompt, an in-app upgrade banner, a cold list | solution-aware · product-aware · most-aware · unaware, in that order |
+| reachable from site navigation | mixed, whatever else places the visitor: the deck takes the widest stage the page serves (`reference/selector.md` → *The mixed-awareness page*). A page whose navigation link names one job, such as pricing, isn't mixed: the other rows place the visitors who came for that job |
 | nothing supplied | a **named gap**: write to the widest plausible stage, and return which stage the deck assumes and what would confirm it |
 
 Sophistication is read off the market the same way: how many direct competitors make this same claim, whether the category noun is already in the buyer's vocabulary, whether review sites for the category exist. Unsupplied and underivable, `reference/selector.md` carries the default and the direction to err in.
@@ -88,7 +88,7 @@ The kind of claim picks the demonstration:
 
 **The cut test, both ways.** Cover the picture: a sentence that only describes it goes. Cover the words: someone can still say what the section claims, or the demonstration is the wrong one.
 
-**Then read the page as the visitor about to act.** The questions that would stop them (what the action sets off, who finds out, what stays their job, whichever apply) get a plain answer in a closed question (`questions[]`, its answer hidden until opened), or on the page the action leads to once you have read it there. An answer is a visible line only when a claim on the page is false or misleading without it, the law requires it in sight, or the visitor can't act without it (an address, opening hours). Then it is one short line; law-set wording stands exact, at full length. When a reader misses something, first change the picture, then a word already there.
+**Then read the page as the visitor about to act.** The questions that would stop them (what the action sets off, who finds out, what stays their job, whichever apply) get a plain answer in a closed question (`questions[]`, its answer hidden until opened), or on the page the action leads to once you have read it there. An answer is a visible line only when a claim on the page is false or misleading without it, the law requires it in sight, or the visitor can't act without it (an address, opening hours). Then it is one short line, beside the first words that depend on it; law-set wording stands exact, at full length. When a reader misses something, first change the picture, then a word already there.
 
 One name means one thing across words and pictures: two steps that could be taken for each other get two names. Where a visitor would take a label inside a product screen for something else, the demonstration uses a part of the screen without it, or the line beside it says what it means.
 
@@ -115,7 +115,7 @@ Where price and risk are unknown, name them as gaps and write to the shortest de
 
 ### 6. Let importance fall down the page
 
-Attention is highest on the first screen and drops from there: in one eye-tracking study 57% of viewing time went to the first screenful and 17% to the second (<https://www.nngroup.com/articles/scrolling-and-attention/>, which didn't control for page length). So a section's weight comes from its place, and `rank` writes that down: the hero alone is 1, and each section after it has the same number as the one above or a larger one, 4 at most.
+Attention is highest on the first screen and drops from there: in one eye-tracking study 57% of viewing time went to the first screenful and 17% to the second (<https://www.nngroup.com/articles/scrolling-and-attention/>; neither figure controls for page length). So a section's weight comes from its place, and `rank` writes that down: the hero alone is 1, and each section after it has the same number as the one above or a larger one, 4 at most.
 
 - **A claim that matters more than its place moves up.** It is never made louder where it stands. When the chain needs it late, the hero carries its short form as a fact in its copy, not as a second claim.
 - **The closing action is the one exception.** It may take a smaller number than the section above it, never 1.
@@ -128,7 +128,7 @@ What the designer spends a rank on, and how the drawn page is checked: `referenc
 
 The output is a **SECTION deck**, an ordered, closed set of sections. Shape, field meanings, gap format and a worked example: `reference/section-contract.md`.
 
-**Done when** every claim in the chain has a section, every section has one claim, every claim carries its proof or a named gap, every section has a `show` that passes the cut test, a working form in the hero, or `null`, the visitor's last questions before acting are answered where step 4 puts them, no rank breaks step 6, the headings pass the join test, the section count matches the budget the price, risk and temperature set, no fact is told twice (step 5), and the visible words are counted. On a live page whose structure stays, every live section is in its place, and each structure change these tests ask for is in the return. For part of a page, all of this holds for the sections asked for.
+**Done when** every claim in the chain has a section or, on a mixed page, a link from the section that branches, every section has one claim, every claim carries its proof or a named gap, every section has a `show` that passes the cut test, a working form in the hero, or `null`, the visitor's last questions before acting are answered where step 4 puts them, no rank breaks step 6, the headings pass the join test, the section count matches the budget the price, risk and temperature set, no fact is told twice (step 5), and the visible words are counted. On a live page whose structure stays, every live section is in its place, and each structure change these tests ask for is in the return. For part of a page, all of this holds for the sections asked for.
 
 ## What the deck leaves out
 
@@ -142,11 +142,11 @@ The output is a **SECTION deck**, an ordered, closed set of sections. Shape, fie
 
 ## Owned elsewhere
 
-All three live under `${CLAUDE_PLUGIN_ROOT}/skills/`.
+The first three live under `${CLAUDE_PLUGIN_ROOT}/`.
 
 | | |
 |---|---|
 | headline formulas, section-type catalogue, CTA formula, page-type guidance | `skills/copywriting/SKILL.md` and `skills/copywriting/references/copy-frameworks.md` |
-| the line edit over copy that exists | `copy-editing/SKILL.md` → *The Seven Sweeps Framework* |
-| the audit of a page already shipped | `cro/SKILL.md` → *CRO Analysis Framework* |
+| the line edit over copy that exists | `skills/copy-editing/SKILL.md` → *The Seven Sweeps Framework* |
+| the audit of a page already shipped | `skills/cro/SKILL.md` → *CRO Analysis Framework* |
 | mockups drawn around this deck | external **designer** (`${CLAUDE_PLUGIN_ROOT}/references/designer-handoff.md`) |

@@ -45,7 +45,7 @@ A single layout, refined, is never compared with anything, so its first weakness
 
 - Before any detail, draw 2 or 3 genuinely different layouts of the screen's main state at 1440, on the real data. Different means a different structure (table against cards against a split view), not a different spacing. On a marketing page that is already live, the layouts differ in how each section shows its point: its sections and their order hold unless the owner chose otherwise (`${CLAUDE_PLUGIN_ROOT}/skills/landing-page/SKILL.md` → *The method*).
 - Compare them by first read (`${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 1) and by how each holds the data range. Pick one with a reason from the why list, and finish only that one.
-- The others stay on a `Directions` page, one line each on why not, until the PM's approval. A pick that turns on a product call goes to the open questions with a recommendation.
+- The others stay on a `Directions` page, one line each on why not, until the PM's approval. Where the brief itself asks for a quick comparison in local files, they stay as files beside the pick, and the return gives the same line for each. A pick that turns on a product call goes to the open questions with a recommendation.
 
 ## Canvas and the bundled Claude Code `design` skill (designer loads)
 

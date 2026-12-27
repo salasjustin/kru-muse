@@ -36,7 +36,7 @@ Awareness sets the page's **start and length**. Sophistication sets the **hero's
 
 ## The mixed-awareness page
 
-A page reachable from site navigation — a homepage, a top-level product page — has no single stage, and it does not get the average of them. It **qualifies in the hero at the widest stage it serves**, then branches: a self-identification section (`Built for…`, use-case blocks) sends each visitor to the depth they need, and the deeper material sits behind those links rather than in the scroll.
+A page reachable from site navigation by a link that names no single job — a homepage, a top-level product page — has no single stage, and it does not get the average of them. It **qualifies in the hero at the widest stage it serves**, then branches: a self-identification section (`Built for…`, use-case blocks) sends each visitor to the depth they need, and the deeper material sits behind those links rather than in the scroll. The hero's words fit every group the page serves, and the branch comes after whatever explains or proves the hero's claim: placed earlier, it tells anyone it doesn't name that the page isn't for them.
 
 The tell that a page was averaged: a hero that assumes the problem is felt *and* explains what the category is.
 
@@ -49,5 +49,5 @@ gaps:
   - field: placement.awareness
     assumed: solution-aware
     need: "the traffic source — ad copy, campaign, or the page that links here"
-    effect: "a problem-aware audience would need two sections above the current hero"
+    effect: "a problem-aware audience would need a hero that names the problem, and two more sections under it"
 ```
