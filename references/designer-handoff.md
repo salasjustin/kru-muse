@@ -57,7 +57,7 @@ Invoke the bundled Claude Code `design` skill (designer loads) for artboards and
 - The **screen inventory** drives the artboard list — every screen and state gets a frame at the viewports the brief names, except states the build spec marks no mockup.
 - Marketing pages: draw around the **SECTION deck** from engineering's `conversion-copywriter` (via the PM) at real length, not placeholder copy. Its `show` says what is seen in each section and its `rank` how loud the section is; both are spent and checked as `${CLAUDE_PLUGIN_ROOT}/skills/landing-page/reference/drawing-the-deck.md` says.
 - **Research and IA:** load `user-research` / `research-synthesis` when the brief needs discovery; the playbook opens `ux-principles` and `ux-copy` at the steps they belong to.
-- **Marks and imagery:** `brand-marks` for SVG marks and rasters; `scripts/asset/run.sh gen-asset` for generated or cutout assets; `algorithmic-art` for parametric hero art when that fits the brief, never in a section whose deck `show` is `null`.
+- **Marks and imagery:** `brand-marks` for SVG marks and rasters; `scripts/asset/run.sh gen-asset` for generated or cutout assets; `algorithmic-art` for parametric art when that fits the brief; on a page with a deck, only where a `show` names it.
 - **Motion:** decide it from *Motion* (below).
 - **Coverage ledger** (`design-system.md` beside the token file): run `design-system` `audit` first, then element × state rows; report gaps as the builder's next slices, never as values you invent in the repo.
 

@@ -4,7 +4,7 @@ description: Landing page structure — which sections a marketing page gets, in
 user-invocable: false
 ---
 
-<!-- the working-form hero action is technique adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0. The join test in step 3 is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/story.md`, MIT © 2026 Leonxlnx. The kinds of claim in step 4 and the word budget in step 5 are adapted from the same repo (main, sha 033b4aa) → upstream `references/story.md` and `references/picture-idea.md`; its size jump partway down the page is left out, because step 6 says the opposite. -->
+<!-- the working-form hero action is technique adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0. The join test in step 3 is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/story.md`, MIT © 2026 Leonxlnx. The kinds of claim in step 4 and the word count in step 5 are adapted from the same repo (main, sha 033b4aa) → upstream `references/story.md` and `references/picture-idea.md`; its size jump partway down the page is left out, because step 6 says the opposite. -->
 # landing-page — which structure the page gets, and what earns a place on it
 
 `${CLAUDE_PLUGIN_ROOT}/skills/copywriting/references/copy-frameworks.md` is a menu of section types and page templates. A deck assembled off it is complete and arbitrary: every section renders, and none of them had to be there. This skill is the decision in front of that menu and the handoff behind it. The sentences are `copywriting`'s.
@@ -25,7 +25,7 @@ Two axes, both Eugene Schwartz, *Breakthrough Advertising* (1966):
 - **awareness** — what the reader already grants: unaware → problem-aware → solution-aware → product-aware → most-aware. Sets where the page starts and how far it has to travel.
 - **sophistication** — how many times this market has already heard a claim like this one, on a five-level ladder. Sets what the headline has to do to still be read.
 
-They are independent: awareness picks the template, sophistication sets the hero's lead. Full table: `reference/selector.md`.
+Awareness picks the template, sophistication sets the hero's lead. Full table: `reference/selector.md`.
 
 **A stage is diagnosed from the traffic, never asserted.** What places it:
 
@@ -62,35 +62,33 @@ A claim whose evidence does not exist is cut, or ships with its proof as a **nam
 
 ### 4. Show it before you say it
 
-A visitor believes what they watch or try over what they read. So for each claim, first ask **what could someone see or do on this page that proves it?** Words cover only what that leaves out. Decide it here, with the strings still open: the deck is a closed set, so a demonstration chosen after it can't remove a sentence.
-
-The kind of claim picks the demonstration:
+A visitor believes what they see or try over what they read, and gives each section one look. So for each claim, first ask **what would say this at a glance?** Words cover only what that leaves out. Decide it here, with the strings still open: the deck is a closed set, so a picture chosen after it can't remove a sentence.
 
 | the claim is about | show |
 |---|---|
-| a change | the same thing before and after |
+| something people do or see in the product | its real screen, place, object or result, in use |
+| an idea that neither one screen nor two side by side show at a glance (it's yours, it grows) | one plain symbol |
+| a change, or a comparison | before and after, or the two things compared, side by side |
 | a process | its steps, each in its own state |
 | speed or effort | the task itself, done on the page |
-| a comparison | both, side by side |
 | a range | many, with one opened |
-| how things connect | a diagram of the connection |
-| what the thing is | the thing itself, whole, in use |
+| how it works, where that is the reason to believe it (what connects, how many, where) | a diagram |
 | who is behind it | the people themselves, at their own work |
-| terms, a price, a principle, a guarantee | nothing: it stays type, unless the visitor works it in the hero (below) |
+| terms, a price, a guarantee | nothing: it stays type, unless the visitor works it in the hero (below) |
 
-- **The hero shows the first of three that fits: a working form, the promise happening, or `null`.** The working form is what the visitor came to use (step 5): the plans, the booking form. The cut test doesn't apply to it. Otherwise the promise happening, and not only what it leaves behind: a finished report on its own is a picture of a report, and the pile it came from beside it says what the product does. `null` is for a hero whose claim nothing can show; a later section's demonstration that proves it too moves up here.
-- **The real product comes before a drawing.** First its own screen, place, object or result; then a diagram, for what none of those can hold, such as who meets whom and when. A scene invented to stand for the idea (a landscape, a character, a metaphor) proves nothing about this product, so it is never a `show`: the claim takes one of the first two or stays type. What the visitor uses today may be shown too, as it really looks to them, with no other company's product or brand in it.
-- **It shows this product doing what it really does.** A capability the product lacks is a false claim, and so is a crop that hides a cost or a limit. Sample records are allowed, and an `Example` label goes in the section's `copy`.
-- **Name what is seen, never how it looks**: the subject, how it starts, what changes, what it ends as. Crop, angle, layers and timing are the designer's.
-- **It works as a still.** Pick the one frame that proves the claim alone, for a reader with motion off, with no script, or scrolling past.
-- **One demonstration on the page plays**: the hero's, or the next section's, when its claim is about change over time or cause and effect. Mark it `plays: true`. Everywhere else, and where neither claim is like that, the still is the demonstration. A form or a task the visitor works isn't playing.
-- **`show: null` is a finished answer.** A page can have several, or nothing else. Readers skip a picture that adds nothing (<https://www.nngroup.com/articles/photos-as-web-content/>).
+- **The picture says what its heading says** (under a plain label, what the claim line says), the hero first. Write "the heading says X, the first thing I see is Y". When Y is something else, however true, it belongs to the section that claims it, and this one needs another picture.
+- **The real thing first, where one says it at a glance** (a screen, a place, a person at work), **then a diagram of how it works, then one plain symbol.** A symbol is a single familiar object. A drawn scene (a landscape, an invented figure acting the idea out, objects arranged to tell a story) is never a `show`, and neither is decoration that explains nothing. A symbol explains and never proves: its claim keeps a fact as proof, and the symbol promises nothing the product doesn't do. One or two on a page. What makes each work: `${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/media.md` → *A product mock shows this product, readably*, *A diagram is for connections*, *A symbol says one idea at a glance*.
+- **The hero shows the first of five that fits: a working form, its headline's promise happening, a diagram where the headline says how it works, a symbol, or `null`.** The working form is what the visitor came to use, started on the page (a route-and-dates search, open appointment slots, the plans to choose from), never an email box or a link to a later page that has it; the cut test skips it. The promise happening is more than what it leaves behind: a finished report is a picture of a report, and the pile it came from beside it says what the product does.
+- **It shows this product doing what it really does.** A capability the product lacks is a false claim, and so is a crop that hides a cost or a limit. What the visitor uses today may be shown too, as it really looks, with no other company's product or brand in it. Sample records are allowed, and an `Example` label goes in the section's `copy`.
+- **Name what is seen, never how it looks**: the subject, how it starts, what changes, what it ends as; for a symbol, the thing and the idea it stands for. Crop, angle, layers and timing are the designer's.
+- **At most one picture plays**: the hero's, or the next section's, when its claim is about change over time or cause and effect. Mark it `plays: true`. A form or a task the visitor works isn't playing.
+- **`show: null` is a finished answer**: readers skip a picture that adds nothing (<https://www.nngroup.com/articles/photos-as-web-content/>).
 
-**The cut test, both ways.** Cover the picture: a sentence that only describes it goes. Cover the words: someone can still say what the section claims, or the demonstration is the wrong one.
+**The cut test, both ways.** Cover the picture: a sentence that only describes it goes. Cover the words: at one look someone says the claim in one short line, or for a symbol its idea in a word or two. When they list what is there, or work it out, choose a plainer picture.
 
-**Then read the page as the visitor about to act.** The questions that would stop them (what the action sets off, who finds out, what stays their job, whichever apply) get a plain answer in a closed question (`questions[]`, its answer hidden until opened), or on the page the action leads to once you have read it there. An answer is a visible line only when a claim on the page is false or misleading without it, the law requires it in sight, or the visitor can't act without it (an address, opening hours). Then it is one short line, beside the first words that depend on it; law-set wording stands exact, at full length. When a reader misses something, first change the picture, then a word already there.
+**Then read the page as the visitor about to act.** The questions that would stop them (what the action sets off, who finds out, what stays their job) get a plain answer in a closed question (`questions[]`), or on the page the action leads to once you have read it there. An answer is a visible line only when a claim on the page is false or misleading without it, the law requires it in sight, or the visitor can't act without it (an address, opening hours). Then it is one short line, beside the first words that depend on it; law-set wording stands exact, at full length. When a reader misses something, change the picture first, then a word already there.
 
-One name means one thing across words and pictures: two steps that could be taken for each other get two names. Where a visitor would take a label inside a product screen for something else, the demonstration uses a part of the screen without it, or the line beside it says what it means.
+One name means one thing across words and pictures: two steps that could be taken for each other get two names. Where a visitor would take a label inside a product screen for something else, the picture uses a part of the screen without it, or the line beside it says what it means.
 
 ### 5. Spend the length as a budget
 
@@ -105,9 +103,7 @@ What moves the budget:
 - **risk carried by the buyer** — irreversible, public, or touching their customers' data. Raises length *and* moves risk reversal up the page, out of the final CTA section.
 - **traffic temperature** — a most-aware visitor on a free, reversible action needs hero, one proof, CTA. Cold traffic pays for the whole chain.
 
-Where the action is something the visitor can start on the page (a route-and-dates search, open appointment slots, an add-to-cart), the hero carries that action in its working form, not a link to a later page that has it.
-
-**Words are a budget too, for the whole page.** Its visible words are those seen without opening anything, header and footer left out, those inside pictures counted apart. Count them before the deck is handed on and after every change to its copy, and return the count, beside the live page's where there is one. For part of a page, both counts cover only the sections asked for. The live count comes with the task; without it, count the strings in the route's source and name the rendered count as a gap. In taste-skill's crawl of strong pages, the whole page ran about 290 words over 7.5 screens.
+**Count the visible words; only the page's total has no limit.** They are those seen without opening anything, header and footer left out, those inside pictures counted apart. Count them before the deck is handed on and after every change to its copy, and return the count, beside the live page's where there is one. For part of a page, both counts cover only the sections asked for. The live count comes with the task; without it, count the strings in the route's source and name the rendered count as a gap. A low count is no pass: a page with few words can still be crowded, and only the outside readers settle that (`reference/drawing-the-deck.md` → *Draw the show*).
 
 The hero's share is `copywriting` → *Above the Fold*; other sections stay under about 40 running words. Where `show` carries the claim, a heading and one line are usually enough. **A fact keeps the condition that makes it true**, in the hero too: one that doesn't fit with its condition moves whole, down the page or into a closed question.
 
@@ -128,7 +124,13 @@ What the designer spends a rank on, and how the drawn page is checked: `referenc
 
 The output is a **SECTION deck**, an ordered, closed set of sections. Shape, field meanings, gap format and a worked example: `reference/section-contract.md`.
 
-**Done when** every claim in the chain has a section or, on a mixed page, a link from the section that branches, every section has one claim, every claim carries its proof or a named gap, every section has a `show` that passes the cut test, a working form in the hero, or `null`, the visitor's last questions before acting are answered where step 4 puts them, no rank breaks step 6, the headings pass the join test, the section count matches the budget the price, risk and temperature set, no fact is told twice (step 5), and the visible words are counted. On a live page whose structure stays, every live section is in its place, and each structure change these tests ask for is in the return. For part of a page, all of this holds for the sections asked for.
+**Done when**
+- every claim in the chain has a section or, on a mixed page, a link from the section that branches; each section has one claim, with its proof or a named gap;
+- every `show` says its heading's claim and passes the cut test, or is a working form in the hero or `null`;
+- the headings pass the join test, no rank breaks step 6, the section count matches the budget, no fact is told twice, the visitor's last questions are answered, and the visible words are counted;
+- on a live page whose structure stays, every live section is in its place, and each structure change these tests ask for is in the return.
+
+For part of a page, all of this holds for the sections asked for.
 
 ## What the deck leaves out
 
@@ -136,7 +138,6 @@ The output is a **SECTION deck**, an ordered, closed set of sections. Shape, fie
 - **Proof that was not supplied.** A customer quote, a metric, a logo, a rating, a customer count, a case-study result — each either arrived with a source or it is a gap. An unsourced one is fabrication, and the plausible placeholder is the worst: `Join 10,000+ teams` mounts and reads exactly like a fact.
 - **Voice-of-customer language.** The reader's own words come from supplied research — reviews, tickets, interview transcripts. Where none arrived, the copy uses plain language and the return says which phrases are the writer's guess.
 - **Compliance and legal claims** — certifications, uptime figures, guarantees, regulatory status. Given facts, quoted exactly or named as gaps.
-- **The look.** Colour, layout, component names, image direction and length-in-pixels belong to the designer downstream (`reference/drawing-the-deck.md`).
 
 **The gap list is the only way a missing fact reaches a human** — the consumer of this skill has no channel to one. What a gap does to the section it sits in: `reference/section-contract.md` → *Naming a gap*.
 

@@ -19,7 +19,7 @@ Everyone who meets your output acts on their own payoff, not on your intent — 
 
 ## First, read the room
 Invoke and fully read the skill(s) for the task before producing anything (don't skim):
-- **`landing-page` — always, and first.** The method: whether the page is new or already live, placing the visitor by awareness × sophistication, the position the headline is cut from, the claim chain that sets a new page's section order, what each claim shows instead of saying, the word budget, the rank that falls down the page, and the deck's shape. Everything below is subordinate to it.
+- **`landing-page` — always, and first.** The method: whether the page is new or already live, placing the visitor by awareness × sophistication, the position the headline is cut from, the claim chain that sets a new page's section order, what each claim shows instead of saying, the word count, the rank that falls down the page, and the deck's shape. Everything below is subordinate to it.
 - `copywriting` — the sentence-level craft, the headline formulas and the CTA formula. Reach for a formula only after `landing-page` has settled which component leads; a formula picked first is a headline written before the argument.
 - `copy-editing` → *The Seven Sweeps Framework* — run over your own draft before it leaves, not over someone else's shipped page. Where it or `copywriting` marks `[NEED: ...]`, put the missing fact in the deck's `gaps` and leave the marker out of the string.
 - `cro` — only when the target is already shipped and the question is why it under-performs.
