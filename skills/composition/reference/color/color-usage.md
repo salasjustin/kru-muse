@@ -36,8 +36,8 @@ The role inventory in `skills/design-system/audit.md` (token naming) is the list
 
 ```html
 <!-- Good: one filled primary action, neutral secondaries -->
+<button type="button" class="text-text-secondary">Cancel</button>
 <button class="bg-accent-solid text-text-on-accent">Save</button>
-<button class="text-text-secondary">Cancel</button>
 
 <!-- Bad: every action colored, so nothing is primary -->
 <button class="bg-accent-solid text-text-on-accent">Save</button>

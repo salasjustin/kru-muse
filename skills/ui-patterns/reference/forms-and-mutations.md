@@ -61,7 +61,7 @@ Swapping the text changes the button's width, which pulls a neighbour such as Ca
   <span class="off">Try again</span>
 </button>
 ```
-`visibility: hidden` takes the inactive labels out of the accessible name, so only the current one is read. Let the label wrap at narrow widths. A failure message longer than the label goes beside the button, not inside it.
+`visibility: hidden` takes the inactive labels out of the accessible name, so only the current one is read. Let the label wrap only in a button with a row to itself. A failure message longer than the label goes beside the button, not inside it.
 **Applies when:** the outcome lands on the screen the control is on. Cross-screen outcomes are the next entry. A failure that needs the person to do something else (fix a field, sign in again) still renders as an error at the control's field, not only in the button's label; the in-place failure above is for a retry of the same press that the person has a reason to make, such as after going offline. A failure the person didn't cause and can't fix, such as a page of results that fails because pagination is broken, gets no UI: the control goes away, what already loaded stays, and the failure goes to the repo's error reporting. Neither this failure nor the in-place retry gets a mockup: the build spec carries a build note that hides the control for the first, and lists the control's state for the second. Where the repo's design system settles error appearance in writing, it wins on looks; this entry decides placement and behavior.
 
 ## A toast is for an outcome that lands on a different screen
@@ -259,18 +259,18 @@ Swapping the text changes the button's width, which pulls a neighbour such as Ca
 ## Two actions are two buttons, and the done one goes
 
 **Trigger:** a step that ends in one of two outcomes — Mark paid or Skip payment — drawn as tabs or a segmented control.
-**Pattern:** show both as buttons side by side, one primary and one secondary: the primary is the action the person most often takes there, here Mark paid (entry below). Once one has been done, the button that no longer applies is removed.
+**Pattern:** show both as buttons side by side, ranked as the entry below says: here Mark paid is the primary and Skip payment the secondary. Once one has been done, the button that no longer applies is removed.
 **Default it corrects:** tabs that switch a panel, then a third press to confirm the choice made there.
 **Why:** a tab says "view", a button says "act", and the person came to act.
 **Applies when:** each side is an act. Tabs that show views of one thing are `lists-and-rows.md`.
 
 ## A panel holds one primary press, its secondary beside it
 
-**Trigger:** a panel, stage or dialog with more than one button.
-**Pattern:** one primary per panel, with the secondary beside it. The primary's name follows `ux-copy`'s errand-button rule.
-**Default it corrects:** two equal buttons side by side, or a primary labelled with the state it leads to.
-**Why:** the person is finishing one errand; one obvious press answers "what now".
-**Applies when:** the buttons answer one question. A panel with two independent tasks is two panels. A design system that settles button rank in writing wins.
+**Trigger:** a panel, form, stage or dialog with more than one button.
+**Pattern:** one primary per panel, with the secondary beside it. The primary is the answer the panel is there to get; in a confirm, that is the act the person just asked for, destructive or not. The primary comes last in the code, so it ends the row: on the right, or on the left in a right-to-left language. Enter in a field presses a form's first submit button, so make sure Enter still presses the primary. Two buttons with visible labels that fill their row split it about one third to two thirds, the primary wider; buttons sized to their labels keep those widths. Side by side, labels stay on one line: in a split row a long label may shift the split, as long as the primary stays the wider. When the labels no longer fit that way, or a label-sized pair outgrows its row, the buttons stack full width in the same order, the primary last. A primary drawn as disabled keeps its place, its width and a dimmed fill, so it never passes for the secondary. The primary's name follows `ux-copy`'s errand-button rule.
+**Default it corrects:** the wanted answer and the way past it drawn as two equal buttons, or a primary labelled with the state it leads to.
+**Why:** the person is finishing one errand; one obvious press answers "what now". Equal widths say both answers weigh the same, whatever their colours.
+**Applies when:** the buttons answer one question and one answer is wanted. Where the product wants neither answer more, as in approving or rejecting a claim, both take equal widths and the same secondary style. So do the answers to a choice the person must make unsteered, such as accepting or refusing cookies. An offer the product hopes they take, such as turning on notifications, still has a primary. A panel with two independent tasks is two panels. A design system that settles button rank, width, side or stacking order in writing wins; a component that only ships another order or equal columns hasn't settled it, and neighbours that draw them are no reason to repeat them.
 
 ## A sticky action bar on a phone never doubles or covers what it repeats
 
