@@ -7,13 +7,16 @@ user-invocable: false
 <!-- the working-form hero action is technique adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0. The join test in step 3 is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/story.md`, MIT © 2026 Leonxlnx. The kinds of claim in step 4 and the word budget in step 5 are adapted from the same repo (main, sha 033b4aa) → upstream `references/story.md` and `references/picture-idea.md`; its size jump partway down the page is left out, because step 6 says the opposite. -->
 # landing-page — which structure the page gets, and what earns a place on it
 
-`${CLAUDE_PLUGIN_ROOT}/skills/copywriting/references/copy-frameworks.md` holds eighteen section types and five page templates. It is a menu. Nothing in it says which template this page takes, which sections earn a place, or what order they go in — so a deck assembled off a template is complete and arbitrary: every section renders, and none of them had to be there.
-
-This skill is the decision in front of that menu and the handoff behind it. The sentences are `copywriting`'s.
+`${CLAUDE_PLUGIN_ROOT}/skills/copywriting/references/copy-frameworks.md` is a menu of section types and page templates. A deck assembled off it is complete and arbitrary: every section renders, and none of them had to be there. This skill is the decision in front of that menu and the handoff behind it. The sentences are `copywriting`'s.
 
 ## The method
 
-Seven steps in order; each one's output is the next one's input.
+Seven steps in order; each one's output is the next one's input. Before the first, settle whether the page is new.
+
+**A page that is already live (visitors use it today, with its real copy) keeps its sections, their claims and their order, unless the task asks for a new structure.** The live structure is its owner's, and a redesign changes how each section shows its point. A task that asks for one structure change opens only that one.
+
+- List the live sections in order with the claim each makes. Each gets its section in the deck, in the same place. A live claim with no evidence keeps its place and its live words, and a gap asks the owner for the source.
+- The steps below then test the structure instead of choosing it. Each **structure change** you would make (a section added, moved, merged, split or cut, or a claim replaced) is a line of its own in the return, with the reason. The owner answers that list before anything is drawn, and until then the deck keeps the live structure.
 
 ### 1. Place the visitor
 
@@ -22,7 +25,7 @@ Two axes, both Eugene Schwartz, *Breakthrough Advertising* (1966):
 - **awareness** — what the reader already grants: unaware → problem-aware → solution-aware → product-aware → most-aware. Sets where the page starts and how far it has to travel.
 - **sophistication** — how many times this market has already heard a claim like this one, on a five-level ladder. Sets what the headline has to do to still be read.
 
-They are independent, and the pair is what turns five templates into one choice. Full table, and the template each row maps to: `reference/selector.md`.
+They are independent: awareness picks the template, sophistication sets the hero's lead. Full table: `reference/selector.md`.
 
 **A stage is diagnosed from the traffic, never asserted.** What places it:
 
@@ -38,20 +41,20 @@ Sophistication is read off the market the same way: how many direct competitors 
 
 ### 2. Settle the position, then cut the headline
 
-The headline is the last step of positioning, not a separate act of writing — and the flow starts from **competitive alternatives**, what the customer does if this product doesn't exist, never from the product itself. The five components in their required order, why starting elsewhere fails, the phantom-competitor trap, and the mapping from a settled position to the actual headline and subhead: `reference/positioning.md`.
+The headline is the last step of positioning, which starts from **competitive alternatives**: what the customer does if this product doesn't exist. The five components in order, and the cut from a settled position to headline and subhead: `reference/positioning.md`.
 
 The gate, before a headline leaves: **swap a competitor's name into it.** If it stays true, it carries no position.
 
 ### 3. Attach proof to the claim it clears
 
-A page is a chain of assertions, and a claim lands only if the claims it depends on have already been accepted. Build the chain before the sections:
+A claim lands only once the claims it depends on are accepted. Build that chain before the sections:
 
 1. List the claims the CTA needs accepted, in dependency order — *this problem costs me something* → *it is solvable* → *solvable this way* → *by this product* → *for someone like me* → *at acceptable risk*. Drop the links this visitor already grants (step 1 told you which).
 2. Against each claim, name the objection that blocks it and the **one** piece of evidence that clears it.
 3. That ordering is the section order. A claim with no dependants and no objection is not a section.
 4. **The join test.** Read the headings alone, in order; a plain label heading is read as the claim line under it. Between each pair one word must fit: *so*, *but*, *then*, *which means*. Where only *and* fits, the two are a list, not an argument: reorder, merge, or give the second a reason to follow the first.
 
-**The proof sits in the section that asserts the claim**, not in a proof block elsewhere on the page. A logo bar at position 2 backs no claim — nothing has been asserted yet — and a testimonial three sections downstream of the benefit it evidences arrives after the reader already decided. `cro` → *5. Trust Signals and Social Proof* carries the types and the one-clause placement rule; this is the rule underneath it.
+**The proof sits in the section that asserts the claim**, not in a proof block elsewhere on the page. A logo bar at position 2 backs no claim, because nothing has been asserted yet, and a testimonial three sections below its benefit arrives after the reader decided. The types: `cro` → *5. Trust Signals and Social Proof*.
 
 Evidence ranked by what it can actually clear, strongest first: a demonstration the reader can see work · a named customer's numbered result · a third-party count or rating with its source · a recognizable logo · unattributed praise, which clears nothing. Match the strength to the objection — a price objection is not cleared by a logo.
 
@@ -77,7 +80,7 @@ The kind of claim picks the demonstration:
 
 - **The hero shows the first of three that fits: a working form, the promise happening, or `null`.** The working form is what the visitor came to use (step 5): the plans, the booking form. The cut test doesn't apply to it. Otherwise the promise happening, and not only what it leaves behind: a finished report on its own is a picture of a report, and the pile it came from beside it says what the product does. `null` is for a hero whose claim nothing can show; a later section's demonstration that proves it too moves up here.
 - **The real product comes before a drawing.** First its own screen, place, object or result; then a diagram, for what none of those can hold, such as who meets whom and when. A scene invented to stand for the idea (a landscape, a character, a metaphor) proves nothing about this product, so it is never a `show`: the claim takes one of the first two or stays type. What the visitor uses today may be shown too, as it really looks to them, with no other company's product or brand in it.
-- **It shows this product doing what it really does.** A capability the product lacks is a false claim drawn instead of written, and so is a crop that hides a cost or a limit. Sample records are allowed, and an `Example` label goes in the section's `copy`.
+- **It shows this product doing what it really does.** A capability the product lacks is a false claim, and so is a crop that hides a cost or a limit. Sample records are allowed, and an `Example` label goes in the section's `copy`.
 - **Name what is seen, never how it looks**: the subject, how it starts, what changes, what it ends as. Crop, angle, layers and timing are the designer's.
 - **It works as a still.** Pick the one frame that proves the claim alone, for a reader with motion off, with no script, or scrolling past.
 - **One demonstration on the page plays**: the hero's, or the next section's, when its claim is about change over time or cause and effect. Mark it `plays: true`. Everywhere else, and where neither claim is like that, the still is the demonstration. A form or a task the visitor works isn't playing.
@@ -85,26 +88,30 @@ The kind of claim picks the demonstration:
 
 **The cut test, both ways.** Cover the picture: a sentence that only describes it goes. Cover the words: someone can still say what the section claims, or the demonstration is the wrong one.
 
-**Then read the page as the visitor about to act.** The questions that would stop them still have a plain answer: what the action sets off, who finds out, what stays their job, whichever apply here. An answer the picture only hints at doesn't count, so a cut that took one goes back in as a line. And one name means one thing across words and pictures: two steps that could be taken for each other get two names. Where a visitor would take a label inside a product screen for something else, the line beside it says what it means, or the demonstration uses a part of the screen without it.
+**Then read the page as the visitor about to act.** The questions that would stop them (what the action sets off, who finds out, what stays their job, whichever apply) get a plain answer in a closed question (`questions[]`, its answer hidden until opened), or on the page the action leads to once you have read it there. An answer is a visible line only when a claim on the page is false or misleading without it, the law requires it in sight, or the visitor can't act without it (an address, opening hours). Then it is one short line; law-set wording stands exact, at full length. When a reader misses something, first change the picture, then a word already there.
+
+One name means one thing across words and pictures: two steps that could be taken for each other get two names. Where a visitor would take a label inside a product screen for something else, the demonstration uses a part of the screen without it, or the line beside it says what it means.
 
 ### 5. Spend the length as a budget
 
 > Purchase Rate = Desire − (Labor + Confusion)
 > — Julian Shapiro, <https://www.julian.com/guide/growth/landing-pages>
 
-Every section is labor charged to the reader, so it has to return more desire than it costs or remove confusion that was costing more. The per-section test: **which claim from step 3 does this assert, and does that claim have to be accepted before the CTA?** No to either — cut it, whatever the template lists.
+Every section and every line is labor charged to the reader. The test for each: **which claim from step 3 does this assert or prove, and does that claim have to be accepted before the CTA?** No to either, and it is cut, whatever the template lists. So is a fact's second telling, in words or in a picture. A heading and the picture or line that proves it are one telling, and the hero may carry the short form of a fact told in full below (step 6). A line that step 4 keeps in sight stays, and so does the closing action, whose heading holds a fact saved for it.
 
 What moves the budget:
 
-- **price and commitment** — more money, or a longer lock-in, raises the number of objections that must clear before the CTA, and each one is a section.
+- **price and commitment** — more money, or a longer lock-in, raises more objections before the CTA, and each one is a section.
 - **risk carried by the buyer** — irreversible, public, or touching their customers' data. Raises length *and* moves risk reversal up the page, out of the final CTA section.
-- **traffic temperature** — a most-aware visitor on a free, reversible action needs hero, one proof, CTA; every further section is pure labor. Cold traffic pays for the whole chain.
+- **traffic temperature** — a most-aware visitor on a free, reversible action needs hero, one proof, CTA. Cold traffic pays for the whole chain.
 
-Where the action is something the visitor can start on the page (a route-and-dates search, open appointment slots, an add-to-cart), the hero carries that action in its working form, not a link to a later page that has it. A visitor who arrived to do that thing spends nothing to begin.
+Where the action is something the visitor can start on the page (a route-and-dates search, open appointment slots, an add-to-cart), the hero carries that action in its working form, not a link to a later page that has it.
 
-**Words are a budget too, one per section.** The hero's is `copywriting` → *Above the Fold*; start the others near 40 running words. Where `show` carries the claim, a heading and one line are usually enough; a claim only words can carry takes what its objection needs. **The condition on a fact outranks the budget**, the hero's included: a fact too long for its place moves down the page whole, or the section runs over. In taste-skill's crawl of strong pages, the whole page ran about 290 words over 7.5 screens.
+**Words are a budget too, for the whole page.** Its visible words are those seen without opening anything, header and footer left out, those inside pictures counted apart. Count them before the deck is handed on and after every change to its copy, and return the count, beside the live page's where there is one. For part of a page, both counts cover only the sections asked for. The live count comes with the task; without it, count the strings in the route's source and name the rendered count as a gap. In taste-skill's crawl of strong pages, the whole page ran about 290 words over 7.5 screens.
 
-Where price and risk are unknown, they are given facts that did not arrive: name them as gaps and write to the shortest defensible budget rather than padding against the uncertainty.
+The hero's share is `copywriting` → *Above the Fold*; other sections stay under about 40 running words. Where `show` carries the claim, a heading and one line are usually enough. **A fact keeps the condition that makes it true**, in the hero too: one that doesn't fit with its condition moves whole, down the page or into a closed question.
+
+Where price and risk are unknown, name them as gaps and write to the shortest defensible budget.
 
 ### 6. Let importance fall down the page
 
@@ -119,17 +126,17 @@ What the designer spends a rank on, and how the drawn page is checked: `referenc
 
 ### 7. Return the deck
 
-The output is a **SECTION deck**: an ordered, closed set of sections, each carrying its id, its rank, its job, the claim it asserts, the proof attached to that claim, what it shows, the verbatim copy, and its CTA where it has one. Shape, field meanings, gap format and a worked example: `reference/section-contract.md`.
+The output is a **SECTION deck**, an ordered, closed set of sections. Shape, field meanings, gap format and a worked example: `reference/section-contract.md`.
 
-**Done when** every claim in the chain has a section, every section has one claim, every claim carries its proof or a named gap, every section has a `show` that passes the cut test, a working form in the hero, or `null`, the visitor's last questions before acting are answered, no rank breaks step 6, the headings pass the join test, and the section count matches the budget the price, risk and temperature set. For part of a page, all of this holds for the sections asked for.
+**Done when** every claim in the chain has a section, every section has one claim, every claim carries its proof or a named gap, every section has a `show` that passes the cut test, a working form in the hero, or `null`, the visitor's last questions before acting are answered where step 4 puts them, no rank breaks step 6, the headings pass the join test, the section count matches the budget the price, risk and temperature set, no fact is told twice (step 5), and the visible words are counted. On a live page whose structure stays, every live section is in its place, and each structure change these tests ask for is in the return. For part of a page, all of this holds for the sections asked for.
 
 ## What the deck leaves out
 
-- **Numbers only the business has.** This seat writes pricing-page prose and never picks a price, a tier count, or what sits in a tier. Those arrive as given facts; absent, each is a named gap and the section ships with its slot empty.
-- **Proof that was not supplied.** A customer quote, a metric, a logo, a rating, a customer count, a case-study result — each either arrived with a source or it is a gap. An unsourced proof point is fabrication, and one of them makes every other claim on the page unverifiable too. The sharpest form of this failure is the plausible placeholder: `Join 10,000+ teams` mounts and reads exactly like a fact.
+- **Numbers only the business has.** This seat writes pricing-page prose and never picks a price, a tier count, or what sits in a tier. Those arrive as given facts; absent, each is a named gap, and on a new page the slot ships empty.
+- **Proof that was not supplied.** A customer quote, a metric, a logo, a rating, a customer count, a case-study result — each either arrived with a source or it is a gap. An unsourced one is fabrication, and the plausible placeholder is the worst: `Join 10,000+ teams` mounts and reads exactly like a fact.
 - **Voice-of-customer language.** The reader's own words come from supplied research — reviews, tickets, interview transcripts. Where none arrived, the copy uses plain language and the return says which phrases are the writer's guess.
 - **Compliance and legal claims** — certifications, uptime figures, guarantees, regulatory status. Given facts, quoted exactly or named as gaps.
-- **The look.** A section names a job, what is seen and how loud it is, and carries strings. Colour, layout, component names, image direction and length-in-pixels belong to the designer downstream (`reference/drawing-the-deck.md`).
+- **The look.** Colour, layout, component names, image direction and length-in-pixels belong to the designer downstream (`reference/drawing-the-deck.md`).
 
 **The gap list is the only way a missing fact reaches a human** — the consumer of this skill has no channel to one. What a gap does to the section it sits in: `reference/section-contract.md` → *Naming a gap*.
 
@@ -142,5 +149,4 @@ All three live under `${CLAUDE_PLUGIN_ROOT}/skills/`.
 | headline formulas, section-type catalogue, CTA formula, page-type guidance | `skills/copywriting/SKILL.md` and `skills/copywriting/references/copy-frameworks.md` |
 | the line edit over copy that exists | `copy-editing/SKILL.md` → *The Seven Sweeps Framework* |
 | the audit of a page already shipped | `cro/SKILL.md` → *CRO Analysis Framework* |
-| mockups drawn around this deck | external **designer** (the bundled Claude Code `design` skill (designer loads), `landing-page`, `composition` — `${CLAUDE_PLUGIN_ROOT}/references/designer-handoff.md`) |
-| the price, the tiers, the research | the business |
+| mockups drawn around this deck | external **designer** (`${CLAUDE_PLUGIN_ROOT}/references/designer-handoff.md`) |

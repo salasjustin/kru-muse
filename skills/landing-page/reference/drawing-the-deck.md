@@ -1,6 +1,6 @@
 # drawing-the-deck — what the designer does with `rank` and `show`
 
-The deck says how loud each section is and what is seen in it. The look, crop, layers and timing are yours. The product's own design system wins over this file where it settles the point in writing.
+The deck says how loud each section is and what is seen in it. The look, crop, layers and timing are yours. The product's own design system wins over this file where it settles the point in writing. On a page that is already live the deck's sections and their order hold too: where this file would join or move one, that goes in your open questions.
 
 The craft is owned elsewhere under `${CLAUDE_PLUGIN_ROOT}/skills/`: pictures and product mocks in `composition/reference/media.md`, order inside one section in `composition/reference/hierarchy.md`, a stage tied to scrolling in `motion/reference/scroll.md`.
 
@@ -22,16 +22,18 @@ Loudness is the largest type in the section (a price or a figure counts, not onl
 ## Draw the show
 
 1. **Draw the still first**, at 1440 and at 375, and finish the page with stills only. On a phone, crop to the part that proves the claim rather than shrinking the whole. This version is what a reader gets with motion off or no script, so every claim has to read from it.
-2. **A real screen may be redrawn to be read, never to say something else.** Where its text is too small in the slot, draw that part again at a readable size from the product's own components. Rows and fields may go and the rest close up, while what is left could still stand on that screen. A cost, a limit or a condition the visitor would want to know stays, or goes back to the deck as a line. The build spec carries each picture's `alt` from the deck, since no frame shows it; when your drawing leaves out something the `alt` names, that string goes back to the deck too.
+2. **A real screen may be redrawn to be read, never to say something else.** Where its text is too small in the slot, draw that part again at a readable size from the product's own components. Rows and fields may go and the rest close up, while what is left could still stand on that screen. A cost, a limit or a condition the visitor would want to know stays, or goes back to the deck, where `SKILL.md` step 4 settles whether it is a visible line. The build spec carries each picture's `alt` from the deck, since no frame shows it; when your drawing leaves out something the `alt` names, that string goes back to the deck too.
 3. **Then the section marked `plays: true` plays.** It runs from the start to the result, each step caused by the one before, and rests on the still. Nothing else on the page plays.
    - Draw its first frame too, as a state the product really has. The page holds that frame from the first paint until the motion starts, so the result never shows and then vanishes. Where the motion can't run, the page shows the still.
    - It starts once most of it is in view, and is over within five seconds. A longer one gets a visible pause control (`accessibility-review/SKILL.md`). A stage tied to scrolling moves with the reader instead, and `motion/reference/scroll.md` sets its length.
    - The build spec's motion notes carry the start, each step and the result. A canvas that can play also gets a second frame on a notes page, named as the review copy: it may repeat there, while the built page plays it once. The still stays the design.
 4. **`show: null` stays type.** Give it a list, a figure, a table or a plain statement, sized to its words. A bare-looking section gets shorter or joins its neighbour; it never gets a picture. A logo or portrait that its `proof` names isn't one: it is evidence, and sits beside the claim.
-5. **Someone who hasn't seen the deck or the task runs the cut test.** Whoever drew a picture knows what it means, so their own pass proves nothing. Give a fresh agent, or a person, only pictures of the page, at 1440 and at 375.
+5. **Someone who hasn't seen the deck or the task runs the cut test.** Whoever drew a picture knows what it means. Give a fresh agent, or a person, only pictures of the page, at 1440 and at 375.
+   - They read every word because you asked, and will ask for more. They judge the pictures; their wish for more is no reason to add text. `SKILL.md` step 4 says how to fix what they missed, and when it earns a line.
    - First with the words covered, except those inside a picture: what does the page offer, what does each section with a picture claim, and what in a picture did they have to guess? A picture they misread is redrawn. A mark or word they had to guess, where the claim depends on it, is redrawn or goes. A new reader looks at what changed; a guess that was right and costs the claim nothing stays.
    - Then the whole page: which sentences, headings aside, only say what a picture already shows? Those go back to the deck to be cut, since the strings aren't yours to edit.
    - With no such reader to ask, your return says the test hasn't run.
+6. **Count the visible words** as `SKILL.md` step 5 defines them, on the live page before you draw and on yours when it is drawn and after every change to its copy: at 1440, `innerText` of the sections in a browser with every answer closed, less text hidden only by height or opacity, and the words inside pictures apart. Both counts go in your return, and the build spec carries the text of each closed answer.
 
 ## Ask for a picture nobody has
 

@@ -21,11 +21,14 @@ You commission the **argument** a marketing page makes: which sections it has, i
 ## Gather what only you can
 The seat cannot invent a fact and will return a gap instead, so the facts it has decide how much of the deck comes back filled. Before spawning, hand it whatever exists: **the traffic source** (what the reader clicked, and what it already told them — this places the whole deck), **the price and what's in each tier**, **proof with sources** (named customers, metrics, ratings, logos), and **research** — reviews, tickets, transcripts the copy should mirror. **Each of the four is accounted for before you spawn — handed over, or declared absent in the brief.** An absence comes back as a gap either way; declared up front, the user can answer it before the run instead of after.
 
+For a page that is already live, also hand over its sections in order with their text, its count of visible words (`${CLAUDE_PLUGIN_ROOT}/skills/landing-page/SKILL.md` step 5), and whether the task asks for a new structure.
+
 ## Dispatch — spawn the write, never run it inline
 Spawn the **`conversion-copywriter`** agent with: the page and its route, the audience and what the page is meant to get someone to do, the facts above, and the repo's `design/conventions.md` if one exists.
 
 Relay the return unedited, then:
 - **Return the gap list as questions for the PM.** Each gap is a fact someone has; the deck stays unfinished until the next task answers or the claim is cut. A missing picture is the exception: pass it on where someone has it, and hand the deck on without it, since the designer asks for it with its size.
+- **Return each structure change the seat lists as its own question,** and wait for the answers before the deck goes on. A change the owner accepts goes back to the seat.
 - **Lead with the placement.** The deck derives from an awareness stage. A stage the seat guessed is a one-line correction now and a rewritten page later.
 - **The voice is the user's.** The alternatives in the return exist for them to pick from; don't settle a headline on their behalf.
 

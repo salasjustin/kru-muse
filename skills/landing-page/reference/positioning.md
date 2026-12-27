@@ -69,5 +69,3 @@ Only then pick a formula, from `${CLAUDE_PLUGIN_ROOT}/skills/copywriting/referen
 
 - **Swap test.** Put the strongest competitor's name in it. Still true → it carries no position, only category-generic value, and any of the alternatives could run it tomorrow.
 - **Category test.** A reader who has never heard of this product: does the headline plus subhead tell them what *kind* of thing it is? If not, they have nothing to file it under, and every claim below lands on nothing.
-
-Symptoms that the position, not the copy, is what's broken: *"so what exactly is this?"* → the category is wrong or missing · constant comparison to competitors you don't consider competitors → the category frame is wrong · they love the demo and don't buy → the value isn't connected to their specific pain · heavy discounting to close → the page is reaching people who don't value what it does.

@@ -39,4 +39,4 @@ These have no seat and you never dispatch them — they run inline when the user
 - `skills/copywriting/SKILL.md` (PM loads when the task names it) · `skills/copy-editing/SKILL.md` (PM loads when the task names it) · `skills/cro/SKILL.md` (PM loads when the task names it) — on copy that already ships. A page not yet written is `conversion-copywriter`'s, routed before design (to the external designer) or build.
 - `skills/review-animations/SKILL.md` · `skills/improve-animations/SKILL.md` — motion craft review · roadmap (PM or lead `Read` when the task names that pass).
 
-Marketing copy for new pages: `conversion-copywriter` → PM → designer mockups → PM spec → engineering. In-product microcopy and flows: design spec only; technical SEO: `skills/seo-review/SKILL.md`.
+Marketing copy for new and redesigned pages: `conversion-copywriter` → PM → designer mockups → PM spec → engineering. In-product microcopy and flows: design spec only; technical SEO: `skills/seo-review/SKILL.md`.

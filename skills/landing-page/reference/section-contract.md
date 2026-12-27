@@ -10,13 +10,13 @@ The output shape of `SKILL.md` → *7. Return the deck*.
 
 The deck's order is not a layout. Three or more sections in a row drawn as text beside a picture, swapping sides, is the template zig-zag; the designer changes a section's form before the third (a full-width picture, a list, a quote, a change in width) and keeps its rank. How the designer spends `rank` and `show`: `drawing-the-deck.md`.
 
-Neither consumer reads for taste — the designer may be a person, but the deck is machine input. The deck therefore carries no rationale, no annotations and no alternatives — `copywriting` → *Output Format* produces those for a person, and they belong in the return's prose, outside the deck. Two headline options in a deck is a decision handed to an agent that has no basis to make it.
+The deck is machine input, so it carries no rationale, no annotations and no alternatives: those are for a person, and belong in the return's prose. Two headline options in a deck is a decision handed to an agent that has no basis to make it.
 
 ## Two load-bearing properties
 
-**The deck is a closed set.** It is the whole page: what is in it ships, what is not in it does not exist. The builder mounts the exact strings. A section whose slot has no string comes back as a **named gap**, so that the builder mounts an empty slot rather than text it wrote to fill the hole. Asked for part of a page, the deck holds those sections, and each section next to them marked `context: true`.
+**The deck is a closed set.** It is the whole page: what is in it ships, what is not in it does not exist. A slot with no string comes back as a **named gap**, so that the builder mounts it empty rather than writing text to fill the hole. Asked for part of a page, the deck holds those sections, and each section next to them marked `context: true`.
 
-**It is a contract, not annotated prose.** Every field is there because a downstream agent consumes it: `rank` tells the designer how loud a section is, `job` and `claim` what it is for, `show` what is seen in it, `proof` tells it what has to be visible near the claim, `copy` is mounted character-for-character, `cta` is wired. A field nothing downstream reads is prose and belongs in the return instead.
+**It is a contract, not annotated prose.** Every field is there because a downstream agent consumes it (the last column below). A field nothing downstream reads is prose and belongs in the return instead.
 
 ## Shape
 
@@ -31,7 +31,7 @@ position:                       # reference/positioning.md
   category: <the frame>
   alternative: <what they do instead>
   differentiator: <what this has that it doesn't>
-budget: <section count, and the price/risk/temperature that set it>
+budget: <section count and the price/risk/temperature that set it, or `the live page's` with each structure change the owner accepted; visible words, beside the live page's where there is one>
 gaps: [...]
 sections:
   - id: <stable slug>
@@ -58,15 +58,15 @@ sections:
 |---|---|---|
 | `placement` | the stage and level the deck was built for | the designer knows when the hero is carrying identification instead of the position |
 | `position` | the settled position the headline was cut from | nothing mounts it; it is what a later edit has to stay consistent with |
-| `budget` | the section count and why | a section added later has to displace one |
+| `budget` | the section count and why, and the page's visible words (`SKILL.md` step 5) | a section added later has to displace one, and a line added later shows in the count |
 | `id` | stable slug, never renumbered | the anchor, the component name, the gap's address |
 | `rank` | how loud the section is against the others, from its place (`SKILL.md` step 6) | the designer spends it by `drawing-the-deck.md` → *Spend the rank* |
 | `context` | a section already on the page beside the ones asked for: its `id`, its headline, and a `rank` read from its code (heading size, picture, ground); a guess goes in `gaps` as `assumed` | the designer draws its edge and judges the ranks against it; the builder leaves it as it is |
 | `job` | one clause, reader-facing | the section's form |
-| `claim` | the single assertion — the step-3 chain, one link per section. `null` only on a section that repeats an action already argued for, which is why a close carries `proof` only for a fact in its copy | a section with two claims is two sections. The hero's one claim is the job `selector.md` gives it, put as an assertion. Where that job is the mechanism or the differentiator, the claim is the position, and what this is and what sets it apart count as one. At sophistication 5 the claim is the identification `selector.md` asks for instead |
+| `claim` | the single assertion — the step-3 chain, one link per section. `null` only on a live section that makes no claim, or on one that repeats an action already argued for, which is why a close carries `proof` only for a fact in its copy | a section with two claims is two sections; on a live page that split is a structure change, and until it is accepted `claim` holds both. On a new page the hero's one claim is the job `selector.md` gives it, put as an assertion. Where that job is the mechanism or the differentiator, the claim is the position, and what this is and what sets it apart count as one. At sophistication 5 the claim is the identification `selector.md` asks for instead |
 | `proof` | the evidence, **with its source**, or the literal `show` when the demonstration is the evidence, or `gap`. A fact in the copy that the claim doesn't rest on, such as a fee, is a further item with its own source | the designer places it inside this section, beside the claim |
 | `show` | what the visitor sees happen (`SKILL.md` step 4). `null` when nothing can show the claim: the section stays type. A form or a list the visitor works in the hero has only `seen` and `source` | the designer draws it, or asks for it when `source` is `gap`; the builder mounts `alt` |
-| `copy` | slot → verbatim string. Slots are whatever the section has: `eyebrow`, `headline`, `subhead`, `body`, `items[]`, `example` (the `Example` tag on a demonstration). Words inside a product screen that is only shown are the product's own and stay in `show`, while the labels and prices of a form or a list the visitor works are slots here; code the reader copies is a `code` slot, taken from the docs or a tested call | mounted character-for-character |
+| `copy` | slot → verbatim string. Slots are whatever the section has: `eyebrow`, `headline`, `subhead`, `body`, `items[]`, `questions[]` (each a `q` and an `a`; the answer is drawn closed), `example` (the `Example` tag on a demonstration). Words inside a product screen that is only shown are the product's own and stay in `show`, while the labels and prices of a form or a list the visitor works are slots here; code the reader copies is a `code` slot, taken from the docs or a tested call | mounted character-for-character |
 | `cta`, `secondary_cta` | `label` + `href`, only where the section has one. The second is for a visitor not ready for the first | wired; the second is drawn quieter |
 
 ## Worked example
@@ -82,7 +82,7 @@ position:
   category: "shared inbox"
   alternative: "a forwarded mailbox plus a Slack channel"
   differentiator: "assignment state lives on the message, not in a second tool"
-budget: "4 sections — $12/seat/mo, cancel anytime, warm in-app traffic"
+budget: "4 sections — $12/seat/mo, cancel anytime, warm in-app traffic; 67 visible words"
 gaps:
   - field: sections[mechanism].proof
     need: "one customer's count of double or missed replies from a forwarded mailbox, with the customer's name"
@@ -123,12 +123,15 @@ sections:
     job: "clear the one thing that stalls an in-app upgrade"
     claim: "switching puts nothing at risk"
     proof:
-      - "billing terms: monthly, prorated, cancel in settings, the plan runs to the end of the period"
+      - "billing terms: monthly, cancel in settings, the plan runs to the end of the period"
       - "team setup docs: existing conversations stay in the inbox"
     show: null
     copy:
       headline: "Nothing moves."
-      body: "Your existing conversations stay where they are. Billing is monthly and prorated; cancel from settings and the team plan runs to the end of the period."
+      body: "Your conversations stay in the inbox, and you can cancel any month."
+      questions:
+        - q: "What happens when we cancel?"
+          a: "Cancel in settings, and the team plan runs to the end of the period you paid for."
   - id: close
     rank: 2
     job: "repeat the action with the risk already answered"
@@ -142,7 +145,7 @@ sections:
       href: "/settings/team/new"
 ```
 
-Four sections, because the visitor is product-aware and the price is low and reversible: no problem section — they arrived feeling it — and no social-proof bar, because it would back a claim that hasn't been made yet. The hero loses its explanation of assigning, because the picture does it; the second section loses its whole paragraph for the same reason. The terms have nothing to show and stay type. The close rises above the terms, and stays below the hero.
+Four sections, because the visitor is product-aware and the price is low and reversible: no problem section — they arrived feeling it — and no social-proof bar, because it would back a claim that hasn't been made yet. The hero loses its explanation of assigning, because the picture does it; the second section loses its whole paragraph for the same reason. The terms have nothing to show and stay type: one line holds the claim, and what a buyer asks next is closed, because no claim is false without it. The close rises above the terms, and stays below the hero.
 
 ## Naming a gap
 
@@ -155,4 +158,4 @@ gaps:
 
 `field` addresses the slot, `need` says what fact would fill it and who has it, `effect` says what ships wrong without it. Where the deck went ahead on a guess, `assumed` holds it.
 
-**A gap blocks its claim, not the deck.** The run finishes: the section ships with the slot empty and the gap named, or — where the claim cannot stand unproven — the claim is cut and the section with it, and the gap records that a section was removed. Both are outcomes. Inventing the missing fact is not.
+**A gap blocks its claim, not the deck.** The run finishes: the section ships with the slot empty and the gap named, or — where the claim cannot stand unproven — the claim is cut and the section with it, and the gap records that a section was removed. Both are outcomes on a new page; on a live one the live string stays until the owner answers. The missing fact is never invented.
