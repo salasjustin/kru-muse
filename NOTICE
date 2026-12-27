@@ -21,6 +21,7 @@ copies deviate from upstream — is in `SOURCES.md` → *Vendored resources*.
 | `cloudflare/skills` | Apache-2.0 (`LICENSE` per directory) | `skills/cloudflare/`, `skills/cf/` |
 | `honojs/skills` | MIT (`skills/hono/LICENSE`) | `skills/hono/` (its `references/` files are Kru's own) |
 | `tursodatabase/agent-skills` | MIT (`LICENSE` per directory) | `skills/turso-db/`, `skills/turso-cloud/` |
+| `Leonxlnx/cinetic` | MIT (`skills/cinetic/LICENSE`) | `skills/cinetic/` (team-adapted, not verbatim) |
 | `Leonxlnx/taste-skill`, `Leonxlnx/taste-skill-classics` | MIT | `references/ai-tells-design.md` and, from v2.6.0, techniques in `composition`, `typography`, `motion`, `ui-patterns`, `ux-copy`, `copywriting`, `copy-editing`, `landing-page`, `web-performance`, `brand-marks` and others (adapted, not verbatim; each home carries a provenance comment, list in `SOURCES.md`) |
 | `vercel-labs/web-interface-guidelines` | MIT | techniques adapted, no files vendored; each home carries a provenance comment (list in `SOURCES.md`) |
 | `pbakaus/impeccable` | Apache-2.0 | techniques adapted, no files vendored; each home carries a provenance comment (list in `SOURCES.md`) |
