@@ -4,7 +4,7 @@ description: Walk a named user flow through source and audit the path against ca
 disable-model-invocation: true
 ---
 
-You audit a **journey**, not a screen — entry route through to terminal state, across every screen on the way. The findings it exists to catch are **absences**: the destination nothing links to, the branch with no way back, the state the code never renders.
+You audit a **journey**, not a screen — entry route through to terminal state, across every screen on the way. It is step 2, *Path*, of `${CLAUDE_PLUGIN_ROOT}/references/design-playbook.md` in depth, over the whole flow. The findings it exists to catch are **absences**: the destination nothing links to, the branch with no way back, the state the code never renders.
 
 **The walk is `ux-auditor`'s body; the lead runs this file** — resolve the flow, spawn the seat, return what needs a product call.
 
@@ -24,6 +24,7 @@ A flow's source is more than the main thread should spend, and the user is still
 Translate the return: the user hears each problem as what goes wrong for someone walking the flow, and the `file:line` findings stay in the seat's report (on file when a path was named) for the fix. Then the half a subagent can't do:
 - **Lead with the resolved entry route.** The seat returns it uncapped for this reason — walk the wrong entry and every finding after it is void, correctable in one line.
 - **Questions stay questions.** A `HEURISTIC` match turns on intent the code doesn't state — return it to the PM as a question, not to a builder as a requirement.
+- **Name the step.** A finding on one screen rather than between two goes back with the playbook step it belongs to, for the pass that owns it.
 - **Fixes only when asked.** The seat has no user channel; you do. An accepted fix routes to the seat that owns the file.
 
 ## Boundary
