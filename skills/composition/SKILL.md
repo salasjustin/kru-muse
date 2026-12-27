@@ -39,12 +39,12 @@ The entries on what a person can reach, read or operate (source order, keyboard,
 Run it on every artboard before mockups publish to the PM (designer: `${CLAUDE_PLUGIN_ROOT}/references/designer-handoff.md`), and on any screen or section whose layout a UI builder touches before a build returns — a string fix, a token swap or a handler change skips it.
 
 1. **Outline the groups before placing anything.** Write the screen as a tree: page → section → group → item → part (a label and its box, a title and its meta, an avatar and its name). Every node is something the reader should perceive as one unit.
-2. **Give each depth of the tree its own space tier, strictly larger going outward.** Part-internal < item-internal < between items < between groups < between sections. A tier is a step on the repo's space ladder; two adjacent depths never share a step.
+2. **Give each depth of the tree its own space tier, strictly larger going outward.** Part-internal < item-internal < between items < between groups < between sections. A tier is a step on the repo's space ladder; two adjacent depths never share a step. The exception is three gaps inside a row, listed in the **Check** of `layout.md` → *The space around a group is larger than the space inside it*: they have measures of their own there. The same entry sets the row limit, how far apart one group's rows may sit.
 3. **Rank before styling.** Name the primary action per view (or none) and the reading order of the text; `hierarchy.md` spends that rank.
 4. **Pick each step by its neighbours.** Guess a step, then try the one either side; two of the three usually look wrong at once. When an outer one wins, re-centre on it and compare again.
 5. **Check the draft against every entry in the files the index mapped.**
 
-**Done when** every node in the tree has a gap to its siblings larger than any gap inside it, or the gaps the repo's system sets in writing; table cells pass the column check in `layout.md`; no view has more than one distinct primary action; and every entry in the loaded files has been checked against the draft.
+**Done when** every node in the tree has a gap to its siblings larger than any gap inside it (step 2's exceptions by their own measures), and no rows that the row limit measures sit past it, or the gaps are the ones the repo's system sets in writing; table cells pass the column check in `layout.md`; no view has more than one distinct primary action; and every entry in the loaded files has been checked against the draft.
 
 ## Owned elsewhere
 

@@ -44,8 +44,8 @@ The frame scrolls; the page never does. When the table holds no focusable contro
 **Why:** the margin stacks on the gap rather than replacing it. The result is off by exactly the gap — small enough to read as intentional in review, large enough to break the rhythm every other row keeps.
 **Shape:**
 ```css
-.list { display: grid; gap: var(--space-3); }
-.list > .group-end { margin-block-end: var(--space-3); } /* gap + margin: twice the gap */
+.list { display: grid; gap: var(--space-1); }
+.list > .group-end { margin-block-end: var(--space-1); } /* gap + margin: twice the gap */
 ```
 
 ## A row's active or open state never changes the label's width
@@ -93,7 +93,7 @@ The focus ring moves to the card, since the link's own box is just the title.
 ## A ledger block is one grid with its rows on subgrid
 
 **Trigger:** a label/value block, ledger, or any set of rows whose columns must line up down the block.
-**Pattern:** one grid on the block owns the column tracks; each row is `grid-column: 1 / -1; display: grid; grid-template-columns: subgrid`.
+**Pattern:** one grid on the block owns the column tracks; each row is `grid-column: 1 / -1; display: grid; grid-template-columns: subgrid`. The rows are one block, so the `row-gap` is small: `composition` → `reference/layout.md` → *The space around a group is larger than the space inside it* has its limit.
 **Default it corrects:** a grid per row with `auto` or `max-content` tracks.
 **Why:** a per-row grid sizes its tracks from that row's own contents, so the value column starts wherever each row's longest label ends — aligned in the fixture, out on the first long label.
 **Shape:**
@@ -232,7 +232,7 @@ A case of `../SKILL.md` → *Different things look different*.
 ## A rule between neighbours needs a reason spacing can't give
 
 **Trigger:** sections, rows, fields, label and value pairs or the parts of a card that have to read as separate, or a line already drawn between them.
-**Pattern:** what belongs together sits close, groups sit further apart, and nothing is drawn between them. Set both gaps by `composition` → `reference/layout.md` → *The space around a group is larger than the space inside it*. In a list of labels and values, that puts each label close to its value and more space between the pairs. Where two things would still read as one with those gaps set, take the next step in *Separate with space first, then a background step, then a border* (same file). A line comes last, and only where you can say which two things it parts.
+**Pattern:** what belongs together sits close, groups sit further apart, and nothing is drawn between them. Set both gaps by `composition` → `reference/layout.md` → *The space around a group is larger than the space inside it*. In a list of labels and values, a label stacked over its value sits closer to it than to the next pair. With the value beside its label, the columns line up and the rows stay close, inside the limit that entry sets on one group's rows. Where two things would still read as one with those gaps set, take the next step in *Separate with space first, then a background step, then a border* (same file). A line comes last, and only where you can say which two things it parts.
 **Default it corrects:** a hairline between every section, row or pair by reflex, so the page reads as boxes inside boxes; or the hairlines taken out with the gaps left as they were, so the groups run together.
 **Why:** the gaps already say what belongs together. Each line is another edge to parse, and equal lines flatten a hierarchy the spacing had already ranked.
 **Applies when:** always, even beside screens that draw lines: a line already in the repo is no reason to add another. A line in an approved mockup is built as drawn and reported to the designer. The row rules of a table (columns under headings; a list whose parts only line up isn't one) and a tab strip's joins have a reason of their own. An input's border, a focus ring, a selected state and a card's own outline aren't lines between groups. A design system that asks for the line in writing wins; a component that only draws one hasn't asked for it, so take the line off and set the gaps where you use it, leaving a library's own file as it is.
