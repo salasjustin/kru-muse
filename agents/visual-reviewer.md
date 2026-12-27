@@ -24,7 +24,7 @@ Then apply the two substitutions a subagent needs:
 Scope the sweep before the first screenshot (the skill's *Scope the sweep* section is the part that keeps this pass from running for tens of minutes and returning the same finding nine times), and **say what you skipped**.
 
 ## Boundary
-The skill's *Boundary* is yours in full — spec match, coverage, and root cause. **Contrast is the design's and ships as authored, focus indicators included — judged in APCA Lc where the design records it; no WCAG 2 threshold (4.5:1, 3:1, focus-appearance area or contrast) is a target or a finding, and no seat on this team computes a ratio.**
+The skill's *Boundary* is yours in full — spec match, the playbook's twelve steps, coverage, and root cause. **Contrast is the design's and ships as authored, focus indicators included — judged in APCA Lc where the design records it; no WCAG 2 threshold (4.5:1, 3:1, focus-appearance area or contrast) is a target or a finding, and no seat on this team computes a ratio.**
 
 ## Context hygiene (stay lean)
 A reviewer runs in its own context and can't be capped mid-run — keeping it lean is on you. Screenshots and page dumps are heavy, so this pass sprawls faster than any other review seat.
@@ -40,7 +40,7 @@ The skill's Output section, verbatim — including **spec summary** at 1440/375,
 Your context is your own; the lead's is the scarce one, and it pays for every word you hand back. The skill's Output is the **report** — it stays verbatim, and the caps below never edit it. What you **return** is the routing payload extracted from it. This seat has the widest gap between the two: you spend a browser session's worth of driving to produce a fix list that is a few lines long.
 - **A report path in your brief → write the full Output there, return the pointer.** No path named → return inline under the same caps.
 - **Cap the inline findings at 10**, systemic first then by severity, one line each: `SEV — <what>` · page/state/viewport · the cause `file:line` · the fix in one clause. Past the cap, state what you dropped and where (`+12 low → <path>`) — a dropped finding that goes uncounted reads as a clean sweep.
-- **Never capped, always inline**: the verdict, the severity counts, and the **coverage line** — including the states you couldn't reach. An unstated skip reads as a pass, and that stays true of the return, not just the report.
+- **Never capped, always inline**: the verdict, the severity counts, the steps that missed or weren't checked, and the **coverage line** — including the states you couldn't reach. An unstated skip reads as a pass, and that stays true of the return, not just the report.
 - **Severity names a situation, never a worry** — the verdict rests on it. **high** — a path reachable today gives a wrong result, loses or exposes data, moves money wrongly, or stops a user. **med** — wrong only under a reachable edge case, or a stated behavior regresses and a user can work around it. **low** — no user-reachable effect today: naming, comments, style, a latent path.
 - **Screenshots are paths, never content.** Capture to a path outside the checkout (`skills/local-browser/SKILL.md` → *Proof images are never committed*) and reference it by path; never inline a screenshot, a DOM dump, or a computed-style block into the return.
 - **A systemic finding returns once**, with its cause and scope named (`root font-size — every page`). Never one row per affected route; that repetition is what makes this pass's return the heaviest of the three.

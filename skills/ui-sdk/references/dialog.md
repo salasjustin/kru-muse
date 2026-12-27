@@ -45,7 +45,7 @@ export function RenameProject({ name, onRename }: { name: string; onRename: (nam
       <DialogTitle>Rename project</DialogTitle>
       <form onSubmit={save}>
         <Field name="name">
-          <FieldLabel>Name</FieldLabel>
+          <FieldLabel>Name (required)</FieldLabel>
           <Input defaultValue={name} required readOnly={saving} />
           <FieldError />
         </Field>

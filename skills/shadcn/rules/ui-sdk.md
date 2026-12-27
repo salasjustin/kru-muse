@@ -250,7 +250,7 @@ const [date, setDate] = React.useState<CalendarValue>(todayDate())
 
 ## Toast
 
-Render `Toaster` once near the root and call `toast()` from the `toast` component. Not `toast.add()` (Base UI) and not `sonner`.
+Render `Toaster` once near the root and call `toast()` from the `toast` component. Not `toast.add()` (Base UI) and not `sonner`. The calls below show the API; an error on the screen the person is on goes at its cause (`ui-patterns` → `reference/forms-and-mutations.md`).
 
 **Incorrect:**
 

@@ -11,7 +11,7 @@ user-invocable: false
 
 ## The method
 
-Seven steps in order; each one's output is the next one's input. Together they answer steps 1, 3, 5 and 7 of `${CLAUDE_PLUGIN_ROOT}/references/design-playbook.md` (purpose, cut, show then say, rank) for a marketing page; its other eight steps stand. Before the first, settle whether the page is new.
+Seven steps in order; each one's output is the next one's input. Together they give steps 1, 3, 5 and 7 of `${CLAUDE_PLUGIN_ROOT}/references/design-playbook.md` (purpose, cut, show then say, rank) their content on a marketing page; the designer still walks all twelve. Before the first, settle whether the page is new.
 
 **A page that is already live (visitors use it today, with its real copy) keeps its sections, their claims and their order, unless the task asks for a new structure.** The live structure is its owner's, and a redesign changes how each section shows its point. A task that asks for one structure change (defined below) opens only that one.
 

@@ -33,7 +33,7 @@ When validation runs, where focus goes, and where the error sits are `ui-pattern
   aria-invalid="true"
   aria-describedby="email-error"
 />
-<p id="email-error">Email is missing the @.</p>
+<p id="email-error">include an @</p>
 ```
 
 - `aria-invalid="true"` on the failing field, removed once fixed.
@@ -77,5 +77,5 @@ Never block paste (no `onPaste` that prevents default, no `autocomplete="off"` o
 ## Submit behavior
 
 - Keep submit enabled until the request starts. A pending control is held with `aria-disabled`, never native `disabled`, and its label stays beside the spinner: `ui-patterns` → `reference/forms-and-mutations.md` → *The control that caused the mutation reports its outcome*.
-- Announce results through a live region that is rendered while empty: *A live region stays rendered while it is empty* in the same file ([screen-readers.md](screen-readers.md) for the choice of mechanism). On failure, focus the first invalid field, which is itself the announcement. Where the first error is reported at the button, focus stays there (`ui-patterns` → *An error sits closer to what caused it than to anything else*) and the live region announces it. Reserve `role="alert"` for form-level errors not tied to a field.
+- Announce results through a live region that is rendered while empty: *A live region stays rendered while it is empty* in the same file ([screen-readers.md](screen-readers.md) for the choice of mechanism). On failure, focus the first invalid field, which is itself the announcement. Where the first error is reported at the button, focus stays there (`ui-patterns` → *An error sits closer to what caused it than to anything else*) and a live region, or an inserted `role="alert"` you have tested, announces it. Reserve `role="alert"` for form-level errors not tied to a field.
 - Warn on unsaved changes before navigation. A re-render or hydration must never reset a field's typed value or move focus out of it.

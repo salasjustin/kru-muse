@@ -98,7 +98,8 @@ The focus ring moves to the card, since the link's own box is just the title.
 **Why:** a per-row grid sizes its tracks from that row's own contents, so the value column starts wherever each row's longest label ends — aligned in the fixture, out on the first long label.
 **Shape:**
 ```css
-.ledger { display: grid; grid-template-columns: max-content 1fr; }
+.ledger { display: grid; grid-template-columns: minmax(0, max-content) 1fr; column-gap: 16px; }
+.ledger.figures { grid-template-columns: minmax(0, max-content) max-content; } /* right-aligned amounts stay beside their labels */
 .ledger > .row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
 ```
 

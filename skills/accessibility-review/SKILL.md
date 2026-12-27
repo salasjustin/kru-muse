@@ -105,7 +105,7 @@ Moving, blinking or scrolling content needs a visible pause control once it last
 
 ## Announce dynamic content
 
-Three mechanisms, three jobs. `aria-describedby` carries field-specific validation. A polite live region (`role="status"`) carries non-urgent updates not tied to a control, such as toasts and result counts. `role="alert"` carries urgent untied errors and nothing else.
+Three mechanisms, three jobs. `aria-describedby` carries field-specific validation. A polite live region (`role="status"`) carries non-urgent updates not tied to a control, such as toasts and result counts. `role="alert"` carries urgent errors not tied to a field, including one at the button that was pressed, and nothing else.
 
 Repeated polite announcements need a stable empty region rendered before its text updates. Dynamically inserted alerts vary in support, so test them on the screen readers you target. See [reference/screen-readers.md](reference/screen-readers.md).
 

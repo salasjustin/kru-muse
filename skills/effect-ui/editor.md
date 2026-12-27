@@ -1,6 +1,6 @@
 # An edit while a save is running
 
-Save as `editor.ts` in a Node ESM fixture with the [pinned version](SKILL.md), TypeScript and Node types (`"types": ["node"]`). Compile with strict NodeNext settings, `exactOptionalPropertyTypes` and ES2023. Run the emitted module directly (`import.meta.main` keeps imports side-effect free). The command returns either outcome as a message, so even the offline outcome uses `resolve`. A service with an error channel would need a failure mapping. A failure's reason can be any length, so it gets a line of its own under Save.
+Save as `editor.ts` in a Node ESM fixture with the [pinned version](SKILL.md), TypeScript and Node types (`"types": ["node"]`). Compile with strict NodeNext settings, `exactOptionalPropertyTypes` and ES2023. Run the emitted module directly (`import.meta.main` keeps imports side-effect free). The command returns either outcome as a message, so even the offline outcome uses `resolve`. A service with an error channel would need a failure mapping. A failure's reason can be any length, so it gets a line of its own under Save. "Saved" stays until the title changes, because it says the draft matches what is stored.
 
 ```ts
 import { strict as assert } from "node:assert"

@@ -32,7 +32,7 @@ Use it for context sighted users get visually: `<span class="sr-only">Opens in n
 Work down this list and stop at the first match:
 
 1. **Focus moves there anyway**, as with an opened modal or the first invalid field. Nothing extra needed; the focus move is the announcement.
-2. **Tied to a specific control**, such as a field error or character count: `aria-describedby` on the control, announced with the field.
+2. **Tied to a specific control**, such as a field error or character count: `aria-describedby` on the control, announced with the field. An error at the button that was pressed also takes 4, since focus is already on the button.
 3. **Non-urgent, not tied to a control**, such as a toast, "Saved", a result count or a loading state: `role="status"`. It equals `aria-live="polite"` plus `aria-atomic="true"` and waits for a pause.
 4. **Urgent and not tied to a control**, such as a form-level failure or session expiry: `role="alert"`. It equals `aria-live="assertive"` plus `aria-atomic="true"` and interrupts at once.
 

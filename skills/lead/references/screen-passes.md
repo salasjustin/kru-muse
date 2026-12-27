@@ -13,7 +13,7 @@ Detail for **PM-named** screen passes and Step 5 acceptance checks. The lead **d
 Hand it:
 
 1. **Approved mockups** — paths or URLs for the screens in the slice, at the frames engineering must match.
-2. **Build spec pointer** — file or link from the PM brief.
+2. **Build spec pointer** — file or link from the PM brief, with the part map's design notes when there are any, and for a marketing page the designer's `reflect-design` list.
 3. **Target** — URLs/pages and the states the spec names that mockups do not show.
 4. **Report path** — per `gates.md`.
 

@@ -32,7 +32,7 @@ Who is here, what they came for, and what they must see first, second and third 
 Follow the person through the whole task: where they arrive from, each screen, what happens after the last one, how they get back, and what a mistake costs. A job they'd say in one breath gets one way through, from its first press to a screen that shows it is all done, even when it touches many rows; doing it row by row is for changing one row. Before they press, the screen says what will happen, to what and until when. Every action that is hard to reverse gets its undo or its confirm here.
 
 - **Note:** the path in one line, `from → screens → what's next`, with the way back, then each job from step 1 with its presses and what it ends on, then each action that changes something and how it is taken back, or its confirm.
-- **Done when** every screen has a way in, a way out and a next step, every job ends on words on the screen, or, after a confirmed delete, on the state it leaves (forms → *A confirmed destructive act reports itself by the state it leaves*), and every action that is hard to reverse has an undo or a confirm.
+- **Done when** every screen has a way in, a way out and a next step, every job ends on words on the screen, or, after a confirmed destructive act, on the state it leaves (forms → *A confirmed destructive act reports itself by the state it leaves*), and every action that is hard to reverse has an undo or a confirm.
 - **Open:** flow → *Every screen states its place in the hierarchy*, *Every screen has a marked way out*, *Terminal screens hand off the next action*, *Back reflects a real, restorable state*; errors → *An irreversible action is confirmed or undoable, never neither*; `ux-copy` → *Undo beats confirmation*. With several steps in one job: states → *A multi-step flow shows the step count and current position*.
 
 ### 3. Cut
@@ -87,7 +87,7 @@ Order the groups by step 1, at the moment this frame shows. Give each group one 
 
 ### 8. Align and fit
 
-Line the groups up on shared edges, give each part the width its content needs, and close every hole. Do both widths now, with targets a thumb can hit.
+Line the groups up on shared edges, give each part the width its content needs, and close every hole. Do both widths now, 1440 and 375, with targets a thumb can hit.
 
 - **Note:** the shared edges, the widest gap inside a row, and the largest empty area with what closes it, at both widths.
 - **Done when** at both widths every part sits on a shared edge or has a reason not to, and no large empty area is unexplained.
@@ -151,8 +151,8 @@ Look at each finished frame small and gray, then at full size, as somebody who h
 
 ## Other work
 
-- **Redesign of a live marketing page.** Steps 1 to 3 start from the live page: keep its sections and their order, and count its words. A different order is a suggestion for the owner, not a change.
+- **Redesign of a live marketing page.** Steps 1 to 3 start from the live page: keep its sections and their order unless the task asks for a new structure, and count its words. Any other change of order is a suggestion for the owner, not a change.
 - **Small change.** Enter at the step the change belongs to, then run every step after it on the whole screen. A new field enters at 3; a color enters at 10.
-- **Marketing page.** `landing-page` answers steps 1, 3, 5 and 7 in more detail: the visitor, the length, the proof and what shows it, and how loud each section is. The other steps stand.
+- **Marketing page.** `landing-page` gives steps 1, 3, 5 and 7 their content: the visitor, the length, the proof and what shows it, and how loud each section is. All twelve steps are still walked, the layout pick in step 5 included.
 - **No design system yet.** Settle the look before step 10 (directions, color, depth, `design-system`), and the logo with `brand-marks`. Compare looks on one real screen that has passed step 9.
 - **Email.** The same steps, read on the rendered picture. Step 12 is mostly links and buttons.
