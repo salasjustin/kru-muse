@@ -47,7 +47,9 @@ The entries here yield to `composition/SKILL.md` → *A relation the repo's syst
 
 **Default it corrects:** a login card at six grid columns, a settings form stretched across a 1400px canvas, a sidebar sized as a percentage that grows on wide screens and cramps on narrow ones.
 **Rule:** give a component a `max-width` and let it shrink only once the viewport is narrower than that; fixed-width sidebars sized to their contents, a fluid main area with its own inner layout. A narrow thing that looks lost in a wide layout is split into columns (the supporting text beside the form), never stretched. Each section sizes to its own content, whatever width the nav spans; where a section genuinely needs the room, it takes it.
-**Check:** at the widest artboard, no form, card or text block is wider than its content needs, and no element sized in percentages gets *narrower* as the viewport widens past a breakpoint.
+A box with a visible edge ends where its content does, or fills a column no wider than a reading width (a card on a phone, a field in a form). One that runs wider holds part of its content at its far side (its button, a figure, a second column) or, while it is empty, the line that says what goes there. A row inside it still keeps its parts together. A strip one line tall, such as a notice, can span the page, and so can a marketing page's panel with its text centred, such as a closing call to action, when it is as tall as that text needs. Boxes in one set, such as plans to compare or a stack of settings panels, share the size the fullest of them needs.
+One narrow column on a wide screen suits one thing taken from top to bottom: an article, a sign-in, a form, a feed, a page of settings. Separate groups that don't need each other, a settings page's panels aside, stacked in it past the first screen while the ground beside it is bare, go side by side instead, because the reader scrolls for what the screen had room to show.
+**Check:** at the widest artboard, no form, card or text block is wider than its content needs, no narrow column makes the reader scroll past bare ground beside it to reach a separate group, and no element sized in percentages gets *narrower* as the viewport widens past a breakpoint.
 
 ## The primary audience's frame is drawn first
 
@@ -86,9 +88,23 @@ The entries here yield to `composition/SKILL.md` → *A relation the repo's syst
 
 ## Empty space is closed by something, or it is a hole
 
-**Default it corrects:** the blank stretches readers name first when a page looks wrong — text in one half of a section and plain ground in the other, a gap between sections stretched to most of a screen, a footer or a lone heading padded to `100vh`, a row of pictures of different heights top-aligned over a hole, a screen of bare ground while a reveal waits to fire.
-**Rule:** every large empty area names what closes it: a picture with the type docked at its edge, a picture at the far side of the band, type large enough to span it, a step in ground tone. If nothing does, move the section's picture into it, make the main element larger, or take the space out. When text takes one half, the other holds the section's picture, a second column, a list or a figure; in the same study about one text section in a hundred leaves half the width empty. A section is sized to its content, and full-screen height belongs only to one that fills the screen. Content is in place on the first paint; an entrance moves what is already there.
-**Check:** no stretch taller than about half a screen holds nothing, no section leaves half its width to plain ground, and the first frame of every screen shows its words.
+**Default it corrects:** the blank stretches readers name first when a page looks wrong — text in one half of a section and plain ground in the other, a gap between sections stretched to most of a screen, a footer or a lone heading padded to `100vh`, a row of pictures of different heights top-aligned over a hole, a column that starts well below its neighbour or ends well above it, a padded band for one short line, a screen of bare ground while a reveal waits to fire.
+**Rule:** bare ground has one of two causes. The first is roominess: the ground sets things apart. All of these count:
+- a gap, a page margin or the sides of a reading width
+- the ground under a page that has said all it has to
+- the rest of a navigation or list pane that runs the window's height
+- the places after the last card of an open grid
+- the ground under the shorter columns in a set of like ones, such as a board's lanes or a footer's lists of links
+
+The second is a hole: the layout kept a place, such as a column, a band, a box or a picture's height, and too little came to fill it. It happens most often on a page with little content.
+Every kept place names what closes it: a picture with the type docked at its edge, a picture at the far side of the band, type large enough to span it, a step in ground tone that holds something, a panel that stays in view while the longer column beside it scrolls, or a line that says what the person can add or open there. A picture counts only while a reader can say what it shows; one dimmed past that is plain ground (`media.md` → *Text over a photo gets its contrast from the image, not the text*). If nothing closes it, move something the page already has into it, make the main element larger, join the band to its neighbour, or drop the place and let the rest take the width. When text takes one half, the other holds the section's picture, a second column, a list or a figure; in the same study about one text section in a hundred leaves half the width empty. A section is sized to its content, and full-screen height belongs only to one that fills the screen. Content is in place on the first paint; an entrance moves what is already there.
+**Check:** at the least content each layout can hold and at the most, find the largest bare areas on the screen. Each one sets things apart or has a closer you can point to; one that does neither, and is taller and wider than the page's own gap between sections, is a hole. No gap between sections is taller than about half a screen, and the first frame of every screen shows its words. No section leaves half its width to plain ground on one side of its content, except on a page that is one narrow column (*An element takes the width its content needs*), after the last card of an open grid, or beside a line that says what the person can add or open there.
+
+## A drawn cell holds an item
+
+**Default it corrects:** five choices in a three-column grid whose lines, fill or outline carry on around the sixth place, so the reader sees a choice that is missing or didn't load.
+**Rule:** a grid that draws its cells draws one per item. Fill the last row, let the column count follow the number of items, or draw each item's own box so nothing is drawn where there is no item. Stretching the last item is only for one that differs in kind; choices of equal standing stay equal in width, or the wide one reads as recommended. An empty cell stays where being empty tells the reader something: a free slot, a day outside the month, a square on a board. An open grid of cards, with nothing drawn around the places left over, can end on a short row.
+**Check:** at every item count the data allows and at every width, each cell marked off by a line, fill or outline holds an item, or tells the reader something by being empty.
 
 ## Order on the page is order in the source
 

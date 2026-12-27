@@ -44,7 +44,7 @@ Each line: the tell, what to draw instead, the source.
 ## Layout
 
 - **Three identical cards in a row**: size and place them by what each carries. `v2 §9.C`.
-- **An empty half-screen**: a section more than a third empty inside its container reads unfinished; fill it from the product's real content or resize it. `CHANGELOG 2.5.1` (`empty-area`: warns over 35% empty, fails over 50%).
+- **An empty half-screen**: a place the layout keeps with too little in it reads unfinished. `composition` → `reference/layout.md` → *Empty space is closed by something, or it is a hole* says which bare ground is a hole and how to close it. `CHANGELOG 2.5.1` (`empty-area`, which goes by the share left empty instead).
 - **A component kit left in its default state**: radii, colors, shadows and type set from this product's tokens. `v2 §9.E` (shadcn/ui).
 - **A card inside a card**: a defect unless the design system draws that nesting in writing; separate the inner group with space or a surface step, in the order `composition` → `reference/layout.md` sets. `imp craft-floor`, `imp distill`, `imp detector nested-cards`.
 
