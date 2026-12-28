@@ -45,11 +45,13 @@ List what each screen could show or ask for, and keep what steps 1 and 2 need. R
 
 ### 4. Look
 
-Before the first frame, look at what is already there: the product's own closest screens and parts, how strong products do this same job when the screen is new, and the look anyone would guess for this kind of product.
+Write down how it should feel in two or three words: the owner's own, else the brand's written ones. With neither, a product people trust with money, health or legal matters is serious, and for any other you choose the words from who uses it and what for; either way, say in your return that they are yours and not the owner's. Every later step is held to them.
 
-- **Note:** what stays from the product, what each reference puts first, and the one thing only this product can show.
-- **Done when** every screen named was opened in this run, and the note wouldn't fit a competitor.
-- **Open:** `designer` step 1, the product's design system; handoff → *Match the existing app*, *Draw it right* (its entries on references); tells → *Before the first frame*.
+Then, before the first frame, look at what is already there: the product's own closest screens and parts, how strong products do this same job when the screen is new, and the look anyone would guess for this kind of product.
+
+- **Note:** the words and whose they are, with what they set for the typeface, corners, section shapes, pictures and wording; what stays from the product, what each reference puts first, and the one thing only this product can show.
+- **Done when** the words settle each of those five, every screen named was opened in this run, and the note wouldn't fit a competitor.
+- **Open:** `designer` step 1, the product's design system; directions → *A direction is a personality, held consistently*; handoff → *Match the existing app*, *Draw it right* (its entries on references); tells → *Before the first frame*.
 
 ## Sketch: in gray, with the real text
 
@@ -108,8 +110,8 @@ Put the worst real data in while the layout is still cheap to change: empty, one
 Set type first, then color, then depth. Values come from the product's own system. Different kinds of things look different, the same kind looks the same everywhere, and color goes where it means something.
 
 - **Note:** each kind of thing and what marks it.
-- **Done when** no two kinds could be taken for each other, every use of the accent has a meaning, step 7's order still holds on the picture made small and gray, and the frame couldn't be another product's.
-- **Open:** `ui-patterns` → *Different things look different*; hierarchy → *Text emphasis spends a size step and a colour step before weight*, *Colour never carries meaning alone*; color → *Use a token only in its role*, *One color, one meaning*, *Judge the rendered pair*; `typography`, its size, weight and line entries; tells → *Visual*, *Type*. The rest of color, and depth, only where the product has no value yet.
+- **Done when** no two kinds could be taken for each other, every use of the accent has a meaning, every other hue, in a drawing too, has a reason you can name, step 7's order still holds on the picture made small and gray, and the frame couldn't be another product's.
+- **Open:** `ui-patterns` → *Different things look different*; hierarchy → *Text emphasis spends a size step and a colour step before weight*, *Colour never carries meaning alone*; color → *A system is ramps, not colors*, *Use a token only in its role*, *One color, one meaning*, *Judge the rendered pair*, and on a marketing page *Section grounds change on purpose*; `typography`, its size, weight and line entries; tells → *Visual*, *Type*. The rest of color, and depth, only where the product has no value yet.
 
 ## Detail
 
@@ -151,8 +153,8 @@ Look at each finished frame small and gray, then at full size, as somebody who h
 
 ## Other work
 
-- **Redesign of a live marketing page.** Steps 1 to 3 start from the live page: keep its sections and their order unless the task asks for a new structure, and count its words. Any other change of order is a suggestion for the owner, not a change.
+- **Redesign of a live marketing page.** Steps 1 to 3 start from the live page: keep its sections and their order unless the task asks for a new structure, and count its words. Any other change of order is a suggestion for the owner, not a change. Unless its look is already settled, its owner picks one before the whole page is drawn (handoff → *Compare looks before drawing a whole marketing page*).
 - **Small change.** Enter at the step the change belongs to, then run every step after it on the whole screen. A new field enters at 3; a color enters at 10.
-- **Marketing page.** `landing-page` gives steps 1, 3, 5 and 7 their content: the visitor, the length, the proof and what shows it, and how loud each section is. All twelve steps are still walked, the layout pick in step 5 included.
+- **Marketing page.** `landing-page` gives steps 1, 3, 5 and 7 their content: the visitor, the length, the proof and what shows it, and how loud each section is. All twelve steps are still walked, the layout pick in step 5 included, and the first run on a new page ends at two looks (handoff → *Compare looks before drawing a whole marketing page*).
 - **No design system yet.** Settle the look before step 10 (directions, color, depth, `design-system`), and the logo with `brand-marks`. Compare looks on one real screen that has passed step 9.
 - **Email.** The same steps, read on the rendered picture. Step 12 is mostly links and buttons.

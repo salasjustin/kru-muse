@@ -10,6 +10,7 @@
      - the good example under *One colored action per view* in `color/color-usage.md` puts Cancel first, as `type="button"`, and Save last
        (`ui-patterns` → `reference/forms-and-mutations.md` → *A panel holds one primary press, its secondary beside it*).
      - upstream's `better-accessibility` and `better-ui` routes point at `accessibility-review`, `design-system` and `depth.md`; `reporting.md` is kept for a standalone review.
+     - the second paragraph of *A system is ramps, not colors*, on what a page spends its color on, is not upstream: repo-authored, kept on a re-sync.
      - *Section grounds change on purpose* is not upstream: technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → `references/scene.md`, `grounds.md`, `sections.md`, MIT © 2026 Leonxlnx;
        its L* and screen-length thresholds are kit values and are left out, so a re-sync keeps the entry as written.
      re-sync: re-download the pinned folder from https://github.com/jakubkrehel/skills, diff against this copy, re-apply the adaptations above. -->
@@ -31,6 +32,8 @@ For a new system, `oklch()` is the best default, because its numbers behave the 
 ## A system is ramps, not colors
 
 One neutral ramp, one accent ramp and only the status ramps the product actually renders. A `warning` ramp nothing imports is maintenance for zero pixels. A second accent hue earns its place only when two things must be distinguishable at a glance. Otherwise use more steps of the one accent ramp.
+
+A page spends the same ramps in everything drawn on it: grounds, panels, numbered dots, illustrations. By default that is the brand color in its shades, and the neutrals. Any other hue needs a reason you can name. "Warmer" isn't one, "a coin is gold" isn't one in a drawing, and a status color that marks no status isn't one either. In one hue, lightness does the telling apart: what the drawing is about takes steps far in lightness from its panel, dark and middle ones on a pale panel, pale and middle ones on a dark one. Real things keep their own colors: the product's own screen as it really looks, a logo or payment mark, a photo, another company's site inside a screen, a status. A brand whose written system has more colors keeps them, each in the role the system gives it, and an owner who asks for more colors gets them.
 
 ## Every step has a job
 
@@ -68,9 +71,9 @@ The space is a look, not a correctness setting. Default to `in oklab`, and reach
 
 ## Section grounds change on purpose
 
-Every section after the hero stands on the page ground. A page takes one other ground at most (its opposite ground or the brand colour), for one run of neighbouring sections; grounds that alternate section by section chop the argument into slides. A short section between two of one ground takes that ground too. Between two grounds close in lightness, blend; between two far apart, cut hard at the section edge with no border rule, since a crossfade between far grounds passes through a muddy middle.
+Every section after the hero stands on the page ground. A page takes one other ground at most (its opposite ground, a neutral close to its own, or a step of the brand colour), for one run of neighbouring sections; grounds that alternate section by section chop the argument into slides. A short section between two of one ground takes that ground too. Between two grounds close in lightness, blend; between two far apart, cut hard at the section edge with no border rule, since a crossfade between far grounds passes through a muddy middle.
 
-The brand colour as a ground is spent small: one section of about a screen, whose content fills it, and only where the brand colour is muted; a saturated accent stays on buttons, links and one figure. Never put it under a form or under prices, where it drowns the one accent and makes fields and figures harder to read. The ink on it is a recorded pair like any other.
+The brand colour at full strength is a ground spent small: one section of about a screen, whose content fills it, and only where the brand colour is muted; a saturated accent stays on buttons, links and one figure. Never put it under a form or under prices, where it drowns the one accent and makes fields and figures harder to read. The ink on it is a recorded pair like any other.
 
 ## Before you finish
 

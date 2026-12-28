@@ -47,13 +47,22 @@ A single layout, refined, is never compared with anything, so its first weakness
 - Compare them as the playbook's step 5 says: read each one cold, then walk the path through it as the person. Pick one with a reason from the why list, and finish only that one.
 - The others stay on a `Directions` page, one line each on why not, until the PM's approval. Where the brief itself asks for a quick comparison in local files, they stay as files beside the pick, and the return gives the same line for each. A pick that turns on a product call goes to the open questions with a recommendation.
 
+## Compare looks before drawing a whole marketing page
+
+A page can pass every check and still be one its owner dislikes, and after a full page that costs the most. For a new marketing page, or a redesign whose look the owner hasn't settled, the first run ends at two looks:
+
+- Draw the hero and two or three sections in each, at 1440 and at 375. Both fit how the page should feel (playbook step 4), and they differ in the kind of picture, the type, the density and the layout, as far as the brand's system leaves them open, not only in color; the sections, their order and their words are the same. Both are finished frames, and until the owner chooses, both count as picked: the look-back walks and fixes both, the outside readers judge both, and neither goes on the `Directions` page.
+- Say which one you recommend and why. Outside readers tell you what a picture says and what is broken (`${CLAUDE_PLUGIN_ROOT}/skills/landing-page/reference/drawing-the-deck.md` → *Draw the show*); which look they like better decides nothing. What they called the company goes to the owner word for word, with the two looks: "a children's savings app" is a warning about a page that should feel like a bank. The PM takes the choice to the owner.
+- The rest is drawn in the look the owner picks, with what they said about it applied to every section.
+- **When the owner dislikes the whole look, start again** from the brief and the owner's words, with a designer who didn't draw it. Fixing only the parts they pointed at keeps the look they turned down.
+
 ## Canvas and the bundled Claude Code `design` skill (designer loads)
 
 **No `design` skill and no doop tools:** the bundled skill needs Claude Code v2.1.265 or later and a session where artifacts are available (the conditions: [artifacts → Availability](https://code.claude.com/docs/en/artifacts#availability)), and `disableBundledSkills` turns it off. A session with neither it nor doop tools to draw on (a canvas the brief names, or one this run creates) stops before the first frame and tells the PM in the final message that the design needs one of the two; it does not substitute loose HTML or PNGs for mockups.
 
 Invoke the bundled Claude Code `design` skill (designer loads) for artboards and publish:
 
-- **Directions at bootstrap, screen mockups after** — 2–4 genuinely different directions when the look is unsettled, on one real screen that has passed the playbook's step 9; draw in the system's values once a system exists. Directions compare the look; *Compare layouts before finishing one* compares how one screen is laid out, in the system's grays. Once one is picked or recommended, the others go on the `Directions` page as well.
+- **Directions at bootstrap, screen mockups after** — 2–4 genuinely different directions when the look is unsettled, on one real screen that has passed the playbook's step 9; draw in the system's values once a system exists. Directions compare the look (a marketing page's as *Compare looks before drawing a whole marketing page* says); *Compare layouts before finishing one* compares how one screen is laid out, in the system's grays. Once one is picked or recommended, the others go on the `Directions` page as well.
 - The **screen inventory** drives the artboard list — every screen and state gets a frame at the viewports the brief names, except states the build spec marks no mockup.
 - Marketing pages: draw around the **SECTION deck** from engineering's `conversion-copywriter` (via the PM) at real length, not placeholder copy. Its `show` says what is seen in each section and its `rank` how loud the section is; both are spent and checked as `${CLAUDE_PLUGIN_ROOT}/skills/landing-page/reference/drawing-the-deck.md` says.
 - **Research and IA:** load `user-research` / `research-synthesis` when the brief needs discovery; the playbook opens `ux-principles` and `ux-copy` at the steps they belong to.

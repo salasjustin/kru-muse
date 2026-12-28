@@ -22,9 +22,9 @@ Values craft, for drafting canvas directions from nothing.
 
 ## A direction is a personality, held consistently
 
-**Default it corrects:** 2–4 directions that differ only in accent hue, or one direction mixing sharp and rounded corners.
-**Rule:** a personality is carried by concrete levers moved together: the face (a serif reads classic or elegant, a rounded sans playful, a neutral sans lets other levers speak), the colour (blue safe, gold expensive, pink light-hearted), the radius (none formal, small neutral, large playful), and the voice of the copy (whose words are `ux-copy`'s). Every direction commits each lever one way and holds it on every artboard. The audience's own familiar sites are a fair guide to the register; a direct competitor's look is not.
-**Check:** the directions differ on at least two levers each, and no artboard mixes radii families.
+**Default it corrects:** 2–4 directions that differ only in accent hue, one direction mixing sharp and rounded corners, or a serious product drawn like a children's app because each picture was clear on its own.
+**Rule:** start from the words for how it should feel (`${CLAUDE_PLUGIN_ROOT}/references/design-playbook.md` step 4). They are carried by concrete levers moved together: the face (a serif reads classic or elegant, a rounded sans playful, a neutral sans lets other levers speak), the colour (blue safe, gold expensive, pink light-hearted), the radius (none formal, small neutral, large playful), the shape of sections (straight edges on one grid formal, curves and blobs playful), the pictures (real screens, records, places and people serious; cartoon objects and characters playful, in any colour), and the voice of the copy (whose words are `ux-copy`'s). Every direction commits each lever one way and holds it on every artboard. The audience's own familiar sites are a fair guide to the register; a direct competitor's look is not. A costume isn't a personality: a navy band, stone columns and a handshake say "institution" about anyone, where plain levers and checkable facts say it about this one.
+**Check:** the directions differ on at least two levers each, no artboard mixes radii families, and someone shown a still, asked what kind of company this is, gives an answer the words allow.
 
 ## Variants of one piece move along one axis
 

@@ -31,6 +31,7 @@ position:                       # reference/positioning.md
   category: <the frame>
   alternative: <what they do instead>
   differentiator: <what this has that it doesn't>
+tone: <how the page should feel, in the owner's words, else the brand's, and whose they are; with neither, `serious` where people trust it with money, health or legal matters, else `gap`>
 budget: <section count and the price/risk/temperature that set it, or `the live page's` with each structure change the owner accepted; visible words, beside the live page's where there is one>
 gaps: [...]
 sections:
@@ -58,6 +59,7 @@ sections:
 |---|---|---|
 | `placement` | the stage and level the deck was built for | the designer knows when the hero is carrying identification instead of the position |
 | `position` | the settled position the headline was cut from | nothing mounts it; it is what a later edit has to stay consistent with |
+| `tone` | two or three words for how the page should feel, and whose they are | the designer holds the type, corners, section shapes, pictures and wording to it, and the drawn page is checked against it (`drawing-the-deck.md` → *Check the drawn page*) |
 | `budget` | the section count and why, and the page's visible words (`SKILL.md` step 5) | a section added later has to displace one, and a line added later shows in the count |
 | `id` | stable slug, never renumbered | the anchor, the component name, the gap's address |
 | `rank` | how loud the section is against the others, from its place (`SKILL.md` step 6) | the designer spends it by `drawing-the-deck.md` → *Spend the rank* |
@@ -66,7 +68,7 @@ sections:
 | `claim` | the single assertion — the step-3 chain, one link per section. `null` only on a live section that makes no claim, or on one that repeats an action already argued for, which is why a close carries `proof` only for a fact in its copy | a section with two claims is two sections; on a live page that split is a structure change, and until it is accepted `claim` holds both. On a new page the hero's one claim is the job `selector.md` gives it, put as an assertion. Where that job is the mechanism or the differentiator, the claim is the position, and what this is and what sets it apart count as one. At sophistication 5 the claim is the identification `selector.md` asks for instead |
 | `proof` | the evidence, **with its source**, or the literal `show` when the picture is the evidence (a symbol never is), or `gap`. A fact in the copy that the claim doesn't rest on, such as a fee, is a further item with its own source | the designer places it inside this section, beside the claim |
 | `show` | what the visitor sees happen (`SKILL.md` step 4). `null` when nothing can show the claim: the section stays type. A form or a list the visitor works in the hero has only `seen` and `source`. A real screen nobody has captured yet is named in `source`; `gap` is for a picture the product can't give | the designer draws it, or asks for it when `source` is `gap`; the builder mounts `alt` |
-| `copy` | slot → verbatim string. Slots are whatever the section has: `eyebrow`, `headline`, `subhead`, `body`, `items[]`, `questions[]` (each a `q` and an `a`; the answer is drawn closed), `example` (the `Example` tag on a picture). Words inside a product screen that is only shown are the product's own and stay in `show`, while the labels and prices of a form or a list the visitor works are slots here; code the reader copies is a `code` slot, taken from the docs or a tested call | mounted character-for-character |
+| `copy` | slot → verbatim string. Slots are whatever the section has: `eyebrow`, `headline`, `subhead`, `body`, `items[]` (in a range each has its `name`, then either `more`, the line it shows when open, and its own `show`, or a `cta`; one has `open: true`, and the section's `show` is left out), `questions[]` (each a `q` and an `a`; the answer is drawn closed), `example` (the `Example` tag on a picture). Words inside a product screen that is only shown are the product's own and stay in `show`, while the labels and prices of a form or a list the visitor works are slots here; code the reader copies is a `code` slot, taken from the docs or a tested call | mounted character-for-character |
 | `cta`, `secondary_cta` | `label` + `href`, only where the section has one. The second is for a visitor not ready for the first. Where each entry in `items[]` has its own action (a button per plan, a link per audience), the entry carries its own `cta` with the same two fields | wired; the second is drawn quieter |
 
 ## Worked example
@@ -82,6 +84,7 @@ position:
   category: "shared inbox"
   alternative: "a forwarded mailbox plus a Slack channel"
   differentiator: "assignment state lives on the message, not in a second tool"
+tone: "calm, exact (the brand's)"
 budget: "4 sections — $12/seat/mo, cancel anytime, warm in-app traffic; 67 visible words"
 gaps:
   - field: sections[mechanism].proof
