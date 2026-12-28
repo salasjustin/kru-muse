@@ -4,8 +4,8 @@
      (MIT), `references/frameworks/dunford-positioning.md`, which condenses April Dunford,
      *Obviously Awesome* (2019). Dropped: the cross-functional workshop format, which assumes a
      room of humans and hours this seat does not have, and its `brand-brief.md` pipeline, which
-     this repo has no equivalent of. Added: *Cutting the headline* and the two tests, which the
-     source does not carry. -->
+     this repo has no equivalent of. Added: *Cutting the headline*, *Sort the
+     product's parts* and the two tests, which the source does not carry. -->
 
 Positioning is context-setting — the frame that makes a product's value obvious to the people who care most about it. Good positioning sets off assumptions that are true; bad positioning sets off assumptions that are false, and every claim further down the page is then spent undoing them.
 
@@ -41,6 +41,28 @@ The context that makes the value obvious. Declaring a category makes the custome
 
 Three styles: **head-to-head** (take the leader in an existing category; needs clear differentiators) · **niche** (own a subsegment — the default for a startup) · **new category** (invent the frame; the most expensive and the highest variance). The great majority of tech companies that reached an IPO positioned inside existing markets rather than inventing one, and a niche of an existing category beats a new category for almost everyone.
 
+## Sort the product's parts
+
+The unique attributes say what the alternatives lack, never what the product is. A page built from them alone leaves out the parts every visitor expects, or lines them up as logos, and nobody can tell that the product does the whole job.
+
+So write the job this product does, as it is sold, in one line, from the visitor's first step to their last, including each step it does that they need another tool for today. (On a page about one feature or one offer, it is the job that feature or offer does. An about page argues for the people behind it, so its hero shows them and nothing is sorted. Outside software, the thing, place, event or work people come for is itself the core: a picture of it whole, in use, being done or finished, or of the people who do it, shows the job, and booking it, paying for it or having it delivered is no part of the job.) Then ask of each part: **take it away, and does this product still do that whole job?**
+
+| without it | the part is | where it goes |
+|---|---|---|
+| the job stops, or the visitor finishes it by hand or in another tool | **core**, whoever makes it and whichever account it runs on | at work in the hero (`SKILL.md` step 4). A page that opens on the problem shows it in the first section below the hero that brings in the product, even when a line in the hero names the product |
+| the job still gets done, and a link to another product the visitor already uses is gone | a **connection** | a line, or an Integrations section (below) |
+| the job still gets done, only less well or on worse terms | a **difference** if the alternatives lack it; if not, a plain feature, which gets a place only by the act test (`SKILL.md` step 3) | the headline (*Cutting the headline*), and the section that claims it |
+
+When a link could be either, ask where its step gets done: inside this product, it is core; in the other product, it is a connection. A part can be core and a difference at once, when the alternatives send the visitor elsewhere for it: then the words may say it and the hero still shows it.
+
+- **A core part is named by what it does for the visitor**, not by its supplier: "card payments", not the card processor. The supplier's mark appears only where the real screen has it, such as on a payment button.
+- **Four core parts at most.** More than that is a list of features: join the ones that do one step of the job together.
+- **A core part never stands under a heading for extras** ("Integrations", "Add-ons", "Works with"). There it says that the product needs help to do its job.
+- **Integrations holds connections and nothing else.** One or two take a line in the section they serve. More earn a section only when finding their own tool there makes visitors readier to act (`SKILL.md` step 3).
+- **Where the job is itself to connect other products, to work inside one, or to work on records the visitor already keeps in one** (a bank's transactions, a shop's orders), that is the core, and those products are what it works on. They keep their own names. The hero shows something passing between two of them, the product at work inside its host, or those records at work here. The full list of them isn't a core part: visitors look their own bank or tool up in it, so with three or more it gets a section, stays in sight, and may be headed "Integrations" or "Works with".
+
+A part nobody can place from the facts at hand is a named gap.
+
 ## The five are facts, not judgments
 
 Each component is a claim about a market this seat cannot observe. Supplied — in the brief, a product-marketing file, research — use it. Derivable from the repo or the product itself (what it integrates with, who it authenticates, what it charges for) — use it and state the derivation. Otherwise it is a **named gap**, and the largest one is competitive alternatives: a page positioned against an invented alternative is worse than a page that admits it doesn't know what it is beating.
@@ -57,7 +79,7 @@ The step the source stops short of. Each component has a place on the page:
 | **best-fit customer** | the qualifier, *for <who>*, used when the category alone doesn't qualify the reader |
 | **competitive alternative** | what the headline has to beat. Named explicitly in the subhead or a comparison section; rarely in the headline itself |
 
-**The headline carries one component as its subject and at most one as a modifier. The subhead carries the rest.** Which one leads is set by the sophistication level from `selector.md`, not by taste:
+**The headline carries one component as its subject and at most one as a modifier. The subhead carries the rest.** Whichever leads, the two together name the job the product does, because the picture beside them shows that job (`SKILL.md` step 4); on a page that opens on the problem (unaware or problem-aware, `selector.md`), they name the problem instead, and on an about page, who is behind it. A difference the job doesn't show (it's yours, it's free) stays in these words, or gets a section of its own. Which one leads is set by the sophistication level from `selector.md`, not by taste:
 
 - **level 1–2** → value leads. The outcome is the news.
 - **level 3–4** → the unique attribute leads. The mechanism is what makes a worn-out claim credible again.

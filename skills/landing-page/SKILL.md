@@ -4,7 +4,7 @@ description: Landing page structure — the one act a marketing page argues for,
 user-invocable: false
 ---
 
-<!-- the working-form hero action is technique adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0. The join test in step 3 is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/story.md`, MIT © 2026 Leonxlnx. The kinds of claim in step 4 and the word count in step 5 are adapted from the same repo (main, sha 033b4aa) → upstream `references/story.md` and `references/picture-idea.md`; its size jump partway down the page is left out, because step 6 says the opposite. -->
+<!-- adapted: the working-form hero from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0; from `Leonxlnx/taste-skill`, MIT © 2026 Leonxlnx, the join test in step 3 (sha bada7b7) and the kinds of claim in step 4 and the word count in step 5 (sha 033b4aa) → upstream `references/story.md`, `references/picture-idea.md`. -->
 # landing-page — which structure the page gets, and what earns a place on it
 
 `${CLAUDE_PLUGIN_ROOT}/skills/copywriting/references/copy-frameworks.md` is a menu of section types and page templates. This skill decides which of them the page gets, and hands them on. The sentences are `copywriting`'s.
@@ -17,10 +17,10 @@ user-invocable: false
 
 - **The act** is what the page's main button does, on this visit.
 - **The reason is theirs before they arrive**: what they keep saying, complaining of or turning down, in research or in the words they search with. A fact about the product is never the reason; it proves that the act gets them what the reason names. A reason you guessed goes in `gaps`, as `assumed`.
-- **What has to change first**: their mood (they don't care yet), their mind (they aren't convinced), or their willingness to act (they agree, and put it off). They change in that order: the page starts at the first one missing and gives it the most room.
+- **What has to change first**: their mood (they don't care yet), their mind (they aren't convinced), or their willingness to act (they agree, and put it off). They change in that order, and the first one missing gets the most room.
 - **What leads**: the reasoning, a feeling, or who is speaking. One leads, and one more may support it. Where two proofs clear a doubt equally well, step 3 takes the one that fits the lead.
 - **The promise looks ahead**: what the visitor will have or be able to do once they act. How the product is built comes in only as what makes that possible (`reference/selector.md`, levels 3 and 4).
-- **A reason, never pressure**: offer the choices the visitor really has, and threaten no harm for not acting. A comparison includes the difference that matters most to the choice, even where the other side wins it. What today's way costs may be said, with its source.
+- **A reason, never pressure**: offer the choices the visitor really has, and no threat. A real deadline is a fact. A comparison includes the difference that matters most to the choice, even where the other side wins it. What today's way costs may be said, with its source.
 
 If step 1 places a different visitor, write the line again. **Where visitors come to weigh or to follow something** (plans, a comparison, steps they carry out there), the specifics are the argument, and everything the choice or the task turns on stays in full.
 
@@ -35,7 +35,7 @@ Seven steps in order. On a marketing page they fill steps 1, 3, 5 and 7 of `${CL
 
 ### 1. Place the visitor
 
-Two axes, both Eugene Schwartz, *Breakthrough Advertising* (1966):
+Two axes, both Eugene Schwartz's:
 
 - **awareness** — what the reader already grants: unaware → problem-aware → solution-aware → product-aware → most-aware. Sets where the page starts and how far it has to travel.
 - **sophistication** — how many times this market has already heard a claim like this one, on a five-level ladder. Sets what the headline has to do to still be read.
@@ -56,7 +56,7 @@ Sophistication is read off the market the same way: how many direct competitors 
 
 ### 2. Settle the position, then cut the headline
 
-Positioning starts from **competitive alternatives**: what the customer does if this product doesn't exist. The five components in order, and the cut from them to headline and subhead: `reference/positioning.md`.
+Positioning starts from **competitive alternatives**: what the customer does if this product doesn't exist. The five components in order, and the cut from them to headline and subhead: `reference/positioning.md`. Then sort the product's parts (same file): the **core**, which its whole job can't be done without, its differences, and its connections to other products.
 
 The gate, before a headline leaves: **swap a competitor's name into it.** If it stays true, it carries no position.
 
@@ -67,8 +67,8 @@ A claim lands only once the claims it depends on are accepted. Build that chain 
 1. List the claims between the visitor and the act, in dependency order — *this problem costs me something* → *it is solvable* → *solvable this way* → *by this product* → *for someone like me*. Drop the links this visitor already grants (step 1).
 2. Against each claim, name the doubt that blocks it and the **one** piece of evidence that clears it.
 3. That ordering is the section order. A claim with no dependants and no doubt is not a section.
-4. **The act test.** Ask of each section: *does it leave this visitor readier to do the act?* True, useful or wished for by a reader isn't enough. What the product can read or change, its limits, how it handles data and the instructions for it are told where the person acts, or on a help page, unless that is what the argument's reason asks for (messages nobody else can read). Two parts of this page count as where the person acts, as nobody can act without passing them: the form itself, and a panel the act's own first step opens (picking the app to connect). Answers a visitor can leave closed and still act don't count. What step 4 keeps in sight stays. So does a section the owner orders, held to one claim, and your return says it fails this test.
-5. **A worry gets a section only when it stops most of these visitors from acting at all.** Research or lost sales show that, or the act itself does because it can't be taken back (posting a passport). The section is then one short claim with one proof, never a second assurance, and a page has one such section at most. The close may still state one term of the offer beside its price. Any other worry is answered at the step where it comes up.
+4. **The act test.** Ask of each section: *does it leave this visitor readier to do the act?* True, useful or wished for by a reader isn't enough. What the product can read or change, its limits, how it handles data and the instructions for it are told where the person acts, or on a help page, unless that is what the argument's reason asks for (messages nobody else can read). Two parts of this page count as where the person acts, as nobody can act without passing them: the form itself, and a panel the act's own first step opens (picking the app to connect). A list of closed answers anywhere else doesn't count. What step 4 keeps in sight stays. So does a section the owner orders, held to one claim, and your return says it fails this test.
+5. **A worry gets a section only when it stops most visitors from acting at all.** Research or lost sales show that, or the act itself does, by risking what they can't do without (posting a passport). The section is then one short claim with one proof, never a second assurance, and a page has one such section at most. The close may still state one term of the offer beside its price. Any other worry is answered at the step where it comes up.
 6. **The join test.** Read the headings alone, in order; a plain label heading is read as the claim line under it. Between each pair one word must fit: *so*, *but*, *then*, *which means*. Where only *and* fits, reorder, merge, or give the second a reason to follow the first.
 
 **The proof sits in the section that asserts the claim**, not in a proof block elsewhere on the page. A logo bar at position 2 backs no claim, because nothing has been asserted yet, and a testimonial three sections below its benefit arrives after the reader decided. A seal or a badge is proof like any other: it goes in the section whose heading or line makes the claim it backs, and in the hero only when the hero's own words make it. A label that only names the seal or its owner makes no claim; a line over a row of logos that says who uses the product is that row's claim. The types are in `cro` → *5. Trust Signals and Social Proof*.
@@ -95,11 +95,11 @@ A visitor believes what they see or try over what they read, and gives each sect
 | who is behind it | the people themselves, at their own work |
 | terms, a price, a guarantee | nothing: it stays type, unless the visitor works it in the hero (below) |
 
-- **The picture says what its heading says** (under a plain label, what the claim line says), the hero first. Write "the heading says X, the first thing I see is Y". When Y is something else, however true, it belongs to the section that claims it, and this one needs another picture. In a range, Y is one of the items it names.
+- **The picture says what its heading says** (under a plain label, its claim line; in the hero, the job, problem or people it names). Write "the heading says X, the first thing I see is Y". When Y is something else, however true, it belongs to the section that claims it, and this one needs another picture. In a range, Y is one of the items it names.
 - **A real thing (a screen, a place, a person at work) only where it says the idea by itself.** Cover the words and look: a table of bookings says "bookings", never "your regulars come back", however real it is. Where it doesn't say it, use a graphic instead: **a diagram** where the idea is how something works, otherwise **one plain symbol**, a single familiar object. A drawn scene (a landscape, an invented figure acting the idea out, objects arranged to tell a story) is never a `show`, and neither is decoration that explains nothing. A symbol explains and never proves: its claim keeps a fact as proof, and the symbol promises nothing the product doesn't do. One or two on a page. What makes each work: `${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/media.md` → *A product mock shows this product, readably*, *A diagram is for connections*, *A symbol says one idea at a glance*.
-- **The hero shows the first of five that fits: a working form, its headline's promise happening, a diagram where the headline says how it works, a symbol, or `null`.** The working form is what the visitor came to use, started on the page (a route-and-dates search, open appointment slots, the plans to choose from), never an email box or a link to a later page that has it; the cut test skips it. The promise happening is more than what it leaves behind: a finished report is a picture of a report, and the pile it came from beside it says what the product does.
+- **The hero shows the core at work** (step 2; a page that opens on the problem does it where the product comes in; an about page shows its people): one picture of the job being done, each core part doing its share in it. The parts are seen, never listed under the headline; one the picture can't hold goes in the supporting line. Take the first that fits: a working form, the job happening, a diagram where the headline says how it works, a symbol only where no picture could show the job (cover that pays out years later), or `null`. The working form is what the visitor came to use, started on the page (a route-and-dates search, open appointment slots, the plans to choose from), never an email box or a link to a later page that has it; the cut test skips it. In software, the job is more than what it leaves behind: a finished report is a picture of a report, and the pile it came from beside it says what the product does.
 - **A range names every item and opens one**: the one most of its visitors came for, with one line and one large picture. The others open the same way on a tap, or lead to a page of their own, and what opens them does what people expect of it: an item that unfolds does so under its own name and changes nothing else, and names that change one panel are tabs (`${CLAUDE_PLUGIN_ROOT}/skills/ux-principles/reference/signifiers-and-affordances.md` → *Match the convention rather than inventing one*). A small item goes inside a bigger one: eight features make three names (before a stay, each morning, each month), and each opens on one picture that shows its few. A list of plain names looks unfinished, in boxes and groups too. What the visitor compares (plans, prices) or must know to act stays in sight.
-- **It shows this product doing what it really does.** A capability the product lacks is a false claim, and so is a crop that hides a cost or a limit no note gives (below). What the visitor uses today may be shown too, as it really looks, with no other company's product or brand in it. Sample records are allowed, and an `Example` label goes in the section's `copy`.
+- **It shows this product doing what it really does.** A capability the product lacks is a false claim, and so is a crop that hides a cost or a limit no note gives (below). Today's way may be shown too, as it really looks, with another company's product only where this one works in it or connects it. Sample records are allowed, and an `Example` label goes in the section's `copy`.
 - **Name what is seen, never how it looks**: the subject, how it starts, what changes, what it ends as; for a symbol, the thing and the idea it stands for. Crop, angle, layers and timing are the designer's.
 - **At most one picture plays, and a section of steps has the first call on it.** A section that tells how something happens, step by step, gets it: one story from the first step to the result, with one thing carried through every step (an order, a parcel), never a card or a still for each. The hero's picture then stays still, and a second section of that kind shows its result, not its steps. With no such section, it is the hero's, or the next section's, when its claim is about change over time or cause and effect. Mark it `plays: true`. A form or a task the visitor works isn't playing.
 - **`show: null` is a finished answer**: readers skip a picture that adds nothing (<https://www.nngroup.com/articles/photos-as-web-content/>).
@@ -110,7 +110,7 @@ A visitor believes what they see or try over what they read, and gives each sect
 
 - **A note says when the claim holds, and never takes it back.** A claim that isn't true for most of the visitors it is made to is false with any note, and is cut.
 - **One mark to a claim.** A section that needs three has too many claims. In a table of plans the limits are what the visitor compares: they stay in its cells, unmarked.
-- **Three things stay in sight**, each where it is needed and, law-set wording aside, in one short line: the price and terms at the spot where someone pays or signs up (a plan to pick, a form to send, and not a waitlist or a button that only leads there); wording the law requires in sight, exact and at full length; and what the visitor can't act without (an address, opening hours). Which conditions the law wants in sight is the owner's answer. Until it is given it is a gap, which holds up going live and not the drawing.
+- **Three things stay in sight**, each where it is needed and, law-set wording aside, in one short line: the price and terms at the spot where someone pays or signs up (a plan to pick, a form to send, and not a waitlist or a button that only leads there); wording the law requires in sight, exact and at full length; and what the visitor can't act without (an address, hours, the area served). Which conditions the law wants in sight is the owner's answer. Until then it is a gap, which holds up going live, not the drawing.
 
 **Then read the page as the visitor about to act.** What they'd ask next (what the action sets off, who finds out, what stays their job) belongs where the person acts (step 3). Read it there, and where it isn't said, name the gap. A closed question here (`questions[]`) is only another form for the one worry step 3 allows, or for what visitors came to weigh. **A test reader's question is no reason to add anything.** When a reader misses something the page does say, change the picture first, then a word already there; when they ask for the condition on a claim, add a note.
 
@@ -119,7 +119,7 @@ One name means one thing across words and pictures: two steps that could be take
 ### 5. Spend the length as a budget
 
 > Purchase Rate = Desire − (Labor + Confusion)
-> — Julian Shapiro, <https://www.julian.com/guide/growth/landing-pages>
+> — Julian Shapiro
 
 Every section and every line is labor charged to the reader. The test for each: **which claim from step 3 does this assert or prove, and does that claim have to be accepted before the CTA?** No to either, and it is cut, whatever the template lists. So is a fact's second telling, in words or in a picture. A heading and the picture or line that proves it are one telling, and the hero may carry the short form of a fact told in full below (step 6). Anything step 3 or 4 keeps stays, and so does the closing action, whose heading holds a fact saved for it.
 
@@ -129,7 +129,7 @@ What moves the budget:
 - **risk carried by the buyer** — irreversible, public, or touching their customers' data: the likeliest place for the one worry step 3 allows, whose section then sits right before the action. With no such worry, risk adds no section.
 - **traffic temperature** — a most-aware visitor on a free, reversible action needs hero, one proof, CTA. Cold traffic pays for the whole chain.
 
-**Count the visible words; only the page's total has no limit.** They are those seen without opening anything, header and footer left out, those inside pictures and those in notes counted apart. Count them before the deck is handed on and after every change to its copy, and return the count, beside the live page's where there is one. For part of a page, both counts cover only the sections asked for. The live count comes with the task; without it, count the strings in the route's source and name the rendered count as a gap. A low count is no pass: a page with few words can still be crowded, and only the outside readers settle that (`reference/drawing-the-deck.md` → *Draw the show*).
+**Count the visible words; only the page's total has no limit.** They are those seen without opening anything, header and footer left out, those inside pictures and those in notes counted apart. Count them before the deck is handed on and after every change to its copy, and return the count, beside the live page's where there is one. For part of a page, both counts cover only the sections asked for. The live count comes with the task; without it, count the strings in the route's source and name the rendered count as a gap.
 
 The hero's share is `copywriting` → *Above the Fold*; other sections stay under about 40 running words. Where `show` carries the claim, a heading and one line are usually enough.
 
@@ -137,14 +137,14 @@ Where price and risk are unknown, name them as gaps and write the shortest page 
 
 ### 6. Let importance fall down the page
 
-Attention is highest on the first screen and drops from there: in one eye-tracking study 57% of viewing time went to the first screenful and 17% to the second (<https://www.nngroup.com/articles/scrolling-and-attention/>; neither figure controls for page length). So a section's weight comes from its place, and `rank` writes that down: the hero alone is 1, and each section after it has the same number as the one above or a larger one, 4 at most.
+Attention is highest on the first screen and drops from there: in one eye-tracking study 57% of viewing time went to the first screenful and 17% to the second (<https://www.nngroup.com/articles/scrolling-and-attention/>). So a section's weight comes from its place, and `rank` writes that down: the hero alone is 1, and each section after it has the same number as the one above or a larger one, 4 at most.
 
 - **A claim that matters more than its place moves up.** It is never made louder where it stands. When the chain needs it late, the hero carries its short form as a fact in its copy, not as a second claim.
 - **The closing action is the one exception.** It may take a smaller number than the section above it, never 1.
 - **Rank is loudness, not length.** A price table or a list of questions is tall because of what it holds, and keeps its rank.
 - **The hero is whatever comes first.** On a pricing page that can be the plans.
 
-What the designer spends a rank on, and how the drawn page is checked: `reference/drawing-the-deck.md`.
+How a rank is spent and checked: `reference/drawing-the-deck.md`.
 
 ### 7. Return the deck
 
@@ -153,7 +153,8 @@ The output is a **SECTION deck**, an ordered, closed set of sections. Shape, fie
 **Done when**
 - the argument is one line, and every section passes the act test, or step 4, the owner or a live page keeps it, and the return says which fail;
 - every claim in the chain has a section or, on a mixed page, a link from the section that branches; each section has one claim, with its proof or a named gap;
-- every `show` says its heading's claim (in a range, its item's name) and passes the cut test, or is a working form in the hero or `null`;
+- the core is at work where step 4 puts it, never under a heading for extras;
+- every `show` matches its heading as step 4 says and passes the cut test, or is a working form in the hero or `null`;
 - the headings pass the join test, no rank breaks step 6, the section count matches the budget, no fact is told twice, every condition is in a note or is one that step 4 keeps in sight, and the visible words are counted;
 - the return names where each fact step 3 asks about is said, or the gap;
 - on a live page whose structure stays, every live section is in its place, and each structure change these tests ask for is in the return.

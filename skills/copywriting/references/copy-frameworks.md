@@ -110,7 +110,7 @@ A menu, for these sections and the templates below: a page takes one only where 
 **Hero (Above the Fold)**
 - Headline + subheadline
 - Primary CTA
-- Supporting visual (product screenshot, hero image)
+- Supporting visual: the product doing its whole job; the problem on a page that opens on it, the people on an about page
 - Optional: Social proof bar
 
 **Social Proof Bar**
@@ -176,9 +176,9 @@ A menu, for these sections and the templates below: a page takes one only where 
 - Tables or side-by-side format
 
 **Integrations / Partners**
-- Logos of tools you connect with
-- "Works with your stack" messaging
-- Builds credibility
+- Only other products the visitor already uses, and what passes between them and yours
+- Never a part your product can't do its job without, such as its ways to pay: the hero shows that at work (`landing-page` → `reference/positioning.md`, *Sort the product's parts*)
+- With one or two, a line instead of a section
 
 **Founder Story / Manifesto**
 - Why you built this
@@ -272,7 +272,7 @@ Good for ad landing pages where brevity matters.
 4. Solution overview
 5. Use cases by role/department
 6. Security/compliance section
-7. Integration logos
+7. Integrations, when buyers look for the tools they already use
 8. Case study with metrics
 9. ROI/value section
 10. Contact/demo CTA
