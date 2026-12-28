@@ -14,7 +14,7 @@ Put a `ch` cap on the element that carries the text's `font-size`, not on a wrap
 | Instead of | Use |
 | --- | --- |
 | Straight quotes `"..."` | Curly quotes that curve around the text (keep straight quotes in code) |
-| Three periods `...` | The single ellipsis character `…` |
+| Three periods `...` | The single ellipsis character `…`. A button, link or menu label takes it only for work in progress or text cut to fit, else no dots (`ux-copy` → *Verb-first buttons*) |
 | Regular space in `10 km` | `&nbsp;` so the value never breaks apart |
 | Regular spaces in `⌘ + K` or a two-word product name | `&nbsp;` between the parts |
 | Two parts with no space that must not split | The word joiner `&#x2060;` |

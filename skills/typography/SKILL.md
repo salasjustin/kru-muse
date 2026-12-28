@@ -9,6 +9,7 @@ user-invocable: false
      TEAM-ADAPTED, not verbatim:
      - hierarchy runs on size and colour step, with weight only added to one of them, and `composition` → `reference/hierarchy.md` owns it: upstream's "weight and size carry hierarchy" and "emphasis is one weight step up" are rewritten to that order.
      - UI text takes no em dash and ranges take a hyphen: the em-dash and en-dash rows of the punctuation table and the `--` check are dropped; curly quotes, the ellipsis character, non-breaking spaces and soft hyphens stay.
+     - a button, link or menu label takes the ellipsis character only for work in progress or text cut to fit: both `...` rows point at `ux-copy` → *Verb-first buttons*.
      - only links are underlined: upstream's dotted `abbr` underline is dropped; `from-font` and offset advice stays for links.
      - contrast is APCA and the design's: no measuring or ratio here; the focus colour in the 16px input recipe is the design's ring token.
      - `16px` inputs on iOS and tabular numerals in a column point at `modern-css` → `reference/defensive.md` and `ui-patterns` → `reference/lists-and-rows.md`; upstream's second recipe (a scaled input) is dropped.
@@ -173,7 +174,7 @@ Keep text selectable by default. `::selection` can carry brand into the reading 
 | A timer, counter or price without `tabular-nums` | `font-variant-numeric: tabular-nums` |
 | A timer or counter whose digit count can change, with no reserved width | A hidden widest-format sample in the same grid cell |
 | A list of user filenames or versions truncated at the end | Keep the tail visible and truncate the stem |
-| `...` in rendered strings | `…` |
+| `...` in rendered strings | `…`. A button, link or menu label takes it only for work in progress ("Saving…") or text cut to fit, else no dots (`ux-copy` → *Verb-first buttons*) |
 | An em dash, `--` or a spaced hyphen standing for a dash in a UI string | Reword; a range takes a plain hyphen |
 | `text-decoration: underline` on anything but a link | Remove it |
 | `text-decoration-skip-ink: none` | Remove it; set `text-underline-offset` or `from-font` instead |

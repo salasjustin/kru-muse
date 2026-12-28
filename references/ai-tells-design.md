@@ -53,6 +53,7 @@ Each line: the tell, what to draw instead, the source.
 - **Section-number and version-label eyebrows** (`01 · Overview`, `v2.0`, `BETA`): an eyebrow names the topic in plain words, or goes. `v2 §9.F` (section numbering, hero and top-of-page).
 - **`01 / 4` micro-pagination**: leave it out when the reader can count. `v2 §9.F`.
 - **Step labels** (`Step 1`, `Phase 01`): the verb and its object is the label. `v2 §9.F`.
+- **Dots after a label** (`Export…`, `Export...`) on a button, link or menu item that shows no work in progress, whatever the press opens: the words alone (`${CLAUDE_PLUGIN_ROOT}/skills/ux-copy/SKILL.md` → *Verb-first buttons*, which also says where `…` stays). Kru's own rule.
 - **A pulsing status dot**: a pulse only for data that is live and changing; otherwise a still, labelled indicator. `imp detector pulsing-dot`.
 - **A colored status dot on every row, nav item or badge**: a dot only for a real state, and rarely. `v2 §9.F` (separators and dots).
 - **Facts strung on one line with middle dots** (`Ends 3 Dec · 41 supporters`), or with `•`, `|`, `/` or a dash, or a second fact in parentheses in a row or meta line, sample text included: each fact in its own element, line or column, or one phrase in words (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/lists-and-rows.md` → *Each fact about an item gets its own place*). Stricter than `v2 §9.F` (separators and dots), which rations the dot.
