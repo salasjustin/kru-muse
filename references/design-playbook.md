@@ -92,8 +92,8 @@ Order the groups by step 1, at the moment this frame shows. The action that ends
 Line the groups up on shared edges, give each part the width its content needs, and close every hole. Do both widths now, 1440 and 375, with targets a thumb can hit.
 
 - **Note:** the shared edges, the widest gap inside a row, and the largest empty area with what closes it, at both widths.
-- **Done when** at both widths every part sits on a shared edge or has a reason not to, and no large empty area is unexplained.
-- **Open:** layout → *A row's parts sit within a reading width*, *An element takes the width its content needs*, *Empty space is closed by something, or it is a hole*, *A drawn cell holds an item*, *Narrow viewports compress large things faster than small ones*, *The side margins are one pair, and the nav sits on them*, *Hidden content leaves a cue*; words → *A mark beside a label aligns to the label's first line*; `accessibility-review` → *Minimum hit area*. With a table: lists → *A table wider than the viewport scrolls inside its own frame*. With a dialog or sheet: layout → *A modal's actions sit outside its scrolling body*.
+- **Done when** at both widths the page passes layout → *The page sits on the header's side edges*, every other part sits on a shared edge or has a reason not to, and no large empty area is unexplained.
+- **Open:** layout → *A row's parts sit within a reading width*, *An element takes the width its content needs*, *Empty space is closed by something, or it is a hole*, *A drawn cell holds an item*, *Narrow viewports compress large things faster than small ones*, *The page sits on the header's side edges*, *Hidden content leaves a cue*; words → *A mark beside a label aligns to the label's first line*; `accessibility-review` → *Minimum hit area*. With a table: lists → *A table wider than the viewport scrolls inside its own frame*. With a dialog or sheet: layout → *A modal's actions sit outside its scrolling body*.
 
 ### 9. Stretch
 

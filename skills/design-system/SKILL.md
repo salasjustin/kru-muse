@@ -47,7 +47,7 @@ Those three are also the finding names — `audit.md`.
 **primitives** — *set:* the controls the product cannot be built without: button, link, input, textarea, select, checkbox, radio, switch, badge, icon, avatar, spinner. *Rule:* the state set each carries — rest · hover · focus-visible · active · disabled · loading · invalid · read-only — and which of them a given control has.
 **Default it corrects:** the state set designed once, for the button, and inherited nowhere. The input gets rest and invalid, the select gets rest, and the first screen that disables a select invents what that looks like.
 
-**shells** — *set:* the containers everything sits inside: card/panel, dialog, sheet, popover, page shell + nav, section, list/table row. *Rule:* which **elevation** level each container takes at each nesting depth, and that **a shell owns its padding and radius while its contents own none**. The page shell's header, body and footer share one container and one inline padding, so their edges align.
+**shells** — *set:* the containers everything sits inside: card/panel, dialog, sheet, popover, page shell + nav, section, list/table row. *Rule:* which **elevation** level each container takes at each nesting depth, and that **a shell owns its padding and radius while its contents own none**. The page shell's header, body and footer share one container and one inline padding, so their edges align (`composition` → `reference/layout.md` → *The page sits on the header's side edges*).
 **Default it corrects:** padding set on the card in one screen and on the card's children in the next. Both render; composing them doesn't, and no gate catches it because every value used was on-system.
 
 ## Dispatch
