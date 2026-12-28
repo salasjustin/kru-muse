@@ -27,7 +27,7 @@ A starting point for a product interface, named by role:
 | Body | `1rem` (16px) | `1.5` | `400` |
 | Caption | `0.8125rem` (13px) | `1.4` | `400` |
 
-Emphasis within a role spends a colour step or a size step first, as `composition` → `reference/hierarchy.md` orders it. Where those cannot carry it, one weight step up (`400` → `500`) is the last lever.
+Emphasis within a role spends a colour step or a size step first, as `composition` → `reference/hierarchy.md` orders it. One weight step up (`400` → `500`) can join either and never stands in for them, except on a few words inside one sentence, which rank nothing and can take weight alone. `Heading` is only 2px over `Body`, so over body text it needs an ink step as well, made by quieting the body.
 
 ## Heading hierarchy
 

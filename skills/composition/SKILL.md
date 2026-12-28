@@ -28,8 +28,8 @@ Two kinds of file, and the kind decides who loads it:
 The entries in `reference/layout.md` and `reference/hierarchy.md` are for relations nobody has set. Where the repo's design system sets one in writing (a gap, an indent, a group's edge, a width, a type size, which part leads), a screen that draws it as written passes: record the value and where it is written.
 
 - **Counts:** a rule for that part or that relation, in a shared component, a shared stylesheet, the ledger or a written note such as the repo's `## Design system` section.
-- **Doesn't count:** a value that only sits on the repo's scale; one screen's own CSS; room left over when a shared row stretches (`justify-content: space-between`) and nothing written says where its parts sit; a line a shared component or stylesheet draws between groups with nothing written asking for it; a rule added by the work being checked.
-- **Only one side written:** where an entry compares two gaps and the system sets one, change the other. A part whose place the system sets, such as a switch at the right edge of its row, has no gap to compare.
+- **Doesn't count:** a value that only sits on the repo's scale; one screen's own CSS; room left over when a shared row stretches (`justify-content: space-between`) and nothing written says where its parts sit; a line a shared component or stylesheet draws between groups with nothing written asking for it; a rule added by the work being checked, or by the mockups, design notes or build spec made for it; any rule of the system itself, when the system or one of its parts is what's being checked. Its written values are then judged like drawn ones, and each miss is a finding against the system.
+- **Only one side written:** where an entry compares two gaps, or two texts, and the system sets one, that one alone passes nothing: change the other. A part whose place the system sets, such as a switch at the right edge of its row, has no gap to compare.
 - **A written rule that breaks an entry** is reported once to the system's owner, with its source and the entry, not once per screen, so it can be fixed where it is set.
 
 The entries on what a person can reach, read or operate (source order, keyboard, a cue for hidden content, meaning without colour) hold whatever the system says.
@@ -44,7 +44,7 @@ Run it on every artboard before mockups publish to the PM (designer: `${CLAUDE_P
 4. **Pick each step by its neighbours.** Guess a step, then try the one either side; two of the three usually look wrong at once. When an outer one wins, re-centre on it and compare again.
 5. **Check the draft against every entry in the files the index mapped.**
 
-**Done when** every node in the tree has a gap to its siblings at least twice any gap inside it (step 2's exceptions by their own measures), and no rows that the row limit measures sit past it, or the gaps are the ones the repo's system sets in writing; table cells pass the column check in `layout.md`; no view has more than one distinct primary action; and every entry in the loaded files has been checked against the draft.
+**Done when** every node in the tree has a gap to its siblings at least twice any gap inside it (step 2's exceptions, and things with an edge of their own, by the measures in that **Check**), and no rows that the row limit measures sit past it, or the gaps are the ones the repo's system sets in writing; table cells pass the column check in `layout.md`; no view has more than one distinct primary action; and every entry in the loaded files has been checked against the draft.
 
 ## Owned elsewhere
 

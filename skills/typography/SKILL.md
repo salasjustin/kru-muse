@@ -7,7 +7,7 @@ user-invocable: false
 <!-- vendored from `jakubkrehel/skills` (main, sha 0a657eaee0c43cbc6ec32ccb92abe9a946c972a6) → `skills/better-typography/`, adapted.
      Jakub Krehel, MIT © 2026 (`LICENSE` in this directory, verbatim). Upstream name `better-typography`; here `typography`.
      TEAM-ADAPTED, not verbatim:
-     - hierarchy runs size and colour step first, weight last, and `composition` → `reference/hierarchy.md` owns it: upstream's "weight and size carry hierarchy" and "emphasis is one weight step up" are rewritten to that order.
+     - hierarchy runs on size and colour step, with weight only added to one of them, and `composition` → `reference/hierarchy.md` owns it: upstream's "weight and size carry hierarchy" and "emphasis is one weight step up" are rewritten to that order.
      - UI text takes no em dash and ranges take a hyphen: the em-dash and en-dash rows of the punctuation table and the `--` check are dropped; curly quotes, the ellipsis character, non-breaking spaces and soft hyphens stay.
      - only links are underlined: upstream's dotted `abbr` underline is dropped; `from-font` and offset advice stays for links.
      - contrast is APCA and the design's: no measuring or ratio here; the focus colour in the 16px input recipe is the design's ring token.
@@ -40,7 +40,7 @@ Letter-spacing, pairing and scale ratios are heuristics. Report them only where 
 
 ## Fewer fonts, sizes and weights
 
-Rarely use more than three fonts; marketing pages can carry more than apps. Size and colour step carry hierarchy before weight does (`composition` → `reference/hierarchy.md`), so each extra size, ink or weight dilutes it. Pair for contrast. A serif headline over a sans body reads as deliberate, two near-identical sans-serifs read as a mistake. A working screen usually needs one UI family, plus a monospace face where a sentence holds a value to match, type or copy (`ui-patterns` → `reference/text-and-icons.md`, *A value the reader must match exactly stands out in its sentence*). A display face never goes into labels, buttons or data, where its quirks cost legibility at small sizes.
+Rarely use more than three fonts; marketing pages can carry more than apps. Size and colour step carry hierarchy, and weight only adds to them (`composition` → `reference/hierarchy.md`), so each extra size, ink or weight dilutes it. Pair for contrast. A serif headline over a sans body reads as deliberate, two near-identical sans-serifs read as a mistake. A working screen usually needs one UI family, plus a monospace face where a sentence holds a value to match, type or copy (`ui-patterns` → `reference/text-and-icons.md`, *A value the reader must match exactly stands out in its sentence*). A display face never goes into labels, buttons or data, where its quirks cost legibility at small sizes.
 
 Below `18px`, use weight `400` or heavier. Weights `100`–`300` belong at `28px` and up, checked against the background even there. `Display` and `Text` cuts, formats and fallback stacks are in [reference/choosing-fonts.md](reference/choosing-fonts.md).
 
@@ -62,7 +62,7 @@ Solo, default names like `text-sm` are fine when the usage rules are clear. On a
 
 ## Heading sizes descend with level
 
-Map heading levels to descending steps of the scale, so a subordinate heading never overpowers its parent. Deep levels may share a size where the scale runs out of steps, as long as colour step, then weight or letter-spacing keeps them distinct. A heading is never smaller than body text unless it is a deliberate overline. Which step a heading takes follows its job, not its tag (`composition` → `reference/hierarchy.md`). See the [level mapping](reference/spacing-and-sizing.md#heading-hierarchy).
+Map heading levels to descending steps of the scale, so a subordinate heading never overpowers its parent. Deep levels may share a size where the scale runs out of steps, as long as a colour step keeps them distinct; weight or letter-spacing can add to it. A heading is never smaller than body text unless it is a deliberate overline. Which step a heading takes follows its job, not its tag (`composition` → `reference/hierarchy.md`). See the [level mapping](reference/spacing-and-sizing.md#heading-hierarchy).
 
 ## Line-height by role
 
@@ -184,7 +184,7 @@ Keep text selectable by default. `::selection` can carry brand into the reading 
 
 ## Reporting
 
-**Verification.** Without a browser, check declared size and weight per heading level, descending within each semantic section. Check declared line-height, units and measure. Check truncation rules against realistic string lengths. With one, compare computed values, then resize the viewport with real content to catch wrapping, lone last-line words and truncation. Report every check you could not run as `Not verified`.
+**Verification.** Without a browser, check declared size and colour per heading level: size descends within each semantic section, and levels that share a size differ by a colour step. Check declared line-height, units and measure. Check truncation rules against realistic string lengths. With one, compare computed values, then resize the viewport with real content to catch wrapping, lone last-line words and truncation. Report every check you could not run as `Not verified`.
 
 A standalone review takes its severity ladder and format from [reference/reporting.md](reference/reporting.md).
 

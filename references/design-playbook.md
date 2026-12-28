@@ -75,7 +75,7 @@ Steps 6 to 9 happen on one gray drawing of the main screen, in the picked layout
 
 Work from the outside in: first the parts of the screen, named by what the person does with each (still to do, done, what it adds up to), then the items in a part, then the facts in an item. Put what belongs together close together, as one block, and leave clearly more space around the block than inside it. A control, its result and its error sit with the thing they act on, and a total sits with the lines it adds up. A loose group is closed up; pushing the groups further apart doesn't fix it.
 
-- **Note:** the groups by name, the screen's parts first, each with the gap inside it and the gap around it, measured on the picture.
+- **Note:** the groups by name, the screen's parts first, each with the gap inside it, the gap around it and how many times the first goes into the second, measured on the picture.
 - **Done when** each heading, read alone, is true of every item under it at every moment (an item that a press has finished isn't still under what's left to do), nothing else on the screen sorts the same items a second way, and on the frame, small and gray, you can trace one box around each group, each box matches one group on the list, and the gaps pass layout → *The space around a group is larger than the space inside it*.
 - **Open:** layout → *The space around a group is larger than the space inside it*, *Separate with space first, then a background step, then a border*, *A group keeps an edge when its lines go*, *Indent only for a nested level*, *A container matches the group it contains*; lists → *A control sits next to what it acts on, and siblings share one gap*, *Each fact about an item gets its own place*. With a field: forms → *A field reads label, hint, control, error*. With anything that can be refused: forms → *An error sits closer to what caused it than to anything else*.
 
@@ -83,8 +83,8 @@ Work from the outside in: first the parts of the screen, named by what the perso
 
 Order the groups by step 1, at the moment this frame shows. Give each group one main item, and the screen at most one main action. The lead stands out because the rest is quieter.
 
-- **Note:** what the picture, small and gray, reads first, second and third, beside step 1's order; the main item of each kind of group.
-- **Done when** the two orders are the same, and the first screenful shows what still needs the person.
+- **Note:** what the picture, small and gray, reads first, second and third, beside step 1's order; the main item of each kind of group and the size or ink step that makes it lead.
+- **Done when** the two orders are the same, no main item leads by weight alone, and the first screenful shows what still needs the person.
 - **Open:** hierarchy → *Hierarchy survives grayscale*, *At most one primary action per view; the rest step down*, *Emphasis comes from quieting the competitors*, *A section heading reads as a heading*, *Every group has one main item*; forms → *A panel holds one primary press, its secondary beside it*; lists → *A list people work through opens on what needs them*.
 
 ### 8. Align and fit
@@ -110,7 +110,7 @@ Put the worst real data in while the layout is still cheap to change: empty, one
 Set type first, then color, then depth. Values come from the product's own system. Different kinds of things look different, the same kind looks the same everywhere, and color goes where it means something.
 
 - **Note:** each kind of thing and what marks it.
-- **Done when** no two kinds could be taken for each other, every use of the accent has a meaning, every other hue, in a drawing too, has a reason you can name, step 7's order still holds on the picture made small and gray, and the frame couldn't be another product's.
+- **Done when** no two kinds could be taken for each other, every use of the accent has a meaning, every other hue, in a drawing too, has a reason you can name, step 7's order still holds on the picture made small and gray, each group's main item still leads by a size or ink step, and the frame couldn't be another product's.
 - **Open:** `ui-patterns` → *Different things look different*; hierarchy → *Text emphasis spends a size step and a colour step before weight*, *Colour never carries meaning alone*; color → *A system is ramps, not colors*, *Use a token only in its role*, *One color, one meaning*, *Judge the rendered pair*, and on a marketing page *Section grounds change on purpose*; `typography`, its size, weight and line entries; tells → *Visual*, *Type*. The rest of color, and depth, only where the product has no value yet.
 
 ## Detail
@@ -141,8 +141,8 @@ Look at each finished frame small and gray, then at full size, as somebody who h
 | Too much on the screen, or a field nobody needs | 3 |
 | Ignores the screens around it, or could be any other product | 4 |
 | A lot to read, a mark you have to work out, a job with no obvious start, or a control that doesn't fit its job | 5 |
-| Rows spaced out like separate things, items sorted two ways at once, or an error away from its button | 6 |
-| Everything equally loud, or the wrong thing read first | 7 |
+| Rows spaced out like separate things, groups almost as close as their own parts, items sorted two ways at once, or an error away from its button | 6 |
+| Everything equally loud, a title only bolder than what's under it, or the wrong thing read first | 7 |
 | Holes, ragged edges, a cramped phone | 8 |
 | Breaks on a long name or an empty list, or a message with nowhere to go | 9 |
 | Two things that could be confused | 10 |

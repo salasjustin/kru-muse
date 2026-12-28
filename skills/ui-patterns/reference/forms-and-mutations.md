@@ -363,6 +363,6 @@ After a press, the first error on the screen and its cause are both in view, on 
 ## In a compact field stack, fields separate more than a label from its box
 
 **Trigger:** a dense form — a sign-in box, a sidebar filter, a modal — where the gap between fields is tightened.
-**Pattern:** the gap between one field and the next is at least one ladder step larger than the gap from a label to its own box.
+**Pattern:** the gap between one field and the next is at least twice the largest gap inside a field: label to box, or label to hint and hint to box.
 **Default it corrects:** one uniform gap for the whole stack, or a field gap tightened below the label-to-box step.
 **Why:** proximity is how the reader pairs a label with its box. Once the field-to-field gap is less than or equal to the label-to-box gap, each label reads as belonging to the box above it. Which steps are used is the token file's; their order is this entry.
