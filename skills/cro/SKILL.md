@@ -12,7 +12,8 @@ metadata:
      pages/forms that ship in the build, NOT paid-channel/campaign optimization. Kept verbatim; cross-skill
      mentions (signup/popups/ab-testing) point at unvendored marketing skills and degrade gracefully.
      re-sync: re-download SKILL.md + references/* + scripts/* from the raw source (`evals/` left out).
-     description trimmed locally, and the condition on the "Most Popular" row in `references/experiments.md` is Kru's — keep both on re-sync. -->
+     description trimmed locally, and the condition on the "Most Popular" row in `references/experiments.md` is Kru's, and so are *6. Objection Handling*
+     and the argument line of *Landing Page CRO* (one act, one objection at most, the others where they come up) and the "One line beside the form" row in `references/experiments.md` — keep them all on re-sync. -->
 
 # Conversion Rate Optimization (CRO)
 
@@ -106,13 +107,15 @@ For a busy screen, run the three answers test in [screen-simplification.md](refe
 
 ### 6. Objection Handling
 
-**Common objections to address:**
+Look in research or lost sales for one that stops most visitors from acting at all. If there is one, it gets one short claim on the page. The others are answered at the step where they come up, so recommend cutting a section that only answers them, unless visitors came to weigh it, such as questions about the plans on a pricing page (`landing-page` → *3. Attach proof to the claim it clears*).
+
+**Common objections:**
 - Price/value concerns
 - "Will this work for my situation?"
 - Implementation difficulty
 - "What if it doesn't work?"
 
-**Address through:** FAQ sections, guarantees, comparison content, process transparency
+**Clear it through:** a guarantee, a comparison, a customer's result, or the process shown
 
 ### 7. Friction Points
 
@@ -155,7 +158,7 @@ For key elements (headlines, CTAs), provide 2-3 alternatives with rationale.
 ### Landing Page CRO
 - Message match with traffic source
 - Single CTA (remove navigation if possible)
-- Complete argument on one page
+- The whole argument for the one act; detail, limits and data handling are told where the visitor acts, unless one of them is what the visitor came for (a private messenger)
 - Phone-width first-screen check: promise, proof point, and phone number or primary action visible without scrolling
 
 ### Pricing Page CRO

@@ -103,6 +103,8 @@ These are starting points. Fill every slot with specifics, and check the result 
 
 ## Landing Page Section Types
 
+A menu, for these sections and the templates below: a page takes one only where the argument needs it (`landing-page` → *3. Attach proof to the claim it clears*).
+
 ### Core Sections
 
 **Hero (Above the Fold)**
@@ -135,7 +137,7 @@ These are starting points. Fill every slot with specifics, and check the result 
 **Final CTA Section**
 - A heading that adds something new: a fact the page earned, a time or a price, a low-pressure exit, or the hero's promise back with that new fact. Never only the button's own words, and never the heading above it; saying the same thing twice says nothing
 - Primary CTA
-- Risk reversal (guarantee, free trial)
+- At most one term of the offer (free trial, cancel any month)
 
 ---
 
@@ -164,11 +166,9 @@ These are starting points. Fill every slot with specifics, and check the result 
 - Addresses "Is this for me?" question
 
 **FAQ Section**
-- Address common objections
+- Holds the one worry the page may answer, or what visitors came to weigh; other questions go where they act, or on a help page
 - Questions in the buyer's words, short enough to scan (about 60 characters); each answer opens with the answer and stays short (under about 50 words). Readers scan for one question and read one line
-- Good for SEO
-- Reduces support burden
-- 5-10 most common questions
+- A full list of questions is a help page of its own
 
 **Comparison Section**
 - vs. competitors (name them or don't)
@@ -241,10 +241,10 @@ This is a list, not a persuasive narrative.
 8. Comparison to alternatives
 9. Case study snippet
 10. FAQ
-11. Final CTA with guarantee
+11. Final CTA
 ```
 
-This tells a story and addresses objections.
+This tells a story.
 
 ---
 
@@ -256,7 +256,7 @@ This tells a story and addresses objections.
 3. 3 key benefits with icons
 4. Testimonial
 5. How it works (3 steps)
-6. Final CTA with guarantee
+6. Final CTA
 ```
 
 Good for ad landing pages where brevity matters.

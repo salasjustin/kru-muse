@@ -127,7 +127,7 @@ Comprehensive list of A/B tests and experiments organized by page type.
 | Demo preview | Video/GIF showing demo experience |
 | "What You'll Learn" | Set expectations clearly |
 | Testimonials near form | Reduce friction at decision point |
-| FAQ below form | Address common objections |
+| One line beside the form | Answer what people ask before they send it |
 | Video vs. text | Format for explaining value |
 
 ### CTA & Routing

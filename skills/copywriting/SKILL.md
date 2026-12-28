@@ -21,7 +21,9 @@ metadata:
      `references/copy-moves.md`, `references/copy-voice.md` and `references/copy-tells.md`, MIT © 2026 Leonxlnx.
      Local change, keep on re-sync: *A condition dropped from a fact* sends a marketing claim's condition to a
      numbered note, where upstream keeps it beside the claim, and *Never ship the CTA disabled* says which limits stay
-     next to the CTA. -->
+     next to the CTA. *Page Purpose*, the *Objection Handling* and *Final CTA* rows and *Landing Page* follow `landing-page`: one act,
+     and one worry at most on the page, where upstream answers every objection there. So do the menu line, *Final CTA*, *FAQ*
+     and the ends of two templates in `references/copy-frameworks.md`. -->
 
 # Copywriting
 
@@ -37,7 +39,7 @@ Gather this context (ask if not provided):
 
 ### 1. Page Purpose
 - What type of page? (homepage, landing page, pricing, feature, about)
-- What is the ONE primary action you want visitors to take?
+- What is the ONE primary action you want visitors to take, and what do they already believe or want that would make them take it? Write both in one line first (`landing-page` → *The argument*)
 
 ### 2. Audience
 - Who is the ideal customer?
@@ -260,8 +262,8 @@ Puns and wit make copy memorable when they fit the brand and don't cost clarity.
 | Problem/Pain | Show you understand their situation |
 | Solution/Benefits | Connect to outcomes (3-5 key benefits) |
 | How It Works | Reduce perceived complexity (3-4 steps) |
-| Objection Handling | FAQ, comparisons, guarantees |
-| Final CTA | Say one new thing (a fact the page earned, a time or price, a low-pressure exit), the CTA, risk reversal |
+| Objection Handling | The one worry the page may answer, if there is one (`landing-page` → *3. Attach proof to the claim it clears*) |
+| Final CTA | Say one new thing (a fact the page earned, a time or price, a low-pressure exit), the CTA, at most one term of the offer (a free trial, cancel any month) |
 
 The close's heading never only restates its own button, and never repeats the heading above it.
 
@@ -328,7 +330,7 @@ Never ship the CTA disabled, or beside copy saying the action is unavailable, be
 ### Landing Page
 - Single message, single CTA
 - Match headline to ad/traffic source
-- Complete argument on one page
+- The whole argument for that one act; how it works in detail, limits and data handling are told where they act, unless one of them is what the visitor came for (a private messenger)
 
 ### Pricing Page
 - Help visitors choose the right plan

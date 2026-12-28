@@ -15,7 +15,11 @@ metadata:
      description trimmed locally — keep on re-sync.
      Local additions, keep on re-sync: the zeugma check, *Page-Level Checks* and *Cold Read and Sameness*
      are adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/writing.md`,
-     `references/copy.md`, `references/copy-moves.md` and `references/copy-voice.md`, MIT © 2026 Leonxlnx. -->
+     `references/copy.md`, `references/copy-moves.md` and `references/copy-voice.md`, MIT © 2026 Leonxlnx.
+     Local changes, keep on re-sync: *Sweep 6* names what staying as they are costs, where upstream says fear of
+     missing out. *Sweep 7* and its checklist lines clear the one objection that stops most readers on the page and
+     send the rest to where they act, where upstream answers every objection on the page. The cold read asks what the
+     page wants and why the reader would do it, never what is missing. -->
 
 # Copy Editing
 
@@ -213,7 +217,7 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 **Emotional dimensions to consider:**
 - Pain of the current state
 - Frustration with alternatives
-- Fear of missing out
+- What staying as they are costs them, with its source
 - Desire for transformation
 - Pride in making smart choices
 - Relief from solving the problem
@@ -237,16 +241,16 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 
 ### Sweep 7: Zero Risk
 
-**Focus:** Have we removed every barrier to action?
+**Focus:** Does anything on the page stop the reader from acting?
 
 **What to check:**
 - Friction near CTAs
-- Unanswered objections
+- An unanswered objection that stops most readers from acting at all
 - Missing trust signals
 - Unclear next steps
 - Hidden costs or surprises
 
-**Risk reducers to look for:**
+**What can clear that one objection:**
 - Money-back guarantees
 - Free trials
 - "No credit card required"
@@ -263,9 +267,9 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 
 **Process:**
 1. Focus on sections near CTAs
-2. List every reason someone might hesitate
-3. Check if the copy addresses each concern
-4. Add risk reversals or trust signals as needed
+2. List the reasons someone might hesitate, and mark the one that stops most readers from acting at all, if there is one
+3. Clear that one in one short claim, with its proof
+4. Check that the step where each of the others comes up (the form, the checkout, a help page) answers it, and report the ones it doesn't. Suggest cutting a section that only answers them, unless visitors came to weigh it (questions about the plans on a pricing page); the owner decides
 
 **After this sweep:** Return through all previous sweeps one final time: Heightened Emotion, Specificity, Prove It, So What, Voice and Tone, Clarity.
 
@@ -407,7 +411,7 @@ For the full blacklist with examples, use the **copywriting** skill's AI-tells r
 
 The writer can't see their own tics, so end with a reader who has none of the context.
 
-- **Cold read.** Give a fresh reader (a subagent when you have one) only the page's text, no brief, and ask: what is this, who is it for, why this over the alternative, what does it cost, what would make you hesitate, and which three lines sound like any website. Without one, answer the six yourself from the hero and headings alone. Fix what it finds.
+- **Cold read.** Give a fresh reader (a subagent when you have one) only the page's text, no brief, and ask: what is this, who is it for, why this over the alternative, what does it want you to do, why would you, and which three lines sound like any website. Without one, answer the six yourself from the hero and headings alone. Where the reader gets something wrong, change words that are already there. A question they raise is no reason to add a line.
 - **Sameness.** When one session wrote several pages, read their first headings side by side. A shared cadence or joke is a tic: break it.
 
 ---

@@ -79,10 +79,10 @@ Decide what you were handed before running any sweep. The mode sets how much you
 
 ## Zero Risk (Sweep 7)
 
-- [ ] Objections addressed near CTA
+- [ ] The one objection that stops most readers is cleared in one claim; the others are answered where they act
 - [ ] Trust signals present
 - [ ] Next steps are crystal clear
-- [ ] Risk reversals stated (guarantee, trial, etc.)
+- [ ] A risk reversal (guarantee, trial) is stated where it clears that objection
 
 ## AI Tells
 

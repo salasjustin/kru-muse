@@ -23,6 +23,7 @@ The deck is machine input, so it carries no rationale, no annotations and no alt
 ```yaml
 page: <slug>
 path: <url path>
+argument: <one line: who should do what, because of what they already believe or want (SKILL.md, The argument)>
 placement:                      # SKILL.md step 1
   awareness: <one stage; on a mixed page, the widest it serves>
   sophistication: <1-5>
@@ -61,6 +62,7 @@ notes:                          # SKILL.md step 4; left out when no claim has a 
 
 | field | what it is | what downstream does with it |
 |---|---|---|
+| `argument` | the one act and the visitor's own reason for it | the designer draws for it, the check of the drawn page holds every section to it (`drawing-the-deck.md` → *Check the drawn page*), and a later edit has to stay consistent with it |
 | `placement` | the stage and level the deck was built for | the designer knows when the hero is carrying identification instead of the position |
 | `position` | the settled position the headline was cut from | nothing mounts it; it is what a later edit has to stay consistent with |
 | `tone` | two or three words for how the page should feel, and whose they are | the designer holds the type, corners, section shapes, pictures and wording to it, and the drawn page is checked against it (`drawing-the-deck.md` → *Check the drawn page*) |
@@ -68,7 +70,7 @@ notes:                          # SKILL.md step 4; left out when no claim has a 
 | `id` | stable slug, never renumbered | the anchor, the component name, the gap's address |
 | `rank` | how loud the section is against the others, from its place (`SKILL.md` step 6) | the designer spends it by `drawing-the-deck.md` → *Spend the rank* |
 | `context` | a section already on the page beside the ones asked for: its `id`, its headline, and a `rank` read from its code (heading size, picture, ground); a guess goes in `gaps` as `assumed` | the designer draws its edge and judges the ranks against it; the builder leaves it as it is |
-| `job` | one clause, reader-facing | the section's form |
+| `job` | one clause, reader-facing. When the section is the one worry step 3 allows, or the owner ordered it, say so here | the section's form |
 | `claim` | the single assertion — the step-3 chain, one link per section. `null` only on a live section that makes no claim, or on one that repeats an action already argued for, which is why a close carries `proof` only for a fact in its copy | a section with two claims is two sections; on a live page that split is a structure change, and until it is accepted `claim` holds both. On a new page the hero's one claim is the job `selector.md` gives it, put as an assertion. Where that job is the mechanism or the differentiator, the claim is the position, and what this is and what sets it apart count as one. At sophistication 5 the claim is the identification `selector.md` asks for instead |
 | `proof` | the evidence, **with its source**, or the literal `show` when the picture is the evidence (a symbol never is), or `gap`. A fact in the copy that the claim doesn't rest on, such as a fee, is a further item with its own source | the designer places it inside this section, beside the claim |
 | `show` | what the visitor sees happen (`SKILL.md` step 4). `null` when nothing can show the claim: the section stays type. A form or a list the visitor works in the hero has only `seen` and `source`. A real screen nobody has captured yet is named in `source`; `gap` is for a picture the product can't give | the designer draws it, or asks for it when `source` is `gap`; the builder mounts `alt` |
@@ -81,6 +83,7 @@ notes:                          # SKILL.md step 4; left out when no claim has a 
 ```yaml
 page: teams-upgrade
 path: /teams
+argument: "Someone answering shared mail should add their team, because a customer should get one answer, not two or none."
 placement:
   awareness: product-aware
   sophistication: 3
@@ -90,7 +93,7 @@ position:
   alternative: "a forwarded mailbox plus a Slack channel"
   differentiator: "assignment state lives on the message, not in a second tool"
 tone: "calm, exact (the brand's)"
-budget: "4 sections — $12/seat/mo, cancel anytime, warm in-app traffic; 68 visible words"
+budget: "4 sections — $12/seat/mo, cancel anytime, warm in-app traffic; 61 visible words"
 gaps:
   - field: sections[mechanism].proof
     need: "one customer's count of double or missed replies from a forwarded mailbox, with the customer's name"
@@ -128,26 +131,22 @@ sections:
       example: "Example conversation"
   - id: objection
     rank: 3
-    job: "clear the one thing that stalls an in-app upgrade"
-    claim: "switching puts nothing at risk"
-    proof:
-      - "billing terms: monthly, cancel in settings, the plan runs to the end of the period"
-      - "team setup docs: existing conversations stay in the inbox, and only teammates added to it can read them"
+    job: "clear the one worry that stops most upgrades: losing the mail they have"
+    claim: "the conversations you have now stay where they are"
+    proof: "team setup docs: existing conversations stay in the inbox"
     show: null
     copy:
       headline: "Nothing moves."
-      body: "Your conversations stay in the inbox, and you can cancel any month.[^1]"
-      questions:
-        - q: "Who can read our old conversations?"
-          a: "Only the teammates you add to the inbox."
+      body: "Every conversation you have stays in the inbox."
   - id: close
     rank: 2
-    job: "repeat the action with the risk already answered"
+    job: "repeat the action, with its price"
     claim: null
-    proof: "pricing: $12 a seat a month"
+    proof: "pricing and billing terms: $12 a seat a month, cancel in settings, the plan runs to the end of the period"
     show: null
     copy:
       headline: "Add your team for $12 a seat a month."
+      body: "Cancel any month.[^1]"
     cta:
       label: "Add my team"
       href: "/settings/team/new"
@@ -157,7 +156,7 @@ notes:
     source: "billing terms"
 ```
 
-Four sections, because the visitor is product-aware and the price is low and reversible: no problem section — they arrived feeling it — and no social-proof bar, because it would back a claim that hasn't been made yet. The hero loses its explanation of assigning, because the picture does it; the second section loses its whole paragraph for the same reason. The terms have nothing to show and stay type: one line holds the claim, its condition is a note, and what a buyer asks next is closed. The close rises above the terms, and stays below the hero.
+Four sections, because the visitor is product-aware and the price is low and reversible: no problem section — they arrived feeling it — and no social-proof bar, because it would back a claim that hasn't been made yet. The hero loses its explanation of assigning, because the picture does it; the second section loses its whole paragraph for the same reason. The one worry has nothing to show and stays type: a heading and a line. It has a section because the support log shows it is what most people ask before they give up, and the return says so. People also ask who can read the old conversations, but that stops few of them, so the page leaves it out. The return names the screen that says it: the one where teammates are added. The close rises above the worry, and stays below the hero.
 
 ## Naming a gap
 

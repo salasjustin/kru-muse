@@ -9,10 +9,10 @@ Read only the row you placed.
 | stage | what the reader already grants | the hero's job | still to travel | template |
 |---|---|---|---|---|
 | **unaware** | nothing — not even that the problem is a problem | name the situation as their own experience, in their words, before any product noun appears | the problem is real → it is costly → it is solvable → this category → this product → proof | **none of the five.** A landing page is the wrong surface: unaware traffic converts through an article or story lead that reaches the product past the fold |
-| **problem-aware** | the pain; not that anything fixes it | the pain named more precisely than they could name it, and the assertion that it is solvable | a solution category exists → this one → this product → proof → risk | Enterprise/B2B Landing Page, or the Varied Engaging Page at full length |
-| **solution-aware** | that solutions exist; they are comparing *kinds* | the mechanism — what this does differently from the other kinds — not the pain, which they have already felt | why this kind → why this one → proof → risk | Varied Engaging Page |
-| **product-aware** | this product exists; unconvinced it is the one | the differentiator plus the objection that has them stalled | objections and risk only | Compact Landing Page, plus comparison and FAQ |
-| **most-aware** | the product and the value; they want the terms | the offer — price, what is included, what happens after the click | nothing | Compact Landing Page stripped to hero · one proof · CTA. Product Launch Page when there is an announcement to carry |
+| **problem-aware** | the pain; not that anything fixes it | the pain named more precisely than they could name it, and the assertion that it is solvable | a solution category exists → this one → this product → proof | Enterprise/B2B Landing Page, or the Varied Engaging Page at full length |
+| **solution-aware** | that solutions exist; they are comparing *kinds* | the mechanism — what this does differently from the other kinds — not the pain, which they have already felt | why this kind → why this one → proof | Varied Engaging Page |
+| **product-aware** | this product exists; unconvinced it is the one | the differentiator, aimed at the doubt that has them stalled | that one doubt | Compact Landing Page, plus a comparison |
+| **most-aware** | the product and the value; they want the terms | the offer — its price and what is included | nothing | Compact Landing Page stripped to hero · one proof · CTA. Product Launch Page when there is an announcement to carry |
 
 The **Feature-Heavy Page** the source marks *Weak* maps to no stage. It is the shape a deck takes when no stage was placed.
 
@@ -36,7 +36,7 @@ Awareness sets the page's **start and length**. Sophistication sets the **hero's
 
 ## The mixed-awareness page
 
-A page reachable from site navigation by a link that names no single job — a homepage, a top-level product page — has no single stage, and it does not get the average of them. It **qualifies in the hero at the widest stage it serves**, then branches: a self-identification section (`Built for…`, use-case blocks) sends each visitor to the depth they need, and the deeper material sits behind those links rather than in the scroll. The hero's words fit every group the page serves, and the branch comes after whatever explains or proves the hero's claim: placed earlier, it tells anyone it doesn't name that the page isn't for them.
+A page reachable from site navigation by a link that names no single job — a homepage, a top-level product page — has no single stage, and it does not get the average of them. It **qualifies in the hero at the widest stage it serves**, then branches: a self-identification section (`Built for…`, use-case blocks) sends each visitor to the depth they need, and the deeper material sits behind those links rather than in the scroll. In the argument the visitor is that widest group, and the branch section passes the act test (`SKILL.md` step 3) by sending each group to its own page. The hero's words fit every group the page serves, and the branch comes after whatever explains or proves the hero's claim: placed earlier, it tells anyone it doesn't name that the page isn't for them.
 
 The tell that a page was averaged: a hero that assumes the problem is felt *and* explains what the category is.
 
