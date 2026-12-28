@@ -34,7 +34,7 @@ Sweep every frame for these before the final message, layouts that weren't picke
 - **The whole page after a part changes** — adding, removing or enlarging a part of a finished page changes the room around it. Draw the whole page in every layout the change reaches, and run the bare-space measure (`${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 1) on each of those frames.
 - **Composition on every artboard** — run `composition` → *The pass* on every artboard before publish, on any canvas; steps 6 to 8 of `${CLAUDE_PLUGIN_ROOT}/references/design-playbook.md` do its grouping, ranking and fit, and its last check reads the entries they don't open; past the entries the playbook names, load its values files only when choosing a palette, type or depth (bootstrap or system change).
 - **Only what the product renders** — a frame shows an element only in the state where the product renders it; each element's condition and the per-state tests go in the build spec (`${CLAUDE_PLUGIN_ROOT}/references/design-spec.md`).
-- **A frame is one screen** — the product as it renders at that width, in one state, theme and mode. A component is drawn in use on a realistic page of the product, never on its own: a badge in a campaigns list, a "Saved" button in a settings form. Nothing on the frame explains the design: no title block, lede, caption, class name, state label or annotation outline. A state the screen can't show alongside another gets its own frame of the same page, named for the state ("Settings, saving"). Notes go on a notes page, or a notes frame beside the screens, naming the screen frames by id, and the build spec keeps them.
+- **A frame is one screen** — the product as it renders at that width, in one state, theme and mode. A component is drawn in use on a realistic page of the product (a badge in a campaigns list, a "Saved" button in a settings form), never on its own unless the brief asks. Nothing on the frame explains the design: no title block, lede, caption, class name, state label or annotation outline. A state the screen can't show alongside another gets its own frame of the same page, named for the state ("Settings, saving"). Notes go on a notes page, or a notes frame beside the screens, naming the screen frames by id, and the build spec keeps them.
 - **UI over prose** — a label or line that says what the UI could show (what an item is, its order, its role, a rule) is cut for the mark, position, tag or control (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/text-and-icons.md` → *A fact the interface can show is shown, not written*). Every line left, an error, confirm, empty or success state's included, says only what the rest of its frame doesn't (same file → *A line earns its place against the rest of its screen*).
 - **Official brand marks** — a third-party brand is its owner's published mark in its own colours, never redrawn, a lookalike or greyed (same file → *A third-party brand appears as its owner's published mark*).
 - **Status on the first line** — a status, badge, count or icon beside text that can wrap sits on that text's first line (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/text-and-icons.md` → *A mark beside a label aligns to the label's first line*). At least one 375 frame shows a wrapped title with its badge on the first line.
@@ -45,7 +45,7 @@ A single layout, refined, is never compared with anything, so its first weakness
 
 - Before any detail, in gray at the end of the playbook's step 5, draw 2 or 3 genuinely different layouts of the screen's main state at the width its primary audience uses (`${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/layout.md` → *The primary audience's frame is drawn first*), on the real data. Different means a different structure (table against cards against a split view), not a different spacing. On a marketing page that is already live, the layouts differ in how each section shows its point: its sections and their order hold unless the owner chose otherwise (`${CLAUDE_PLUGIN_ROOT}/skills/landing-page/SKILL.md` → *The method*).
 - Compare them as the playbook's step 5 says: read each one cold, then walk the path through it as the person. Pick one with a reason from the why list, and finish only that one.
-- The others stay on a `Directions` page, one line each on why not, until the PM's approval. Where the brief itself asks for a quick comparison in local files, they stay as files beside the pick, and the return gives the same line for each. A pick that turns on a product call goes to the open questions with a recommendation.
+- The others stay on a `Directions` page, one line each on why not, until the PM approves the screen. Where the brief itself asks for a quick comparison in local files, they stay as files beside the pick, and the return gives the same line for each. A pick that turns on a product call goes to the open questions with a recommendation.
 
 ## Compare looks before drawing a whole marketing page
 
@@ -55,6 +55,21 @@ A page can pass every check and still be one its owner dislikes, and after a ful
 - Say which one you recommend and why. Outside readers tell you what a picture says and what is broken (`${CLAUDE_PLUGIN_ROOT}/skills/landing-page/reference/drawing-the-deck.md` → *Draw the show*); which look they like better decides nothing. What they called the company goes to the owner word for word, with the two looks: "a children's savings app" is a warning about a page that should feel like a bank. The PM takes the choice to the owner.
 - The rest is drawn in the look the owner picks, with what they said about it applied to every section.
 - **When the owner dislikes the whole look, start again** from the brief and the owner's words, with a designer who didn't draw it. Fixing only the parts they pointed at keeps the look they turned down.
+
+## What a canvas holds
+
+Whoever opens the canvas takes the frames on its pages for the design, so each frame off the notes pages has one of these reasons to be where it is:
+
+- **It is the current design:** a screen in one of its states, widths, themes or data shapes, or for one of its audiences, or a part or board the brief asks to see on its own. Its notes, and a mark or picture the package hands over, belong with it. A screen, part or board the design leaves alone, or a screen that has shipped from this canvas, is the current design too, until this design replaces it.
+- **It is waiting for a choice.** Layouts and directions that were never picked sit on the `Directions` page until the PM approves the screen they were drawn for, and the first run after it starts by moving them as below, and removes the page once it is empty. A marketing page's two looks stand beside each other until the owner picks one, then the other joins the `Directions` page.
+- **The brief or the owner asks for a before and after.** Today's screen then sits on the `Directions` page, named as today's, until that approval. When a comment on it asks to change the screen, the change goes on the design. It is a picture of the running product, in the same state and at the same width as the frame it is compared with, never put together from the code's class names; with no way to open the product, ask the PM for the picture. Without that request, a screen this design changes isn't also shown as it is today, since the product shows that.
+
+**Any other frame moves to a page named `Notes · old designs`, the last on the canvas:** one the current design replaces, a changed screen as it is today, a second copy, a leftover draft. Never delete it, since a deleted frame can be gone for good. Where there are no pages, a section or folder of that name does the same. Where you can, change a frame in place instead, a person's sketch aside, so that its comments and links stay on the current design.
+
+- The move changes nothing on the frame, so a sign-off, somebody else's hand in it, or a brief that forbids deleting doesn't stop it. The final message names each frame you moved, with why it no longer belongs.
+- Nothing on that page is built, checked or changed again. What a comment there asks for goes on the frame that replaced it.
+- When the owner turns the new design down, it trades places with the old frames.
+- A frame with none of those reasons that a person drew and this design doesn't replace, such as a sketch of something it doesn't draw, stays where it is, and so does one whose purpose you can't tell. Name each to the PM.
 
 ## Canvas and the bundled Claude Code `design` skill (designer loads)
 
@@ -109,12 +124,22 @@ Where the repo names a library, the workflow above runs with these changes; the 
 - The build spec's component rows name the repo's code: the library is a copy, and the builder reads the repo.
 - A brief with the library finish line (`${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md` step 1) also has the picked layout's standard pieces placed from the library, as `${CLAUDE_PLUGIN_ROOT}/skills/doop/reference/library-finish.md` says. That run can end at the layouts, for the PM to pick one.
 
+## A change reaches every frame it is about
+
+For each change asked for, in the brief, a message or a comment:
+
+1. **Say what it is for,** in one line that keeps the thing it is about (orders, a guest's time) and leaves out the screen it was asked on. That screen is only where somebody noticed. "Show the guest's own time", asked on a booking page, is for every time a guest reads, so the reminder email takes it too.
+2. **List every frame that line is true of,** from what each frame shows and not from its name: every tab and state, both widths, each audience's view, and shared parts such as headers, cards and borders. A frame on the `Directions` page stays as drawn, unless the change was asked on it since the last pick. A picture of today's screen, or a frame you only name to the PM, always stays as drawn.
+3. **Change all of them in this round.** A frame a person has signed off takes only what this round asks for; an earlier change it missed is named to the PM. Any other frame on that list that keeps the old form has its reason in the design notes.
+
+The same holds with nothing asked: one kind of fact or part takes the same form and the same detail on every frame of the current design that shows it (each of a marketing page's two looks by itself), unless what the person needs on that frame differs, as a list needs less than the page behind it, or the width has no room for it. Where a frame you draw differs from a screen the design leaves alone, or from a frame a person has signed off, yours changes, unless the repo's system or a change asked for has moved past that one. Any difference such a frame is left with is named to the PM.
+
 ## Revising from comments
 
 A run briefed to revise from a doop canvas's comments leaves `resolve_comment` to the PM, who checks the round on the server.
 
 - Read every comment on the canvas with `get_comments`, open and resolved. A resolved comment is a standing rule for this canvas.
-- Apply each comment's intent to every frame where the same part or pattern appears: both widths, every tab and state, and shared parts such as headers, tabs, cards and borders. The frame the pin sits on is only where it was noticed. A layout or direction that wasn't picked stays as drawn unless the comment is on it.
+- Each comment that asks for a change goes to every frame it is about (*A change reaches every frame it is about*), not only the one the pin sits on.
 - A comment that changes what a screen shows (a layout, an element, a state, a change of meaning) is drawn in this round, never left as a note for the build: a design that exists only in the build was never designed or reviewed as one. A comment that is no design change (a bug, a build question) is answered in the `comments` list.
 - The final message gets a `comments` list: one line per comment, with the frames it changed, or why it applies to only one.
 
