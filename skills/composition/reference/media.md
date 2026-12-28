@@ -9,8 +9,32 @@
 ## A picture shows what its section claims
 
 **Default it corrects:** a picture picked for a word in the heading rather than for what the heading says (latte art for "roasted on Tuesdays", another maker's model on a product page, a stock face captioned as the team), so it could sit on any page and argues nothing, or makes a false claim.
-**Rule:** for each picture, write "the heading says X, the picture shows Y" (under a plain label, X is the claim line; in a marketing page's hero, the job, the problem or the people its words name); Y shows X, and when it doesn't, change the picture, never the heading. Never another business's product, room or work, unless this product works inside it or connects it, and never stock faces standing for the team or the customers; hands at work or the place itself can stand in until the real portraits arrive. With nothing real that shows the claim at a glance, use a diagram where the claim is how something works, otherwise a symbol (both below), or let the section stand on type.
+**Rule:** the first thing seen in a picture proves what its heading says (`../../landing-page/SKILL.md` step 4, *The picture proves what its heading says*); when it doesn't, change the picture, never the heading. Never another business's product, room or work, unless this product works inside it or connects it, and never stock faces standing for the team or the customers; hands at work or the place itself can stand in until the real portraits arrive. With nothing real that proves the claim, use a diagram where the claim is how something works, or let the section stand on type; a symbol comes last (below).
 **Check:** swap the picture for another of its kind in your head; if the text needn't change, the picture proves nothing.
+
+## The kind of product sets the kind of picture
+
+**Default it corrects:** software dressed up as things: a key for "it's yours", an envelope for a payment, a bound ledger for its records, a wooden tray of papers for its features. The page looks like a stationer's, and nobody has seen the product.
+**Rule:** show what the visitor gets, in the form they'll meet it.
+
+| what the visitor gets | its pictures are made of |
+|---|---|
+| software: an app, a site people work in, a tool for developers | its own interface at work, and the system behind it (next entry). With no screen of its own, the command or the call, and what comes back |
+| goods, food, a device | the thing itself, photographed whole, close and in use |
+| a place or an event | the place itself, whole and in use, and what people come there to see |
+| somebody's work or care | the people at it, their tools and their room, and what they finish |
+| something to read, watch or learn | a page, a frame or a lesson of it, large enough to follow |
+| something with nothing to see: insurance, a pension | a photograph of the people or the home it is for, else one symbol |
+
+**Two kinds at once** (a lock with an app, dinner ordered on a phone, a service that posts real letters): each picture takes the kind its own claim is about. So does a picture of something real beside the product: the problem as it looks today, the customer who is quoted, the card that comes in the post.
+**Software is drawn clean:** crisp edges, flat fills, thin even lines, the interface's own type, real words and figures. Drawing it adds no paper, leather, wood or metal that its real screen lacks, and no object stands for it or for one of its parts. A real document it reads, or makes to be printed or sent (a scanned receipt, an invoice, a CV), is shown as it is.
+**Check:** cover the page's words and shrink all its pictures together until no word in them reads. Someone who hasn't seen the page still names the right kind of product (for software, they name its screens, its code or its system); the pictures that suggest another kind are made again. An about page and a product with nothing to see skip this.
+
+## The system behind a screen
+
+**Default it corrects:** a lone form or table, so that all the product does after the press goes untold; or boxes and arrows with no product in sight.
+**Rule:** the screen stands in front, in use, whole and readable. Behind or beside it, joined to it by lines, stands what that use sets off or draws on: the records it writes, the parts it passes through, the sources it reads, the place it runs. Take five at most (on a phone two or three, under the screen), in the order they happen. Each has the product's own name for it and the one line or figure that shows it did its share: a receipt for the same amount, an entry whose two sides match. They are flatter and quieter than the screen, in pale steps of the brand color, and never cross its words. A part that could go with nothing lost goes: this is a picture of one system, not a backdrop.
+**Check:** for each part you can say what the product does there, and with the picture made small the screen is still seen first.
 
 ## Text over a photo gets its contrast from the image, not the text
 
@@ -32,7 +56,7 @@
 - Its buttons don't have the color of the page's own buttons. They take a neutral, or the color of the customer's site.
 - Nothing in it reacts to a pointer or takes focus: `role="img"` with its `alt` as the label on the outside (`aria-hidden` where the `alt` is empty), `inert` on the inside.
 
-Keep the turn slight enough that the words still read easily; a steep view from above loses them. Nothing floats beside it, glows behind it or holds it: what a chip would say goes on the screen or into the page's text. The one exception is what a person says to the product, because the request is half of what happens: it may float beside the result as a speech bubble. It has to read as speech: a whole sentence somebody would say, in a bubble with a tail or a corner that points at the speaker, in neither the shape nor the color of the page's buttons. A form the visitor really works is no picture and gets none of this. Values to start from, judged by eye after that:
+Keep the turn slight enough that the words still read easily; a steep view from above loses them. Nothing floats beside it, glows behind it or holds it: what a chip would say goes on the screen or into the page's text. Three things may share the picture: the system it sets off (*The system behind a screen*), a real thing that comes with it or that it makes, such as a bank's card or a printed CV, and what a person says to the product, because the request is half of what happens. The last floats beside the result as a speech bubble, and has to read as speech: a whole sentence somebody would say, in a bubble with a tail or a corner that points at the speaker, in neither the shape nor the color of the page's buttons. A form the visitor really works is no picture and gets none of this. Values to start from, judged by eye after that:
 
 ```css
 .stage  { perspective: 1900px; }  /* 1100px on a phone */
@@ -43,10 +67,10 @@ Keep the turn slight enough that the words still read easily; a steep view from 
 
 **Check:** for the smallest word in each mock, multiply its size by the mock's scale; under the system's smallest UI size is the defect. Then look at the whole page small: a screen you would try to press is a defect too.
 
-## A symbol says one idea at a glance
+## A symbol comes last
 
-**Default it corrects:** an idea no screen shows ("it's yours", "it grows") pictured with a crop of some table, a stock object blown up, or a scene with so many parts that it has to be worked out.
-**Rule:** say the idea in a word or two, then find the one familiar thing that already means it, from this product's own world and carrying something of the product (its names, its goods, its days): for "your regulars come back" at a bakery, a worn loyalty card with one stamp to go, not a circular arrow. Two kinds fail. One only draws a word of the heading, such as a clock beside "in an hour": that is filler, so find what the hour means to this visitor or leave it to type. The other also says something against the claim, such as a padlock on files that are yours to take away: before you keep any symbol, name what else it could mean. A symbol is one object: a second thing beside it, an invented figure or a setting makes it a drawn scene, and that stays out. It is drawn in a few plain shapes and in the page's colors, by default the brand color in its shades (`color.md` → *A system is ramps, not colors*), beside its words on a wide page and large enough that the two fill the section, never small in a band of its own, with no label, legend or arrow to explain it, and any words on it real: a scribble standing in for writing looks like a cartoon. All symbols on a page share one hand: the same line, corners, colors and amount of detail. One or two on a page carry their idea; one in every section is wallpaper.
+**Default it corrects:** an idea ("it's yours", "it grows") handed to an object while the product itself could show it, or a scene with so many parts that it has to be worked out.
+**Rule:** first look for where the idea shows in the product or in what it leads to: the visitor's own address in the bar, what a stranger would see of it, this year beside last, a regular's tenth visit. Where nothing there shows it, one symbol may, once on a page: the one familiar thing that already means the idea, from this product's own world. For "your family keeps the house" from a life insurer with no photograph to use, that is a front door, not an umbrella. Two kinds fail. One only draws a word of the heading, such as a clock beside "in an hour": that is filler, so find what the hour means to this visitor or leave it to type. The other also says something against the claim, such as a padlock on files that are yours to take away: before you keep any symbol, name what else it could mean. A symbol is one object: a second thing beside it, an invented figure or a setting makes it a drawn scene, and that stays out. It is drawn in a few plain shapes and in the page's colors, by default the brand color in its shades (`color.md` → *A system is ramps, not colors*), with the line, corners and amount of detail of the page's other pictures. It sits beside its words on a wide page, large enough that the two fill the section, never small in a band of its own, with no label, legend or arrow to explain it, and any words on it real: a scribble standing in for writing looks like a cartoon.
 **Check:** with the words covered and the picture small, someone who hasn't seen the page names the idea in a word or two, and moving the picture to another company's page would lose something.
 
 ## User-supplied images sit in fixed frames
@@ -103,4 +127,4 @@ Keep the turn slight enough that the words still read easily; a steep view from 
 ## A diagram is for connections
 
 **Default it corrects:** a diagram drawn for a list or a screen, with jargon nodes ("Orchestration layer", "AI engine"): a list that is harder to read.
-**Rule:** draw one only when the point is how something works: what connects, how many there are, or where they are (sources into one place, two systems in sync, three copies in three cities). Each node is a few words, named as the product names it. Past about eight spokes or a dozen nodes, it is a list. What the user sees or does is shown as the interface, never as a diagram of a screen.
+**Rule:** draw one only when the point is how something works: what connects, how many there are, where they are, or when they come (sources into one place, three copies in three cities, a delivery every second Tuesday). Each node is a few words, named as the product names it. Past about eight spokes or a dozen nodes, it is a list. What the user sees or does is shown as the interface, never as a diagram of a screen; *The system behind a screen* joins the two in one picture.

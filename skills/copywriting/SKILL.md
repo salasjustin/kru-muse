@@ -21,7 +21,7 @@ metadata:
      `references/copy-moves.md`, `references/copy-voice.md` and `references/copy-tells.md`, MIT © 2026 Leonxlnx.
      Local change, keep on re-sync: *A condition dropped from a fact* sends a marketing claim's condition to a
      numbered note, where upstream keeps it beside the claim, and *Never ship the CTA disabled* says which limits stay
-     next to the CTA. *Page Purpose*, the *Objection Handling* and *Final CTA* rows and *Landing Page* follow `landing-page`: one act,
+     next to the CTA. *Page Purpose*, the *Objection Handling* and *Final CTA* rows, the first line of *Section Headings* and *Landing Page* follow `landing-page`: one act,
      and one worry at most on the page, where upstream answers every objection there. So do the menu line, *Hero*, *Final CTA*, *FAQ*,
      *Integrations / Partners* and three templates in `references/copy-frameworks.md`. -->
 
@@ -263,12 +263,13 @@ Puns and wit make copy memorable when they fit the brand and don't cost clarity.
 | Solution/Benefits | Connect to outcomes (3-5 key benefits) |
 | How It Works | Reduce perceived complexity (3-4 steps) |
 | Objection Handling | The one worry the page may answer, if there is one (`landing-page` → *3. Attach proof to the claim it clears*) |
-| Final CTA | Say one new thing (a fact the page earned, a time or price, a low-pressure exit), the CTA, at most one term of the offer (a free trial, cancel any month) |
+| Final CTA | Only with one new thing to say (a fact the page earned, a time or price, a low-pressure exit): that, the CTA, at most one term of the offer (a free trial, cancel any month). Without one there is no such section (`landing-page` → *5. Spend the length as a budget*) |
 
 The close's heading never only restates its own button, and never repeats the heading above it.
 
 ### Section Headings
 
+- A heading leads with what the visitor gets, or with the problem or proof its section shows, never with how the product works inside: that goes in the line or the picture under it (`landing-page` → *The argument*).
 - Two headings on a page never share a key phrase, and neighbours never share a noun: an echo reads as a list.
 - Mix the shapes (a claim, a verb and its object, a real figure, a plain label with a claim line under it). Headings that all share one shape read as a form.
 - Questions belong in the FAQ, the close, or once as a set-up for a short answer; never a run of them.

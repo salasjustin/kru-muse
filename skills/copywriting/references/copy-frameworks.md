@@ -135,7 +135,8 @@ A menu, for these sections and the templates below: a page takes one only where 
 - Each step: action + outcome
 
 **Final CTA Section**
-- A heading that adds something new: a fact the page earned, a time or a price, a low-pressure exit, or the hero's promise back with that new fact. Never only the button's own words, and never the heading above it; saying the same thing twice says nothing
+- Only when its heading has something new to add; without it, the page ends on its last section (`landing-page` → *5. Spend the length as a budget*)
+- That heading: a fact the page earned, a time or a price, a low-pressure exit, or the hero's promise back with that new fact. Never only the button's own words, and never the heading above it; saying the same thing twice says nothing
 - Primary CTA
 - At most one term of the offer (free trial, cancel any month)
 
@@ -178,6 +179,7 @@ A menu, for these sections and the templates below: a page takes one only where 
 **Integrations / Partners**
 - Only other products the visitor already uses, and what passes between them and yours
 - Never a part your product can't do its job without, such as its ways to pay: the hero shows that at work (`landing-page` → `reference/positioning.md`, *Sort the product's parts*)
+- Never the platforms your product can run on: those are a group of their own (same place)
 - With one or two, a line instead of a section
 
 **Founder Story / Manifesto**
