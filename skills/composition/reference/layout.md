@@ -123,6 +123,17 @@ Every kept place names what closes it: a picture with the type docked at its edg
 **Rule:** a grid that draws its cells draws one per item. Fill the last row, let the column count follow the number of items, or draw each item's own box so nothing is drawn where there is no item. Stretching the last item is only for one that differs in kind; choices of equal standing stay equal in width, or the wide one reads as recommended. An empty cell stays where being empty tells the reader something: a free slot, a day outside the month, a square on a board. An open grid of cards, with nothing drawn around the places left over, can end on a short row.
 **Check:** at every item count the data allows and at every width, each cell marked off by a line, fill or outline holds an item, or tells the reader something by being empty.
 
+## The action that ends a thing comes last on its page
+
+**Default it corrects:** End, Close, Archive or Delete put where there was room: in a column beside the content, in the header with the everyday actions, or above a list that keeps growing.
+**Rule:** a page about one thing follows that thing's life, so what a person does to it last comes last: after all its content and its other actions, on a row of its own, at every width and in the source. Only the site's footer, or a bar that stays in place (a phone's tab bar, a dialog's Save row), sits below it. Alone on a wide row, it is no hole.
+- **What counts:** an action that finishes or removes the thing the page is about, undo or not. A panel, a sheet or a dialog that shows the whole thing is its page, and a page in tabs has it at the end of the thing's settings tab, or of the last tab where there is none. One that ends a single row, or one part of a page about more (the plan on a billing page), comes last in that row or part.
+- **What doesn't:** finishing the work a page exists for (a task done, a ticket solved) is its next step, and stopping a run while the person watches it (an upload, a job, a call) is its control. Each is placed as such.
+- **Several endings** sit together, the easiest to take back first.
+- **A list above it** comes whole or a page at a time, with a pager or a "Show more". It never loads more by itself as the person scrolls, or the page's end keeps moving away. A page that can't have an end, such as a feed, a chat or an editor, has the action as the last item in its menu.
+- **Where ending the thing is the page's whole job**, as on a page to cancel a plan, it is the main action, after what the person has to read or choose first.
+**Check:** at 1440, at 375 and in the source, name what sits below and beside the action, inside the page, tab, row, part or menu where the points above put it last. Any other content or action there is the defect; in a table or list row, or a card in a list, only what comes after it is. The site's navigation and footer, a bar that stays in place, another ending and the action's own line of text aren't, nor is the secondary beside it where it is the main action ("Keep plan" beside "Cancel plan").
+
 ## Order on the page is order in the source
 
 **Default it corrects:** content moved out of its source sequence for looks (`order`, `row-reverse` or `column-reverse`, grid placement that seats the last element first), so Tab and a screen reader walk one order while the eye reads another.
@@ -132,7 +143,7 @@ Every kept place names what closes it: a picture with the type docked at its edg
 ## More than three secondary actions go into a menu
 
 **Default it corrects:** a toolbar of six equal buttons, each a decision, with the one that matters lost among them.
-**Rule:** one primary per view (`hierarchy.md`; beside its secondary, `ui-patterns` → `reference/forms-and-mutations.md` → *A panel holds one primary press, its secondary beside it*). Past three secondary actions, the rest sit behind one menu control; an action that repeats per row follows `ui-patterns` → `reference/lists-and-rows.md`. A view that links deeper beats one that shows everything at the top level.
+**Rule:** one primary per view (`hierarchy.md`; beside its secondary, `ui-patterns` → `reference/forms-and-mutations.md` → *A panel holds one primary press, its secondary beside it*). Past three secondary actions, the rest sit behind one menu control, save the one that ends the thing (*The action that ends a thing comes last on its page*); an action that repeats per row follows `ui-patterns` → `reference/lists-and-rows.md`. A view that links deeper beats one that shows everything at the top level.
 **Check:** no row of actions on the artboard carries more than three visible secondaries.
 
 ## Clearance grows as the controls lose their edges
@@ -157,7 +168,7 @@ Every kept place names what closes it: a picture with the type docked at its edg
 
 **Default it corrects:** a dialog taller than the viewport whose Save scrolls away with the form, or hides behind the on-screen keyboard.
 **Rule:** the dialog caps at `max-height: 100dvh`, the body scrolls, and the action row sits outside the scroll area in stable chrome (a footer with safe-area padding). A primary action never sits where resize, zoom or scrolling can clip it. A menu, select list or nav panel caps at the space left on its side of the trigger: `modern-css` → `reference/defensive.md` → *A popup caps at the space it has, and scrolls*.
-**Check:** at 200% zoom and phone landscape, the actions stay visible with the body scrolled to either end.
+**Check:** at 200% zoom and phone landscape, the action row stays visible with the body scrolled to either end. In a dialog that shows the whole thing, the action that ends it is the body's last line (*The action that ends a thing comes last on its page*).
 
 ## Room for translated text
 

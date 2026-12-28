@@ -29,7 +29,7 @@ Who is here, what they came for, and what they must see first, second and third 
 
 ### 2. Path
 
-Follow the person through the whole task: where they arrive from, each screen, what happens after the last one, how they get back, and what a mistake costs. A job they'd say in one breath gets one way through, from its first press to a screen that shows it is all done, even when it touches many rows; doing it row by row is for changing one row. Before they press, the screen says what will happen, to what and until when. Every action that is hard to reverse gets its undo or its confirm here.
+Follow the person through the whole task: where they arrive from, each screen, what happens after the last one, how they get back, and what a mistake costs. A job they'd say in one breath gets one way through, from its first press to a screen that shows it is all done, even when it touches many rows; doing it row by row is for changing one row. Before they press, the screen or the confirm says what will happen, to what and until when. Every action that is hard to reverse gets its undo or its confirm here.
 
 - **Note:** the path in one line, `from → screens → what's next`, with the way back, then each job from step 1 with its presses and what it ends on, then each action that changes something and how it is taken back, or its confirm.
 - **Done when** every screen has a way in, a way out and a next step, every job ends on words on the screen, or, after a confirmed destructive act, on the state it leaves (forms → *A confirmed destructive act reports itself by the state it leaves*), and every action that is hard to reverse has an undo or a confirm.
@@ -37,10 +37,10 @@ Follow the person through the whole task: where they arrive from, each screen, w
 
 ### 3. Cut
 
-List what each screen could show or ask for, and keep what steps 1 and 2 need. Rare options wait behind a press. A value the system can work out is never asked for. Step 1's answers and the presses that start its jobs are never cut; past three secondary ones, the rest go in the menu.
+List what each screen could show or ask for, and keep what steps 1 and 2 need. Rare options wait behind a press. A value the system can work out is never asked for. Step 1's answers and the presses that start its jobs are never cut; past three secondary ones, the rest go in the menu, save the one that ends the thing (step 7).
 
 - **Note:** what was cut or moved behind a press.
-- **Done when** taking away any item left would cost the person something on step 1's list, and everything steps 1 and 2 need is still there.
+- **Done when** taking away any item left would cost the person something on step 1's list, everything steps 1 and 2 need is still there, and, the title of a page, dialog, sheet or email aside, no heading, line or card around a single button repeats the button or its confirm.
 - **Open:** words → *A line earns its place against the rest of its screen*, *A figure the reader would not act on is not stated*, *Explanatory prose enters on request, and the request is a defect report*; choice → *Advanced and rare options stay hidden until asked for*, *Irreducible complexity is absorbed by the system, not pushed onto the user*; layout → *More than three secondary actions go into a menu*. With a form: forms → *An add step asks only what the item can't exist without*, *A choice of one is not a choice, and draws no chooser*. With a confirm: forms → *A confirm dialog itemises only what the press will touch*. With a list people add to: lists → *A page that lists a collection leads with it; adding opens from one action*.
 
 ### 4. Look
@@ -81,11 +81,11 @@ Work from the outside in: first the parts of the screen, named by what the perso
 
 ### 7. Rank
 
-Order the groups by step 1, at the moment this frame shows. Give each group one main item, and the screen at most one main action. The lead stands out because the rest is quieter.
+Order the groups by step 1, at the moment this frame shows. The action that ends the thing a page is about comes after all of them. Give each group one main item, and the screen at most one main action. The lead stands out because the rest is quieter.
 
 - **Note:** what the picture, small and gray, reads first, second and third, beside step 1's order; the main item of each kind of group and the size or ink step that makes it lead.
-- **Done when** the two orders are the same, no main item leads by weight alone, and the first screenful shows what still needs the person.
-- **Open:** hierarchy → *Hierarchy survives grayscale*, *At most one primary action per view; the rest step down*, *Emphasis comes from quieting the competitors*, *A section heading reads as a heading*, *Every group has one main item*; forms → *A panel holds one primary press, its secondary beside it*; lists → *A list people work through opens on what needs them*.
+- **Done when** the two orders are the same, no main item leads by weight alone, the first screenful shows what still needs the person, and at both widths the action that ends the thing passes layout → *The action that ends a thing comes last on its page*.
+- **Open:** hierarchy → *Hierarchy survives grayscale*, *At most one primary action per view; the rest step down*, *Emphasis comes from quieting the competitors*, *A section heading reads as a heading*, *Every group has one main item*; layout → *The action that ends a thing comes last on its page*; forms → *A panel holds one primary press, its secondary beside it*; lists → *A list people work through opens on what needs them*.
 
 ### 8. Align and fit
 
@@ -138,11 +138,11 @@ Look at each finished frame small and gray, then at full size, as somebody who h
 | What you see | Go back to |
 |---|---|
 | A dead end, a job done row by row or with nothing that shows it's done, or an ask before the person knows why | 2 |
-| Too much on the screen, or a field nobody needs | 3 |
+| Too much on the screen, a field nobody needs, or a card or heading that only repeats its one button | 3 |
 | Ignores the screens around it, or could be any other product | 4 |
 | A lot to read, a mark you have to work out, a job with no obvious start, or a control that doesn't fit its job | 5 |
 | Rows spaced out like separate things, groups almost as close as their own parts, bordered cards set far apart, items sorted two ways at once, or an error away from its button | 6 |
-| Everything equally loud, a title only bolder than what's under it, or the wrong thing read first | 7 |
+| Everything equally loud, a title only bolder than what's under it, the wrong thing read first, or the action that ends the thing above or beside its content | 7 |
 | Holes, ragged edges, a cramped phone | 8 |
 | Breaks on a long name or an empty list, or a message with nowhere to go | 9 |
 | Two things that could be confused | 10 |

@@ -121,12 +121,12 @@ One name means one thing across words and pictures: two steps that could be take
 > Purchase Rate = Desire − (Labor + Confusion)
 > — Julian Shapiro
 
-Every section and every line is labor charged to the reader. The test for each: **which claim from step 3 does this assert or prove, and does that claim have to be accepted before the CTA?** No to either, and it is cut, whatever the template lists. So is a fact's second telling, in words or in a picture. A heading and the picture or line that proves it are one telling, and the hero may carry the short form of a fact told in full below (step 6). Anything step 3 or 4 keeps stays, and so does the closing action, whose heading holds a fact saved for it.
+Every section and line is labor charged to the reader. Test each: **which claim from step 3 does this assert or prove, and does that claim have to be accepted before the CTA?** No to either, and it is cut, whatever the template lists. So is a fact's second telling, in words or in a picture. A heading and the picture or line that proves it are one telling, and the hero may carry the short form of a fact told in full below (step 6). Anything step 3 or 4 keeps stays, and so does the closing action, whose heading holds a fact saved for it.
 
 What moves the budget:
 
 - **price and commitment** — more money, or a longer lock-in, takes stronger proof and more links of the chain, never a section for each worry.
-- **risk carried by the buyer** — irreversible, public, or touching their customers' data: the likeliest place for the one worry step 3 allows, whose section then sits right before the action. With no such worry, risk adds no section.
+- **risk carried by the buyer** — irreversible, public, or touching their customers' data: the likeliest place for the one worry step 3 allows, whose section then sits right before the action.
 - **traffic temperature** — a most-aware visitor on a free, reversible action needs hero, one proof, CTA. Cold traffic pays for the whole chain.
 
 **Count the visible words; only the page's total has no limit.** They are those seen without opening anything, header and footer left out, those inside pictures and those in notes counted apart. Count them before the deck is handed on and after every change to its copy, and return the count, beside the live page's where there is one. For part of a page, both counts cover only the sections asked for. The live count comes with the task; without it, count the strings in the route's source and name the rendered count as a gap.
@@ -137,7 +137,7 @@ Where price and risk are unknown, name them as gaps and write the shortest page 
 
 ### 6. Let importance fall down the page
 
-Attention is highest on the first screen and drops from there: in one eye-tracking study 57% of viewing time went to the first screenful and 17% to the second (<https://www.nngroup.com/articles/scrolling-and-attention/>). So a section's weight comes from its place, and `rank` writes that down: the hero alone is 1, and each section after it has the same number as the one above or a larger one, 4 at most.
+Attention is highest on the first screen and drops from there: in one study 57% of viewing time went to the first screenful, 17% to the second (<https://www.nngroup.com/articles/scrolling-and-attention/>). So a section's weight comes from its place, and `rank` writes that down: the hero alone is 1, and each later section has the number above it or a larger one, 4 at most.
 
 - **A claim that matters more than its place moves up.** It is never made louder where it stands. When the chain needs it late, the hero carries its short form as a fact in its copy, not as a second claim.
 - **The closing action is the one exception.** It may take a smaller number than the section above it, never 1.

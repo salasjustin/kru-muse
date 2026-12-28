@@ -124,7 +124,7 @@ Swapping the text changes the button's width, which pulls a neighbour such as Ca
 
 ## An explanation goes on screen; `aria-describedby` points the control at it
 
-**Trigger:** a control whose effect isn't obvious from its label — a toggle that changes what other people can see, a checkbox with a consequence, a destructive action.
+**Trigger:** a control whose effect isn't obvious from its label — a toggle that changes what other people can see, a checkbox with a consequence, a destructive action with no confirm and no undo.
 **Pattern:** render the consequence as visible text near the control, give it an `id`, and point the control at it with `aria-describedby`.
 **Default it corrects:** writing the explanation into the control's `aria-label` (or `title`), so the only person who gets it is the one using a screen reader.
 **Why:** an accessible name is a name, not a place to put content — nothing paints it, so the sighted user infers the consequence from a bare toggle. Worse, it *replaces* the visible label rather than adding to it, so the string that was supposed to explain more explains less.
