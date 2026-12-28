@@ -103,10 +103,11 @@ Does the control announce what it does, before anyone clicks it? These are the h
   - primary navigation rendered below the fold or after the main content in source order
   - a cancel/confirm pair in the reverse of the platform's order, or a submit button that isn't last in the form
   - search rendered as a control that doesn't accept typed input directly
-**Fix:** adopt the conventional placement and ordering; if a deviation is deliberate, it should be a recorded decision, not an accident.
-**Applies when:** deviation is defensible for a genuinely novel interaction with no established convention — rare, and never true of nav, search, or form submission.
-**Detect:** HEURISTIC — conventionality is a judgment about the user's world, not a fact in the file. Report as a question.
-**Source:** *Laws of UX* (Jakob's law) · https://lawsofux.com/jakobs-law/ (2020)
+  - a control drawn as one kind and wired as another: an accordion header, or a row with a chevron or a plus sign, whose press changes a panel somewhere else (a record in a list that opens in the pane beside it isn't one)
+**Fix:** adopt the conventional placement and ordering, and draw the control whose usual behaviour is the one wanted: content that unfolds under its own header is an accordion; a few fixed names that change one panel are tabs, with the chosen name marked and no chevron; rows of records that open in a pane beside them stay a list, with the open row marked. If a deviation is deliberate, it should be a recorded decision, not an accident.
+**Applies when:** deviation is defensible for a genuinely novel interaction with no established convention — rare, and never true of nav, search, form submission, or a control that looks like a common one.
+**Detect:** HEURISTIC — conventionality is a judgment about the user's world, not a fact in the file. Report as a question, except a control wired as another kind, which the file shows.
+**Source:** *Laws of UX* (Jakob's law) · https://lawsofux.com/jakobs-law/ (2020) · https://www.w3.org/WAI/ARIA/apg/patterns/accordion/, https://www.w3.org/WAI/ARIA/apg/patterns/tabs/ (what each one does)
 
 ---
 

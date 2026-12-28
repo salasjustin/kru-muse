@@ -14,6 +14,7 @@ user-invocable: false
      - `16px` inputs on iOS and tabular numerals in a column point at `modern-css` → `reference/defensive.md` and `ui-patterns` → `reference/lists-and-rows.md`; upstream's second recipe (a scaled input) is dropped.
      - the measure and line-height relations stay in `composition` → `reference/text.md`, which points here for the values; the scale's steps are `design-system`'s, and the scale here is the start where it has none.
      - a monospace face for a value to match, type or copy inside a sentence is allowed beside the one UI family (Fewer fonts); the rule is `ui-patterns`'.
+     - a marketing page's pictured product screens are left out of the one-turned-element rule (Decorative text); `composition` → `reference/media.md` owns them.
      - sibling `better-*` routes point at this team's owners or are dropped; `agents/openai.yaml` left out.
      - adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f, Apache-2.0), not upstream, so a re-sync keeps them: light text on dark
        (Line-height by role), the hand break (Wrap deliberately), caps only for short labels (Natural case), one family on a
@@ -145,7 +146,7 @@ In buttons and badges, the space a font reserves above and below its letters mak
 
 Build drop caps, gradient text, outlines and text shadows in CSS so the text stays selectable and searchable. The [properties and their support](reference/details-and-accessibility.md#decorative-text) are in the reference.
 
-Decoration stays off reading text. Never set a paragraph in a display face and never turn a paragraph or a control: a turned line reads slowly and a turned control is hard to hit. One turned element per screen at most, and only an ornament.
+Decoration stays off reading text. Never set a paragraph in a display face and never turn a paragraph or a control: a turned line reads slowly and a turned control is hard to hit. One turned element per screen at most, and only an ornament; the product screens pictured on a marketing page follow `composition` → `reference/media.md` instead.
 
 ## Keep useful text selectable
 

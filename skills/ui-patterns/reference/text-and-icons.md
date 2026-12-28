@@ -153,6 +153,7 @@ A case of `../SKILL.md` → *Different things look different*.
 **Pattern:** put the scope in the value's own label ("Revenue, rolling 12 mo"). Values that can't follow a period toggle sit in their own labelled row, and only values that sum over the period change when it's toggled.
 **Default it corrects:** a sentence under the figures explaining which ones are different, or a period toggle that silently swaps a figure it can't recompute.
 **Why:** the label is read with the number every time; a note is read once, if at all, and the number is later quoted without it. A figure that ignores the toggle while its neighbours follow it reads as a figure that changed.
+**Applies when:** the reader works with the figure. On a marketing page, a claim's condition goes in a note (`landing-page` → *4. Show it before you say it*).
 
 ## A screen whose breadcrumb ends in its own name draws no second heading
 

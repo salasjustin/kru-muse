@@ -44,7 +44,7 @@ sections:
     show:                       # or null
       seen: <the subject, how it starts, what changes, what it ends as; for a symbol, the thing and the idea it stands for>
       still: <the one frame that proves the claim alone; left out when nothing changes>
-      plays: true               # the hero or the section after it, once on the page; left out elsewhere
+      plays: true               # at most one on the page (SKILL.md step 4); left out elsewhere
       source: <the screen, file, photo or stated fact it is made from — or `symbol`, or `gap`>
       alt: <what the picture tells someone who can't see it, or "" when the copy beside it says the same>
     copy:
@@ -53,6 +53,10 @@ sections:
       label: <verbatim button text>
       href: <destination>
     secondary_cta:              # same two fields; left out on most sections
+notes:                          # SKILL.md step 4; left out when no claim has a condition
+  - n: <the number its mark carries, in reading order>
+    text: <verbatim, one or two plain sentences>
+    source: <where the condition is written>
 ```
 
 | field | what it is | what downstream does with it |
@@ -68,7 +72,8 @@ sections:
 | `claim` | the single assertion — the step-3 chain, one link per section. `null` only on a live section that makes no claim, or on one that repeats an action already argued for, which is why a close carries `proof` only for a fact in its copy | a section with two claims is two sections; on a live page that split is a structure change, and until it is accepted `claim` holds both. On a new page the hero's one claim is the job `selector.md` gives it, put as an assertion. Where that job is the mechanism or the differentiator, the claim is the position, and what this is and what sets it apart count as one. At sophistication 5 the claim is the identification `selector.md` asks for instead |
 | `proof` | the evidence, **with its source**, or the literal `show` when the picture is the evidence (a symbol never is), or `gap`. A fact in the copy that the claim doesn't rest on, such as a fee, is a further item with its own source | the designer places it inside this section, beside the claim |
 | `show` | what the visitor sees happen (`SKILL.md` step 4). `null` when nothing can show the claim: the section stays type. A form or a list the visitor works in the hero has only `seen` and `source`. A real screen nobody has captured yet is named in `source`; `gap` is for a picture the product can't give | the designer draws it, or asks for it when `source` is `gap`; the builder mounts `alt` |
-| `copy` | slot → verbatim string. Slots are whatever the section has: `eyebrow`, `headline`, `subhead`, `body`, `items[]` (in a range each has its `name`, then either `more`, the line it shows when open, and its own `show`, or a `cta`; one has `open: true`, and the section's `show` is left out), `questions[]` (each a `q` and an `a`; the answer is drawn closed), `example` (the `Example` tag on a picture). Words inside a product screen that is only shown are the product's own and stay in `show`, while the labels and prices of a form or a list the visitor works are slots here; code the reader copies is a `code` slot, taken from the docs or a tested call | mounted character-for-character |
+| `copy` | slot → verbatim string. Slots are whatever the section has: `eyebrow`, `headline`, `subhead`, `body`, `items[]` (in a range each has its `name`, then either `more`, the line it shows when open, and its own `show`, or a `cta`; one has `open: true`, and the section's `show` is left out), `questions[]` (each a `q` and an `a`; the answer is drawn closed), `example` (the `Example` tag on a picture). Words inside a product screen that is only shown are the product's own and stay in `show`, while the labels and prices of a form or a list the visitor works are slots here; code the reader copies is a `code` slot, taken from the docs or a tested call. `[^1]` after a claim is the mark of note 1. The mark is a link, so it never sits in a string that is pressed itself (a button, a tab, the `name` of an item that unfolds): the claim and its mark go in a line beside it, or in the text it opens | mounted character-for-character, each `[^1]` as its mark (`drawing-the-deck.md` → *Draw the notes*) |
+| `notes` | the conditions on the page's claims, by number. A claim that comes back keeps its number. The list is no section: it has no rank, and its words are counted apart | one numbered list right above the footer |
 | `cta`, `secondary_cta` | `label` + `href`, only where the section has one. The second is for a visitor not ready for the first. Where each entry in `items[]` has its own action (a button per plan, a link per audience), the entry carries its own `cta` with the same two fields | wired; the second is drawn quieter |
 
 ## Worked example
@@ -85,7 +90,7 @@ position:
   alternative: "a forwarded mailbox plus a Slack channel"
   differentiator: "assignment state lives on the message, not in a second tool"
 tone: "calm, exact (the brand's)"
-budget: "4 sections — $12/seat/mo, cancel anytime, warm in-app traffic; 67 visible words"
+budget: "4 sections — $12/seat/mo, cancel anytime, warm in-app traffic; 68 visible words"
 gaps:
   - field: sections[mechanism].proof
     need: "one customer's count of double or missed replies from a forwarded mailbox, with the customer's name"
@@ -127,14 +132,14 @@ sections:
     claim: "switching puts nothing at risk"
     proof:
       - "billing terms: monthly, cancel in settings, the plan runs to the end of the period"
-      - "team setup docs: existing conversations stay in the inbox"
+      - "team setup docs: existing conversations stay in the inbox, and only teammates added to it can read them"
     show: null
     copy:
       headline: "Nothing moves."
-      body: "Your conversations stay in the inbox, and you can cancel any month."
+      body: "Your conversations stay in the inbox, and you can cancel any month.[^1]"
       questions:
-        - q: "What happens when we cancel?"
-          a: "Cancel in settings, and the team plan runs to the end of the period you paid for."
+        - q: "Who can read our old conversations?"
+          a: "Only the teammates you add to the inbox."
   - id: close
     rank: 2
     job: "repeat the action with the risk already answered"
@@ -146,9 +151,13 @@ sections:
     cta:
       label: "Add my team"
       href: "/settings/team/new"
+notes:
+  - n: 1
+    text: "A canceled team plan runs to the end of the period you paid for."
+    source: "billing terms"
 ```
 
-Four sections, because the visitor is product-aware and the price is low and reversible: no problem section — they arrived feeling it — and no social-proof bar, because it would back a claim that hasn't been made yet. The hero loses its explanation of assigning, because the picture does it; the second section loses its whole paragraph for the same reason. The terms have nothing to show and stay type: one line holds the claim, and what a buyer asks next is closed, because no claim is false without it. The close rises above the terms, and stays below the hero.
+Four sections, because the visitor is product-aware and the price is low and reversible: no problem section — they arrived feeling it — and no social-proof bar, because it would back a claim that hasn't been made yet. The hero loses its explanation of assigning, because the picture does it; the second section loses its whole paragraph for the same reason. The terms have nothing to show and stay type: one line holds the claim, its condition is a note, and what a buyer asks next is closed. The close rises above the terms, and stays below the hero.
 
 ## Naming a gap
 

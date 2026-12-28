@@ -24,9 +24,24 @@
 
 ## A product mock shows this product, readably
 
-**Default it corrects:** a mock that could be any app (a generic dashboard or chat standing in for the product), more words than the real screen, text too small to read at the size it is shown, and chrome around it: a bezel, a tilt, a glow, chips stuck to its edge. It reads as a picture of "an app", not this one.
-**Rule:** show what this product works on, as its users see it (a diff for a review tool, an invoice for an invoicing app), in one state with real-looking data. Carry fewer words than the real screen: labels, names, numbers, one sentence at most. Every word reads at its drawn size (its size times the scale the mock is shown at) and never falls below the system's smallest UI size; the interface's own face in three or four sizes and two weights, no display face. Draw it flat, in no frame or a thin one, with nothing floating beside it: what a chip would say goes on the screen or into the page's text. Show the product whole and large once. A smaller picture shows one part, with enough around it (its title, its neighbours) that a user would know the screen.
-**Check:** for the smallest word in each mock, multiply its size by the mock's scale; under the system's smallest UI size is the defect.
+**Default it corrects:** a mock that could be any app (a generic dashboard or chat standing in for the product), more words than the real screen, or text too small to read at the size it is shown. Then the wrong dress: flat on a marketing page in the page's own colors, so a visitor tries to press it, or in a glow, window dots and chips stuck to its edge, so it reads as a picture of "an app", not this one.
+**Rule:** show what this product works on, as its users see it (a diff for a review tool, an invoice for an invoicing app), in one state with real-looking data. Carry fewer words than the real screen: labels, names, numbers, one sentence at most. Every word reads at its drawn size (its size times the scale the mock is shown at) and never falls below the system's smallest UI size; the interface's own face in three or four sizes and two weights, no display face. Show the product whole and large once. A smaller picture shows one part, with enough around it (its title, its neighbours) that a user would know the screen.
+**On a marketing page it looks like a picture, never like a part of the page to press.** Four things do that together:
+- It sits inside something only a picture has: a plain screen edge. A product that lives on a customer's site is shown on a page of that site, inside the edge.
+- It is turned a little and casts a shadow. Turn the one or two that matter most, at one angle, and leave a smaller one straight in its edge. All pictured screens on a page share one light and one shadow.
+- Its buttons don't have the color of the page's own buttons. They take a neutral, or the color of the customer's site.
+- Nothing in it reacts to a pointer or takes focus: `role="img"` with its `alt` as the label on the outside (`aria-hidden` where the `alt` is empty), `inert` on the inside.
+
+Keep the turn slight enough that the words still read easily; a steep view from above loses them. Nothing floats beside it, glows behind it or holds it: what a chip would say goes on the screen or into the page's text. A form the visitor really works is no picture and gets none of this. Values to start from, judged by eye after that:
+
+```css
+.stage  { perspective: 1900px; }  /* 1100px on a phone */
+.screen { transform: rotateX(6deg) rotateY(-16deg) rotateZ(1.5deg);
+          padding: 9px; border-radius: 12px; background: var(--brand-darkest);
+          box-shadow: 4px 4px 0 var(--brand-darker-still), 44px 54px 80px -22px rgb(0 0 0 / .3); }
+```
+
+**Check:** for the smallest word in each mock, multiply its size by the mock's scale; under the system's smallest UI size is the defect. Then look at the whole page small: a screen you would try to press is a defect too.
 
 ## A symbol says one idea at a glance
 
