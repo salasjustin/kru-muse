@@ -182,7 +182,7 @@ A case of `../SKILL.md` → *Different things look different*.
 
 ## Centred content is centred in what the person sees
 
-**Trigger:** content placed in the middle of a screen — an empty state, a loader, a sign-in card, a dialog.
+**Trigger:** content placed in the middle of a screen — an empty state, a loader, a sign-in form, a dialog.
 **Pattern:** centre it in the visible area, below the top bar and inside the viewport. Then set it optically about 40% from the top.
 **Default it corrects:** `top: 50%` or `min-height: 100vh` centring against the whole page, so the content sits low once a top bar takes its height and a phone's browser bars shrink the viewport.
 **Why:** the eye reads the visible area as the screen. True centre looks low, and the bar's height or the browser chrome pushes it lower still.
