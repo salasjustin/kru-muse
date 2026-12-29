@@ -104,11 +104,16 @@ Text only a screen reader gets, such as a live-region announcement or a visually
 
 ## An icon is drawn from the icon set, never typed as a character
 
-**Trigger:** an arrow, check, crown, chevron or any glyph standing beside or inside a label.
-**Pattern:** use the repo's icon set, `aria-hidden` beside a label. A brand's mark is not drawn from the set: *A third-party brand appears as its owner's published mark*, above.
-**Default it corrects:** `→`, `↓`, `✓` or an emoji typed into the string.
-**Why:** a character draws in whatever font the platform falls back to, so its size, weight and baseline differ per OS, and a screen reader reads it aloud ("rightwards arrow", "crown").
-**Applies when:** the repo has an icon set and the surface renders SVG. An email template (Gmail and Outlook strip inline SVG) or a repo with no set keeps the character, wrapped `aria-hidden` beside its label.
+**Trigger:** a character that stands for a picture or a word, in anything a person reads: a label, a sentence, help text, an error, a table cell, CSS `content`, sample data, an email.
+**Pattern:** inside a sentence, write the word: `API keys, under Developers` for a menu path, `Draft to Sent` for a change. Everywhere else, draw the icon from the project's icon library, `aria-hidden` beside words that say the same, and named for what it means where it stands alone, as a check in a table cell does (`Included`, `Paid`). Where nothing is lost without the mark, leave it out. A breadcrumb's separator comes from the library too, or is a plain `/` where there is none. A bulleted list is a real `<ul>`, its bullets the browser's own or icons from the library. A brand's mark is not drawn from the set: *A third-party brand appears as its owner's published mark*, above.
+**Default it corrects:** `→`, `->`, `›`, `✓`, `✕`, `•`, `▲`, `★` or an emoji typed into a string, the markup or a stylesheet, or a `+`, `x` or `>` typed as a button's icon. One in the middle of a sentence is the easiest to miss, because nobody thinks of it as an icon.
+**Why:** a character draws in whatever font the platform falls back to, so its size, weight and baseline differ per OS, and a screen reader reads it aloud ("rightwards arrow", "crown") or skips it, and the sentence loses its word.
+**Search:** over the UI files or frames you wrote,
+```sh
+perl -CSD -ne 'print "$ARGV:$.: $1\n" while /(.{0,40}(?:[\x{AB}\x{BB}\x{2022}\x{2023}\x{2039}\x{203A}\x{2139}\x{2261}\x{24D8}\x{2190}-\x{21FF}\x{22EE}\x{22EF}\x{2300}-\x{23FF}\x{25A0}-\x{27FF}\x{2900}-\x{297F}\x{2B00}-\x{2BFF}\x{1F000}-\x{1FAFF}]|(?<!-)->|&(?:[lrud]arr|(?:left|right)arrow|check(?:mark)?|cross|bull(?:et)?|starf?|times|[lr]s?aquo|#(?!0*39;|x0*27;)x?[0-9a-f]+);|\\(?:u\{?|x)?(?:2[0-9a-f]{3}|1f[0-9a-f]{3}|d83[c-e]))(?:.{0,40}))/gi; close ARGV if eof' <files>
+```
+Then read each button, link and short label for a `+`, `x`, `×`, `<`, `>`, `…` or `!` typed as its icon, and each sentence for a menu path joined by `>` or `/`.
+**Applies when:** always. Where a neighbouring screen, the mockup or approved copy, a copy deck's strings included, types one, build yours right and name the divergence in your return. In a project with no icon library, write the word, and name the missing library in your return. In an email, write the word, with a hosted image beside it where the design wants the mark: Gmail and Outlook strip inline SVG, and the text version has no images. Where only plain text fits (an `<option>`, a placeholder, a notification, a subject line, an email's text version), write the word. These are text, not icons, and stay typed: punctuation, a hyphen in an empty cell included, note and legal marks, currency and unit signs, maths (`3 × 4`, `+12%`), a masked value (`•••• 4242`), what a person wrote or picked, and the emoji an emoji picker or a reaction bar offers, another system's message quoted as it came, a value to match or copy exactly, a key's symbol in a `<kbd>` included, and what a terminal prints.
 
 ## A chevron on a nav item means it opens a menu
 
@@ -160,7 +165,7 @@ A case of `../SKILL.md` → *Different things look different*.
 
 **Trigger:** a page heading on a screen with a breadcrumb trail, or on the app's home route.
 **Pattern:** let the last crumb (`aria-current="page"`) name the screen and draw no visible heading repeating it; keep the standfirst. Home draws no visible title either. The document still gets its `<h1>` — make the heading visually hidden rather than dropping it.
-**Default it corrects:** `Home › Donations › Donations` — an `<h1>` one line below the crumb that already says it, or "Home" or "Dashboard" as the title of the page someone just landed on.
+**Default it corrects:** a trail of Home and Donations, then `Donations` again — an `<h1>` one line below the crumb that already says it, or "Home" or "Dashboard" as the title of the page someone just landed on.
 **Why:** the reader has already read the name once; a second copy pushes the content down and teaches the eye to skip the top of the screen. Screen-reader users navigate by heading, so the `<h1>` stays in the markup.
 
 ## A target inside a line of text keeps the line its own height

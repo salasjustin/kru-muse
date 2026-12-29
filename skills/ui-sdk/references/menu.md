@@ -6,6 +6,7 @@ A list of actions behind a button. For choosing a value in a form, use Select.
 
 ```tsx
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@ui-sdk/react/menu"
+import { EllipsisIcon } from "lucide-react" // or the project's own icon library
 import { useState } from "react"
 
 type Project = { id: string; name: string }
@@ -29,7 +30,7 @@ export function ProjectActions({ project, onRename, onArchive }: { project: Proj
 
   return <>
     <Menu>
-      <MenuTrigger aria-label={`Actions for ${project.name}`}>…</MenuTrigger>
+      <MenuTrigger aria-label={`Actions for ${project.name}`}><EllipsisIcon aria-hidden="true" /></MenuTrigger>
       <MenuContent align="end">
         <MenuItem render={<a href={`/projects/${project.id}`} />}>Open</MenuItem>
         <MenuItem onSelect={onRename}>Rename</MenuItem>

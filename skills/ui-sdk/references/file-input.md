@@ -7,6 +7,7 @@ A button and drop area over one native file input. A file that breaks a rule nev
 ```tsx
 import { Field, FieldError, FieldLabel } from "@ui-sdk/react/field"
 import { FileInput, FileInputDropzone, FileInputItem, FileInputItemRemove, FileInputList, FileInputTrigger, formatFileSize } from "@ui-sdk/react/file-input"
+import { XIcon } from "lucide-react" // or the project's own icon library
 import { useState } from "react"
 
 const why: Record<string, string> = {
@@ -33,7 +34,7 @@ export function PhotoField() {
           {({ file }) => <>
             <span>{file.name}</span>
             <span>{formatFileSize(file.size)}</span>
-            <FileInputItemRemove><span aria-hidden="true">×</span></FileInputItemRemove>
+            <FileInputItemRemove><XIcon aria-hidden="true" /></FileInputItemRemove>
           </>}
         </FileInputItem>
       </FileInputList>

@@ -6,7 +6,7 @@ The output shape of `SKILL.md` → *7. Return the deck*.
 ## Who reads it
 
 - **the designer** (standalone session, not the engineering lead) draws mockups around these strings. It needs the real copy, at real length, in final order — a wireframe drawn around lorem sizes to a different page.
-- **the UI builder** mounts the strings verbatim into components.
+- **the UI builder** mounts the strings verbatim into components, save a character typed as an icon (`ui-patterns` → `reference/text-and-icons.md`).
 
 The deck's order is not a layout. Three or more sections in a row drawn as text beside a picture, swapping sides, is the template zig-zag; the designer changes a section's form before the third (a full-width picture, a list, a quote, a change in width) and keeps its rank. How the designer spends `rank` and `show`: `drawing-the-deck.md`.
 

@@ -225,11 +225,11 @@ Favored words drift as models change ("delve" peaked in 2024; "enhance," "showca
 
 ## Formatting
 
-- **Emoji as structure** (Ban in B2B): 🚀 ✨ ✅ leading bullets or headings.
+- **Emoji as structure** (Ban on a page, on a screen or in an email, and in B2B anywhere): 🚀 ✨ ✅ leading bullets or headings.
 - **Bold label on every bullet** (Cap): "**Seamless integration:** ..." Keep it for reference tables, not every list.
 - **Parallel bullet openers** (Cap): every bullet starting "Ensures... / Provides... / Enables..." Start bullets with the customer outcome and vary the grammar.
 - **Title Case Everywhere** (Cap): use sentence case unless the brand style guide says otherwise.
-- **Unicode decoration** (Ban): arrows, ×, 𝗯𝗼𝗹𝗱 letters in body copy.
+- **Unicode decoration** (Ban): arrows, checks, ×, 𝗯𝗼𝗹𝗱 letters in copy. In a sentence or an email the word takes its place. Elsewhere an icon does, or nothing: `ui-patterns` → `reference/text-and-icons.md` → *An icon is drawn from the icon set, never typed as a character*, which also says what stays typed, maths included.
 - **Label headings** (Cap): "What / Why / How" sections. Write headings that make a claim, or keep a plain label ("Battery") with one claim line right under it.
 - **Eyebrow on every section** (Cap): a small label over each heading ("HOW IT WORKS," "WHY US"). Keep one above the hero H1 naming the category, and on feature sections the feature's name over a benefit headline. Cut the rest.
 

@@ -233,6 +233,7 @@ A placeholder shows a realistic example in the format the field accepts, `name@e
 | A field error that restates its label or ends with a full stop | The predicate: `required`, `at least 8 characters` |
 | `—` or `–` inside a string | Restructure; a range takes a hyphen |
 | `…` or `...` ending a button, link or menu label, except for work in progress or text cut to fit | Cut it: "Export" |
+| `→`, `->`, `›`, `✓`, `•`, an emoji or another character typed as an icon, a menu path joined by `>` included | The word, or the project's icon: "API keys, under Developers" (`ui-patterns` → `reference/text-and-icons.md` → *An icon is drawn from the icon set, never typed as a character*) |
 | A `mailto:` link labelled `Send`, `Submit` or `Request` | Name the draft: "Email us" |
 | A rate or percentage with no count beside it | Name the base: "12% of 340 orders" |
 

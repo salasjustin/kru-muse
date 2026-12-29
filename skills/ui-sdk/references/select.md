@@ -7,6 +7,7 @@ One choice, or several, from a list the user opens. For a list long enough to se
 ```tsx
 import { Field, FieldError, FieldLabel } from "@ui-sdk/react/field"
 import { Select, SelectContent, SelectItem, SelectItemIndicator, SelectTrigger, SelectValue } from "@ui-sdk/react/select"
+import { CheckIcon } from "lucide-react" // or the project's own icon library
 
 const plans = [
   { value: "free", label: "Free" },
@@ -21,7 +22,7 @@ export function PlanField({ plan }: { plan: string | null }) {
       <SelectTrigger><SelectValue /></SelectTrigger>
       <SelectContent>
         {plans.map((item) => <SelectItem key={item.value} value={item.value} disabled={item.disabled}>
-          {item.label} <SelectItemIndicator>✓</SelectItemIndicator>
+          {item.label} <SelectItemIndicator><CheckIcon aria-hidden="true" /></SelectItemIndicator>
         </SelectItem>)}
       </SelectContent>
     </Select>

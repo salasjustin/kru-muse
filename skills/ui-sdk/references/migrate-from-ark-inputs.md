@@ -114,7 +114,7 @@ Ark calls it `FileUpload`.
     <FileUpload.Context>
       {({ acceptedFiles }) => acceptedFiles.map((file) => <FileUpload.Item key={file.name} file={file}>
         <FileUpload.ItemName /> <FileUpload.ItemSizeText />
-        <FileUpload.ItemDeleteTrigger>×</FileUpload.ItemDeleteTrigger>
+        <FileUpload.ItemDeleteTrigger><XIcon aria-hidden="true" /></FileUpload.ItemDeleteTrigger>
       </FileUpload.Item>)}
     </FileUpload.Context>
   </FileUpload.ItemGroup>
@@ -130,7 +130,7 @@ Ark calls it `FileUpload`.
     </FileInputDropzone>
     <FileInputList aria-label="Chosen photos">
       <FileInputItem>
-        {({ file }) => <><span>{file.name}</span> <span>{formatFileSize(file.size)}</span> <FileInputItemRemove>×</FileInputItemRemove></>}
+        {({ file }) => <><span>{file.name}</span> <span>{formatFileSize(file.size)}</span> <FileInputItemRemove><XIcon aria-hidden="true" /></FileInputItemRemove></>}
       </FileInputItem>
     </FileInputList>
   </FileInput>

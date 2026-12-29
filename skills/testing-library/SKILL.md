@@ -34,10 +34,10 @@ screen.getByLabelText(/^email/i)                  // <input>
 
 ## The name is the accessible name, not the text
 ```tsx
-<button aria-label="Close">×</button>
-screen.getByText('Close')                              // throws — aria-label is not text
-screen.getByRole('button', { name: '×' })              // throws — aria-label replaces the content
-screen.getByRole('button', { name: 'Close' })          // ✓
+<button aria-label="Close dialog">Close</button>
+screen.getByText('Close dialog')                       // throws — aria-label is not text
+screen.getByRole('button', { name: 'Close' })          // throws — aria-label replaces the content
+screen.getByRole('button', { name: 'Close dialog' })   // ✓
 <button>Save <span aria-hidden="true">*</span></button>
 screen.getByRole('button', { name: 'Save' })           // ✓ — aria-hidden content is out of the name
 <label>Email</label><input placeholder="Email" />

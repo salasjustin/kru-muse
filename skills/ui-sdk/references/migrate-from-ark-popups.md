@@ -31,7 +31,7 @@ Three changes reach several parts:
       <Select.Content>
         {plans.map((item) => <Select.Item key={item.value} item={item}>
           <Select.ItemText>{item.label}</Select.ItemText>
-          <Select.ItemIndicator>✓</Select.ItemIndicator>
+          <Select.ItemIndicator><CheckIcon aria-hidden="true" /></Select.ItemIndicator>
         </Select.Item>)}
       </Select.Content>
     </Select.Positioner>
@@ -46,7 +46,7 @@ Three changes reach several parts:
     <SelectTrigger><SelectValue /></SelectTrigger>
     <SelectContent>
       {plans.map((item) => <SelectItem key={item.value} value={item.value} disabled={item.disabled}>
-        {item.label} <SelectItemIndicator>✓</SelectItemIndicator>
+        {item.label} <SelectItemIndicator><CheckIcon aria-hidden="true" /></SelectItemIndicator>
       </SelectItem>)}
     </SelectContent>
   </Select>
@@ -91,7 +91,7 @@ Three changes reach several parts:
   <Combobox.Label>Country</Combobox.Label>
   <Combobox.Control>
     <Combobox.Input />
-    <Combobox.Trigger>▾</Combobox.Trigger>
+    <Combobox.Trigger><ChevronDownIcon aria-hidden="true" /></Combobox.Trigger>
   </Combobox.Control>
   <Portal>
     <Combobox.Positioner>
@@ -110,7 +110,7 @@ Three changes reach several parts:
   <FieldLabel>Country</FieldLabel>
   <Combobox itemToLabel={countryName} defaultValue="fr" onValueChange={setCountry}>
     <ComboboxInput />
-    <ComboboxTrigger aria-label="Show countries">▾</ComboboxTrigger>
+    <ComboboxTrigger aria-label="Show countries"><ChevronDownIcon aria-hidden="true" /></ComboboxTrigger>
     <ComboboxContent>
       <ComboboxEmpty>No country found</ComboboxEmpty>
       <ComboboxList>
@@ -150,7 +150,7 @@ Three changes reach several parts:
         <Menu.Item value="docs" asChild><a href="/docs">Docs</a></Menu.Item>
         <Menu.CheckboxItem value="grid" checked={grid} onCheckedChange={setGrid}>
           <Menu.ItemText>Show grid</Menu.ItemText>
-          <Menu.ItemIndicator>✓</Menu.ItemIndicator>
+          <Menu.ItemIndicator><CheckIcon aria-hidden="true" /></Menu.ItemIndicator>
         </Menu.CheckboxItem>
         <Menu.Separator />
         <Menu.Root onSelect={({ value }) => run(value)}>
@@ -172,7 +172,7 @@ Three changes reach several parts:
   <MenuContent>
     <MenuItem value="docs" render={<a href="/docs" />}>Docs</MenuItem>
     <MenuCheckboxItem value="grid" checked={grid} onCheckedChange={setGrid}>
-      Show grid <MenuItemIndicator>✓</MenuItemIndicator>
+      Show grid <MenuItemIndicator><CheckIcon aria-hidden="true" /></MenuItemIndicator>
     </MenuCheckboxItem>
     <MenuSeparator />
     <MenuSub>

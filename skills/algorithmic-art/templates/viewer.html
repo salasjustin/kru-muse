@@ -99,12 +99,6 @@
             gap: 8px;
         }
 
-        .control-section h3::before {
-            content: '•';
-            color: var(--anthropic-orange);
-            font-weight: bold;
-        }
-
         /* Seed Controls */
         .seed-input {
             width: 100%;
@@ -341,10 +335,10 @@
                 <h3>Seed</h3>
                 <input type="number" id="seed-input" class="seed-input" value="12345" onchange="updateSeed()">
                 <div class="seed-controls">
-                    <button class="button secondary" onclick="previousSeed()">← Prev</button>
-                    <button class="button secondary" onclick="nextSeed()">Next →</button>
+                    <button class="button secondary" onclick="previousSeed()">Previous</button>
+                    <button class="button secondary" onclick="nextSeed()">Next</button>
                 </div>
-                <button class="button tertiary regen-button" onclick="randomSeedAndUpdate()">↻ Random</button>
+                <button class="button tertiary regen-button" onclick="randomSeedAndUpdate()">Random</button>
             </div>
 
             <!-- Parameters Section (CUSTOMIZE THIS FOR YOUR ART) -->

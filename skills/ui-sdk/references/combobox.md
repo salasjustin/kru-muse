@@ -7,6 +7,7 @@ A text field that filters a list and keeps one choice from it, or several. The v
 ```tsx
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxItemIndicator, ComboboxList, ComboboxTrigger } from "@ui-sdk/react/combobox"
 import { Field, FieldError, FieldLabel } from "@ui-sdk/react/field"
+import { CheckIcon, ChevronDownIcon } from "lucide-react" // or the project's own icon library
 
 const countries = [
   { value: "fr", label: "France" },
@@ -20,12 +21,12 @@ export function CountryField({ country }: { country: string | null }) {
     <FieldLabel>Country</FieldLabel>
     <Combobox itemToLabel={countryName} defaultValue={country} autoHighlight required>
       <ComboboxInput placeholder="Search countries" />
-      <ComboboxTrigger aria-label="Show countries">▾</ComboboxTrigger>
+      <ComboboxTrigger aria-label="Show countries"><ChevronDownIcon aria-hidden="true" /></ComboboxTrigger>
       <ComboboxContent>
         <ComboboxEmpty>No country found</ComboboxEmpty>
         <ComboboxList>
           {countries.map((item) => <ComboboxItem key={item.value} value={item.value} label={item.label}>
-            {item.label} <ComboboxItemIndicator>✓</ComboboxItemIndicator>
+            {item.label} <ComboboxItemIndicator><CheckIcon aria-hidden="true" /></ComboboxItemIndicator>
           </ComboboxItem>)}
         </ComboboxList>
       </ComboboxContent>

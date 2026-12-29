@@ -10,7 +10,8 @@ user-invocable: false
      with deterministic p5.js generative art (flow fields, particles, parametric). not installed via a plugin, so vendored like
      react-router. re-sync: re-download SKILL.md + LICENSE.txt + templates/ from
      raw.githubusercontent.com/anthropics/skills/main/skills/algorithmic-art/. symlinked at ~/.claude/skills/algorithmic-art.
-     description trimmed locally — keep on re-sync. -->
+     description trimmed locally, and in templates/viewer.html the arrows typed on three buttons (now Previous, Next, Random) and the
+     dot typed before each section heading dropped — keep both on re-sync. -->
 
 Algorithmic philosophies are computational aesthetic movements that are then expressed through code. Output .md files (philosophy), .html files (interactive viewer), and .js files (generative algorithms).
 
