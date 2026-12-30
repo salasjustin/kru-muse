@@ -1,9 +1,18 @@
 <!-- *A tab set that advances itself*, *A price switch shows the total*, *A total under a filter*, *"Open now"* and *Days that share hours* are technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/interactions.md`, `sections.md`, `sections-library.md`, `compose.md` and `subskills/operations/SKILL.md`, MIT © 2026 Leonxlnx. -->
 # Lists and rows
 
+## A row helps people choose the right item
+
+**Trigger:** deciding what belongs in each row of a list or table of records.
+**Pattern:** keep the facts people use to tell the items apart, compare them or decide which needs attention. Give each row a **View** link to that item's own page nested under the list. Put the remaining details and the actions on that one item there. Give the link an accessible name that identifies the item (*A repeated control names its own row to assistive tech, not on screen*, below).
+**Default it corrects:** every available field and action repeated down the list, or a list of names that forces people to open several items to find the right one.
+**Why:** people need to recognise the right record before they act on it.
+**Check:** compare the two rows easiest to confuse. Can the reader choose without opening either? Hide each field in turn. If the choice, comparison and order of attention stay clear, move it to the item page. Spare room and the cost of building a page carry no weight.
+**Applies when:** the list leads to individual records. Keep selection and actions on a group with the list. A table used only to compare figures or a list of fields in a form needs no item pages.
+
 ## A repeated control names its own row to assistive tech, not on screen
 
-**Trigger:** an action that appears on every row — Remove beside each field group, Edit on each card, a per-row menu.
+**Trigger:** a repeated link or button, including View on a list of records.
 **Pattern:** keep the visible word constant; give each instance its own accessible name from the row it acts on.
 **Default it corrects:** either twelve buttons all announcing "Remove", or a visible label padded out per row ("Remove line 3") that makes the column noisy to read.
 **Why:** a screen-reader user hits the button out of context and needs to know which row it drops; a sighted user reads it inside the row and needs no repetition of what the row already says.
@@ -58,7 +67,7 @@ The frame scrolls; the page never does. When the table holds no focusable contro
 
 ## In a clickable row, the name opens the item and the rest of the row does the row's action
 
-**Trigger:** a row with its own action — expand, select, toggle — that also names an entity with a detail screen.
+**Trigger:** a row that controls the list itself, such as a group header that expands to show its members, and names a related entity with its own page. For a list of individual records, use *A row helps people choose the right item* above, even when the list allows selection.
 **Pattern:** the name is a real link to the detail; the rest of the row runs the row action. Two targets, one each.
 **Default it corrects:** the whole row as one link to the detail, so the row can't also expand — or the whole row expanding, so the only way to the detail is a separate "View" press.
 **Why:** a row that does one thing forces the second into an extra control on every row. The name is where the eye already goes for "open this", and a link there keeps middle-click, copy-link and the screen reader's links list.

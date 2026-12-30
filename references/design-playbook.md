@@ -32,8 +32,8 @@ Who is here, what they came for, and what they must see first, second and third 
 Follow the person through the whole task: where they arrive from, each screen, what happens after the last one, how they get back, and what a mistake costs. A job they'd say in one breath gets one way through, from its first press to a screen that shows it is all done, even when it touches many rows; doing it row by row is for changing one row. Before they press, the screen or the confirm says what will happen, to what and until when. Every action that is hard to reverse gets its undo or its confirm here.
 
 - **Note:** the path in one line, `from → screens → what's next`, with the way back, then each job from step 1 with its presses and what it ends on, then each action that changes something and how it is taken back, or its confirm.
-- **Done when** every screen has a way in, a way out and a next step, every job ends on words on the screen, or, after a confirmed destructive act, on the state it leaves (forms → *A confirmed destructive act reports itself by the state it leaves*), and every action that is hard to reverse has an undo or a confirm.
-- **Open:** flow → *Every screen states its place in the hierarchy*, *Every screen has a marked way out*, *Terminal screens hand off the next action*, *Back reflects a real, restorable state*; errors → *An irreversible action is confirmed or undoable, never neither*; `ux-copy` → *Undo beats confirmation*. With several steps in one job: states → *A multi-step flow shows the step count and current position*.
+- **Done when** people can tell similar records apart in the list or table and follow View to the right item page for details and actions, every screen has a way in, a way out and a next step, every job ends on words on the screen, or, after a confirmed destructive act, on the state it leaves (forms → *A confirmed destructive act reports itself by the state it leaves*), and every action that is hard to reverse has an undo or a confirm.
+- **Open:** With a list or table of records, lists → *A row helps people choose the right item*. Then flow → *Every screen states its place in the hierarchy*, *Every screen has a marked way out*, *Terminal screens hand off the next action*, *Back reflects a real, restorable state*; errors → *An irreversible action is confirmed or undoable, never neither*; `ux-copy` → *Undo beats confirmation*. With several steps in one job: states → *A multi-step flow shows the step count and current position*.
 
 ### 3. Cut
 
@@ -137,7 +137,7 @@ Look at each finished frame small and gray, then at full size, as somebody who h
 
 | What you see | Go back to |
 |---|---|
-| A dead end, a job done row by row or with nothing that shows it's done, or an ask before the person knows why | 2 |
+| Records you have to open to tell apart, a missing item page, a dead end, a job done row by row or with nothing that shows it's done, or an ask before the person knows why | 2 |
 | Too much on the screen, a field nobody needs, or a card or heading that only repeats its one button | 3 |
 | Ignores the screens around it, or could be any other product | 4 |
 | A lot to read, a mark you have to work out, a job with no obvious start, or a control that doesn't fit its job | 5 |
