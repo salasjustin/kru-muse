@@ -84,6 +84,12 @@ check allow $ui "Keep it as one named constant in the module, with a comment nam
 check allow $ui "\`Coded\` becomes \`Coding\`. **Keep its existing comment** about the two a catalogue would most plausibly grow back."
 # a preservation list names its own slice; only the comments clause is the standard
 check refuse $ui "No hamburger menu; keep h-16, scrolled/unscrolled color logic, and existing comments intact." "cut that clause"
+# comment standard misfires from the refusal log — each must allow
+check allow kru:sqlite-architect "Does every comment keep its row, rowid, text and references? Are the triggers on comment and issue working?"
+check allow kru:sqlite-architect "Check flags that keep two versions of a behavior alive, and stale comments."
+check allow kru:sqlite-architect "Check flags that keep two versions alive, or unused comments."
+check allow $ui "Facts to keep in the TERMS_POSTED comment: it is the October 2026 posting date."
+check allow $ui "- packages/app/src/worker.spec.ts — comment-only (capital T lowercased)."
 
 # scan 3 report-back — a fallback whose trigger is named resolves the call
 check refuse $ui "Use a spinner or a skeleton for the press, and say which one you chose." "open design call"
@@ -214,21 +220,74 @@ kru hook — learnings channel: a durable, cross-project preference you hit mid-
 # a look-back brief to a stack seat gets the report path
 check supply kru:react-ui-builder "Look-back over the card lane against the build spec; findings only." "kru-review"
 
+# official-sources and coordinates-approx — refused
+check refuse $ui "Build the card per the build spec. Use the official docs via context7." "official-sources"
+check refuse $ui "Build the card per the build spec. Check docs, not training data." "official-sources"
+check refuse $ui "Build the card per the build spec. Read the API instead of your memory." "official-sources"
+# storage/RAM phrasing and fenced code must not trigger official-sources
+check allow $ui "Build the card per the build spec. Cache sessions in Redis instead of memory."
+check allow $ui "Build the card per the build spec. Store uploads in R2, not memory."
+check allow $ui "Build the card per the build spec. Example note:
+\`\`\`
+# use context7
+\`\`\`"
+check refuse $ui "Build the card per the build spec. The total sits in \`summary.ts ~139\`." "coordinates-approx"
+check refuse $ui "Build the card per the build spec. Check lines ~40 for the guard." "coordinates-approx"
+check refuse kru:fly-platform-engineer "Check Dockerfile:12 for the base image." "coordinates-approx"
+check refuse kru:zig-developer "Check main.zig:42 for the allocator." "coordinates-approx"
+# version, bundle-size, measurement and fenced quotes must not trigger coordinates-approx
+check allow $ui "Build the card per the build spec. Keep bundle.js ~120KB, Next.js ~16, and divider line ~12px."
+check allow $ui "Build the card per the build spec. Observed:
+\`\`\`
+summary.ts ~139
+\`\`\`"
+# when coords already fires, coordinates-approx must not double-report
+coord_both_out=$(jq -nc --arg s "$ui" --arg p "Build the card per the build spec. Check \`src/card.ts:12\` and \`summary.ts ~139\`. inbox.md" \
+  '{session_id:"test", cwd:"/x", tool_input:{subagent_type:$s, prompt:$p, description:"t"}}' |
+  env -u KRU_HOME -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_NO_GATE -u CLAUDE_PLUGIN_OPTION_KRU_NO_GATE -u CLAUDE_PLUGIN_ROOT HOME="$sandbox/home" bash "$hook" "$root" 2>&1)
+coord_both_rc=$?
+if [ "$coord_both_rc" -eq 2 ] && printf '%s' "$coord_both_out" | grep -qF "coordinates instead of named anchors" && ! printf '%s' "$coord_both_out" | grep -qF "coordinates-approx"; then
+  pass=$((pass + 1))
+else
+  fail=$((fail + 1)); printf 'FAIL (coords no double-report, exit %s): %s\n' "$coord_both_rc" "$coord_both_out"
+fi
+
 # new scans start in shadow: they log and let the dispatch through
-shadow_check() { # seat prompt scan
-  local b; b=$(shadow_lines "$3")
-  check allow "$1" "$2"
-  [ "$(shadow_lines "$3")" -eq $((b + 1)) ] && pass=$((pass + 1)) || { fail=$((fail + 1)); printf 'FAIL (shadow %s): %s\n' "$3" "$2"; }
+shadow_check() { # seat prompt scan [want=1] [desc="t"]
+  local want=${4:-1} desc=${5:-t} b a input out code
+  b=$(shadow_lines "$3")
+  input=$(jq -nc --arg s "$1" --arg p "$2 inbox.md" --arg d "$desc" \
+    '{session_id:"test", cwd:"/x", tool_input:{subagent_type:$s, prompt:$p, description:$d}}')
+  out=$(cd "$sandbox/cwd" && printf '%s' "$input" | env -u KRU_HOME -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_NO_GATE -u CLAUDE_PLUGIN_OPTION_KRU_NO_GATE -u CLAUDE_PLUGIN_ROOT HOME="$sandbox/home" bash "$hook" "$root" 2>&1)
+  code=$?
+  a=$(shadow_lines "$3")
+  if [ "$code" -eq 0 ] && [ -z "$out" ] && [ "$a" -eq $((b + want)) ]; then pass=$((pass + 1)); else
+    fail=$((fail + 1)); printf 'FAIL (shadow %s want %s, exit %s): %s\n  %s\n' "$3" "$want" "$code" "$2" "$out"; fi
 }
-shadow_check $ui "Build the card per the build spec. Use the official docs via context7, not training data." "official-sources"
-shadow_check $ui "Build the card per the build spec. The total sits in \`summary.ts ~139\`." "coordinates-approx"
 shadow_check $ui "Build the card per the build spec. Spinner or skeleton is your call." "open-call"
+shadow_check $ui "Build the card per the build spec. Record your call and its reason in the commit message." "open-call" 0
 shadow_check $ui "Build the card per the build spec. The fix is to clamp the index." "settled-fix"
+shadow_check $ui "Look-back, read-only: the fix is to clamp the index. report: /tmp/kru-review/p/r.md" "settled-fix" 0
+shadow_check $ui "Build the card per the build spec. Say whether the fix is add, rewrite or delete." "settled-fix" 0
+shadow_check $ui "Build the card per the build spec. Return exact replacement text where the fix is wording." "settled-fix" 0
+shadow_check $ui "Build the card per the build spec. Say plainly if the claim or the fix is wrong." "settled-fix" 0
 shadow_check kru:node-developer "Write the Zig helper; no seat owns zig here so take it." "no-seat"
+shadow_check kru:node-developer "Look-back, read-only: docs/embed.md (no seat owns docs; it rides with you). report: /tmp/kru-review/p/r.md" "no-seat" 0
 shadow_check $ui "Build the card with a tone prop." "no-design-pointer"
+shadow_check $ui "Adjust the card padding." "no-design-pointer" 0 "Fix: card spacing"
+shadow_check $ui "Update the donor message copy on the receipt panel." "no-design-pointer" 0 "Donor where-it-goes copy"
+shadow_check $ui "Apply the bug fix for the collapsed menu trigger." "no-design-pointer" 0 "t"
+
+# grouping: parallel fence phrasing and toolchain-engineer config files
+printf 'node       kru:node-developer       ← `packages/ops`\ntools      kru:toolchain-engineer   ← `packages/tooling`\n' >> "$sandbox/sheet/.claude/CLAUDE.md"
+sheet_check kru:react-ui-builder "Build the card in \`packages/ui/card.tsx\`. One seat is still editing apps/console/src/api/client.ts." 0
+sheet_check kru:react-ui-builder "Build the card in \`packages/ui/card.tsx\`. One seat is editing apps/console/src/api/client.ts." 0
+sheet_check kru:toolchain-engineer "Update \`packages/ops/tsconfig.json\` and \`packages/ops/biome.jsonc\`." 0
+sheet_check kru:react-ui-builder "Build the card in \`packages/ui/card.tsx\` and update \`packages/ops/tsconfig.json\`." 1
+sheet_check kru:toolchain-engineer "Update \`packages/ops/src/cli.ts\`." 1
 
 # scans that read the repo's always-loaded files
-printf -- '- UI strings say what a fundraiser says, never what the database calls it.\n' >> "$sandbox/sheet/.claude/CLAUDE.md"
+printf -- '- UI strings say what a fundraiser says, never what the database calls it.\n<!-- kru v0.290.0 -->\n- Contrast meets WCAG 1.4.3.\nserver     kru:express-builder      ← the Node server, route modules, server domain logic\n' >> "$sandbox/sheet/.claude/CLAUDE.md"
 sheet_shadow() { # seat prompt scan want
   local b a input out code
   b=$(shadow_lines "$3")
@@ -242,8 +301,12 @@ sheet_shadow() { # seat prompt scan want
 }
 sheet_shadow kru:react-router-builder "Fix the loader in \`apps/console/src/routes/home.tsx\`; it runs on react-router 8.3.0." version-pin 1
 sheet_shadow kru:react-router-builder "Fix the loader in \`apps/console/src/routes/home.tsx\` — it runs on 8.3.0." version-pin 0
+sheet_shadow kru:react-router-builder "Align with kru v0.290.0 testing rules and check WCAG 1.4.3 contrast." version-pin 0
 sheet_shadow kru:react-router-builder "In strings never use what the database calls it, say instead what each fundraiser says." paraphrase 1
 sheet_shadow kru:react-router-builder "Fix the loader so the donation total reads the settled amount from the order row." paraphrase 0
+sheet_shadow kru:express-builder "Read .claude/CLAUDE.md (your line: the Node server, route modules, server domain logic)." paraphrase 0
+sheet_shadow kru:express-builder ".claude/CLAUDE.md (sheet line: the Node server, route modules, server domain logic)." paraphrase 0
+sheet_shadow kru:express-builder "Read .claude/CLAUDE.md (sheet line: setup; the Node server, route modules, server domain logic)." paraphrase 0
 
 # .agents/rules/kru.md is read for both sheet-lane grouping and always-loaded canon scans
 mkdir -p "$sandbox/agents-sheet/.agents/rules" "$sandbox/agents-sheet/.claude"
@@ -277,6 +340,19 @@ do
   vcode=$?
   if [ "$vcode" -eq 2 ] && printf '%s' "$vout" | grep -qF 'restates a file verbatim:'; then pass=$((pass + 1)); else
     fail=$((fail + 1)); printf 'FAIL (agents-sheet verbatim, exit %s): %s\n  %s\n' "$vcode" "$vprompt" "$vout"; fi
+done
+# verbatim path barriers: brace-expanded paths and pkg@version / pnpm store tokens must allow
+printf -- '- Parts: tooltip, tabs, slider, password-field, date-field, select.\n- Packages: hono@4.13.28; @modelcontextprotocol+server@2.2.0; @scope/pkg@1.2.3; zod@4.6.7.\n' >> "$sandbox/agents-sheet/.agents/rules/kru.md"
+for vallow in \
+  "Production code as read-only coverage subjects: components/{tooltip,tabs,slider,password-field,date-field,select}.tsx." \
+  "Compare under node_modules/.pnpm: hono@4.13.13 and hono@4.13.28; @modelcontextprotocol+server@2.2.0 and @scope/pkg@1.2.3; zod@4.6.5 and zod@4.6.7."
+do
+  vinput=$(jq -nc --arg p "$vallow inbox.md" --arg c "$sandbox/agents-sheet" \
+    '{session_id:"test", cwd:$c, tool_input:{subagent_type:"kru:test-writer", prompt:$p, description:"t"}}')
+  vout=$(cd "$sandbox/cwd" && printf '%s' "$vinput" | env -u KRU_HOME -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_NO_GATE -u CLAUDE_PLUGIN_OPTION_KRU_NO_GATE -u CLAUDE_PLUGIN_ROOT HOME="$sandbox/home" bash "$hook" "$root" 2>&1)
+  vcode=$?
+  if [ "$vcode" -eq 0 ] && [ -z "$vout" ]; then pass=$((pass + 1)); else
+    fail=$((fail + 1)); printf 'FAIL (agents-sheet verbatim allow, exit %s): %s\n  %s\n' "$vcode" "$vallow" "$vout"; fi
 done
 
 # the gate stays out of unknown seats

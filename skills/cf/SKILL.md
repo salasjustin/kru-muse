@@ -11,7 +11,7 @@ user-invocable: false
      left out (a seat can't get the user's approval for the public issue it drafts), and the lines that tell the user
      to edit their own `AGENTS.md`; the Vite+ docs row added; the intro paragraph and
      `## Choose the CLI for this project` rewritten (a Wrangler project moves with `cf migrate` only when the
-     user asks, where upstream advises migrating); `### Command and config map` and `## A command cf does not cover` added; the Node.js requirement line and the description rewritten.
+     user asks, where upstream advises migrating); `### Command and config map`, `### Wrangler-to-cf migration traps` and `## A command cf does not cover` added; the Node.js requirement line and the description rewritten.
      the rest is verbatim upstream.
      renamed from `skills/wrangler` on 2026-12-10.
      re-sync: re-download skills/cf-cli/ (SKILL.md + references/) from the cloudflare/skills repo. -->
@@ -113,6 +113,14 @@ Product documentation often shows only Wrangler commands and `wrangler.jsonc` co
 | `env.<NAME>` | a `case` in `switch (ctx.mode)` (no environment merging) |
 
 Build settings live in `vite.config.ts` for a Vite project (`resolve.alias`, `build.minify`, `publicDir`), not in `cloudflare.config.ts`. `site` is not supported: move it to Workers Static Assets. For every field, read the [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/index.md) and the [programmatic configuration](https://developers.cloudflare.com/cf/projects/cloudflare-config/index.md) page; where a mapping is unclear, run `cf --help` or ask `cf cli search` rather than guess.
+
+### Wrangler-to-cf migration traps
+
+- **`keep_vars` has no `cf` equivalent:** `cf deploy` preserves secrets but drops dashboard-only `plain_text` and `json` vars. Declare non-secret vars in `cloudflare.config.ts` or move them to secrets.
+- **No `--var K:V` on `cf deploy`:** compute per-deploy values (such as a release SHA) through `bindings.text()` in `cloudflare.config.ts` at build time.
+- **Source maps and `cf build`:** `cf build` leaves `.map` files out of the partial manifest; `cf deploy` scans them in from Build Output.
+- **`@cloudflare/vite-plugin` 2.x overrides `build.outDir`:** in a `cloudflare.config.ts` project, each Vite environment writes to `.cloudflare/output/v1/workers/<w>/{assets,bundle}`. Read the Vite environment's `build.outDir` rather than hardcoding `build/client` or `build/server`.
+- **Disabling `observability.traces` does not keep path credentials out of Workers Logs:** `logs.invocationLogs` defaults to `true` and records `request.url` and `path` on every fetch, redacted only by the Tail ID heuristic (which a 32-byte base64url token can miss). Keep credentials out of request paths.
 
 ## A command `cf` does not cover
 

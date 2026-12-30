@@ -4,11 +4,12 @@ Select, Combobox, Menu, Dialog, Drawer and Date Picker, compared on `@ark-ui/rea
 
 Each part below starts with what changes **without a type error**, because the compiler won't point you to it. The renamed props come after.
 
-Three changes reach several parts:
+Four changes reach several parts:
 
 - **A press on the page only closes the popup.** With a Select or Menu open, Ark closes it and passes the press to the button under the pointer. UI SDK closes it and drops the press. Add `modal={false}` where the press has to go through.
 - **An empty optional field is submitted.** Ark's Select sends nothing; UI SDK sends `plan=`. Check that the server treats an empty string as no choice.
 - **Closed content is gone from the page.** Ark keeps it there, hidden, unless `lazyMount` and `unmountOnExit` are set. Text typed in a closed dialog or drawer is lost, and tests that find closed options stop finding them. Add `keepMounted` to the content where the old behavior matters, and a `key={record.id}` where one dialog serves several records.
+- **Window blur closes Select and Combobox popups** (and a `multiple` Combobox also clears typed search text). Ark keeps both open and leaves the typed text. Cancel `details.reason === "window-blur"` in `onOpenChange` (`details.cancel()`) to match Ark.
 
 ## Select
 

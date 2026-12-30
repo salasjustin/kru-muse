@@ -78,7 +78,7 @@ Pick the unknown-key behavior deliberately — the default is silent removal:
 | `z.strictObject({...})` | rejected: `code: "unrecognized_keys"`, `issue.keys: ["b"]` |
 | `z.looseObject({...})` | kept — `{ a: "x", b: 1 }` |
 
-`strictObject` for a request body you control end-to-end (a client sending an unknown field is a version skew you want to hear about); plain `z.object` for third-party payloads that will grow fields without telling you. `z.json()` validates arbitrary JSON-shaped data when you genuinely don't know the shape yet — better than `z.any()`, which asserts nothing.
+`strictObject` for a request body you control end-to-end (a client sending an unknown field is a version skew you want to hear about); plain `z.object` for third-party payloads that will grow fields without telling you. `z.json()` validates arbitrary JSON-shaped data when you genuinely don't know the shape yet — better than `z.any()`, which asserts nothing. In Zod 4, a `z.unknown()` or `z.any()` key inside `z.object()`, `z.strictObject()`, or `z.looseObject()` is required at runtime: an omitted key fails with `expected nonoptional`. Append `.optional()` for any key the sender may omit.
 
 ## Search params
 `URLSearchParams` has the same all-strings problem as env, plus repeated keys collapsing under `Object.fromEntries` (last one wins). Coerce explicitly and give every param whose absence has a default meaning a `.prefault()` so downstream code never branches on `undefined` — a filter whose absence means "no filter" stays `.optional()`:
