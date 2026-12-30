@@ -5,7 +5,7 @@ Values craft. Which level a surface takes is `design-system`'s elevation rule; t
 ## Light comes from above
 
 **Default it corrects:** a symmetric glow around every raised element, which reads as floating nowhere in particular.
-**Rule:** the viewer looks slightly down at the screen, and light falls from the top. A **raised** element shows a slightly lighter top edge (a top border or an inset shadow with a small downward offset, colour hand-picked — a white overlay drains saturation) and casts a small, sharp, dark shadow offset downward. An **inset** element (a well, an input, a checkbox) shows a lighter bottom lip (a bottom border or an upward-offset inset shadow) and a small dark inset shadow at its top. Borrow the cue, stop well short of realism.
+**Rule:** the viewer looks slightly down at the screen, and light falls from the top. A **raised** element shows a slightly lighter top edge (an inset shadow with a small downward offset, or a top border only on square corners, colour hand-picked — a white overlay drains saturation) and casts a small, sharp, dark shadow offset downward. An **inset** element (a well, an input, a checkbox) shows a lighter bottom lip (an upward-offset inset shadow, or a bottom border only on square corners) and a small dark inset shadow at its top. Borrow the cue, stop well short of realism.
 
 ## A shadow's size is its height
 

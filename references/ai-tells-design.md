@@ -1,6 +1,6 @@
 # The generic AI look in product screens
 
-The look a model reaches for when it tries to "look designed". One tell proves little; a canvas that carries several, or that could be any product's, reads as templated. A tell is judged against the product it is drawn for: the repo's design system wins where it settles the point in writing, and a brief that asks for the pattern outranks the list.
+The look a model reaches for when it tries to "look designed". One tell proves little; a canvas that carries several, or that could be any product's, reads as templated. A tell is judged against the product it is drawn for: the repo's design system wins where it settles the point in writing, and a brief that asks for the pattern outranks the list, save where an entry's owning rule says no design system overrides it.
 
 `${CLAUDE_PLUGIN_ROOT}` below is the plugin's install dir: the directory above `references/`, when you `Read` this file rather than have it injected.
 
@@ -25,6 +25,7 @@ Each line: the tell, what to draw instead, the source.
 - **Pure black (`#000`)**: off-black. `v2 §9.A`.
 - **A card on everything**: a card only where elevation signals hierarchy; otherwise space. Stricter than `v2 §4.4`, which also allows a divider.
 - **Mixed corner radii with no rule**: one radius scale on every frame of one direction. `v2 §4.4` (shape consistency lock).
+- **A one-sided or edge-colored border on a rounded container** (a colored top, left, right or bottom border strip, one side of a border recolored or thicker, or a colored bar hugging a rounded edge): an even, uniform border all the way round, or no border, with state carried in text (`${CLAUDE_PLUGIN_ROOT}/skills/ui-polish/SKILL.md` → *Shadows for elevation, borders for structure*; `${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/lists-and-rows.md` → *A box is a plain panel*). No design system overrides this on a rounded container. Kru's own rule.
 - **A cream or beige ground by reflex** for anything "warm, bookish or for children": choose the ground from the use scene, not the subject. `imp detector cream-palette`, `imp new-work`.
 - **Glass and backdrop blur as decoration**: blur only where real content passes beneath it, such as a sticky bar over a scroller. `imp craft-floor`.
 - **A mask faking an organic outline** (a many-point `polygon()` or curved `path()` clip standing in for a torn edge, blob or silhouette): an alpha matte or a cut-out image; `clip-path` is for real geometry. `imp craft-floor`, `imp detector organic-clip-path`.
@@ -97,4 +98,4 @@ Each line: the tell, what to draw instead, the source.
 
 ## Count before handoff
 
-Counted on every frame; a count the owning rule or the design system exempts in writing passes: 1 accent hue, grounds and drawings included (a second only as `${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/color.md` allows); every radius from one stated scale or derived from it (`ui-polish` → *Outer radius equals inner radius plus padding*); 0 characters or emoji typed as icons; 0 gradients without a brand reason or a legibility scrim (`${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/media.md`); 0 duplicate labels for one action; 0 controls that do nothing; a loading, empty and error state drawn for every data view. A failed count is a finding, fixed or reported as `${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 4 says. `uizze` (step 4).
+Counted on every frame; a count the owning rule or the design system exempts in writing passes: 1 accent hue, grounds and drawings included (a second only as `${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/color.md` allows); every radius from one stated scale or derived from it (`ui-polish` → *Outer radius equals inner radius plus padding*); 0 one-sided or edge-colored borders on rounded containers (no system exempts this: `${CLAUDE_PLUGIN_ROOT}/skills/ui-polish/SKILL.md` → *Shadows for elevation, borders for structure*); 0 characters or emoji typed as icons; 0 gradients without a brand reason or a legibility scrim (`${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/media.md`); 0 duplicate labels for one action; 0 controls that do nothing; a loading, empty and error state drawn for every data view. A failed count is a finding, fixed or reported as `${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 4 says. `uizze` (step 4).

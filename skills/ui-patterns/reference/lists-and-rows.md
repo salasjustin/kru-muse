@@ -249,7 +249,7 @@ A case of `../SKILL.md` → *Different things look different*.
 ## A box is a plain panel
 
 **Trigger:** a panel, card, callout or note, and any reading text — terms, policy, a long explanation.
-**Pattern:** a panel is a surface with an even edge: no left border, accent bar or coloured edge. Reading text sits on the page.
-**Default it corrects:** a `border-left` in an accent colour on every callout, or the terms boxed in a card because they run long.
-**Why:** one coloured edge ranks nothing; it is decoration that reads as a template. A card around reading text turns a document into a widget.
-**Applies when:** always. A state a panel carries goes in its text (`text-and-icons.md`, status entry). A design system that settles panels in writing wins.
+**Pattern:** a panel is a surface with an even edge: no top, left, right or bottom border strip, accent bar or coloured edge on any side. Reading text sits on the page.
+**Default it corrects:** a coloured `border-top`, `border-left`, `border-right` or `border-bottom` (or a logical `border-block-*`/`border-inline-*`, one side of a border recoloured or thicker, or a coloured bar hugging an edge) on a card, KPI panel, callout or note — or the terms boxed in a card because they run long.
+**Why:** one coloured edge ranks nothing; on a rounded container its ends also break inside the corner curve, and as a visual move it is decoration that reads as a template. A card around reading text turns a document into a widget.
+**Applies when:** always. A state a panel carries goes in its text (`text-and-icons.md` → *A status is bare text in its own ink, never a chip*). On a rounded container (`border-radius > 0`), no design system, neighbouring screen or mockup overrides this (`ui-polish` → *Shadows for elevation, borders for structure*): drop the coloured or one-sided edge, or keep one uniform four-sided border, and name the divergence in your return. A design system that settles a coloured edge in writing wins only on square-cornered (`border-radius: 0`) panels.

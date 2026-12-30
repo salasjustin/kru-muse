@@ -120,8 +120,8 @@ Set type first, then color, then depth. Values come from the product's own syste
 Now the fine brush: icons, corners, edges, punctuation, optical alignment. Nothing here changes a group, an order or a size set earlier; if it has to, go back to that step.
 
 - **Note:** only what the product's system hadn't already settled.
-- **Done when** at full size nothing looks a pixel off, every icon comes from the set, no typed character stands in for an icon or a word, and every corner fits the one around it.
-- **Open:** `ui-polish`, its entries on what the frame draws; `typography` → *Natural case, typographic punctuation*, *Tabular numbers on changing values*; tells → *Labels and marks*; words → *An icon is drawn from the icon set, never typed as a character*, on every frame, its sentences included. With an error in a form: forms → *An error message on a form takes no icon*. With another company's name: words → *A third-party brand appears as its owner's published mark*.
+- **Done when** at full size nothing looks a pixel off, every icon comes from the set, no typed character stands in for an icon or a word, no rounded container carries a one-sided or edge-colored border, and every corner fits the one around it.
+- **Open:** `ui-polish`, its entries on what the frame draws (always *Shadows for elevation, borders for structure* on rounded containers); lists → *A box is a plain panel*; `typography` → *Natural case, typographic punctuation*, *Tabular numbers on changing values*; tells → *Labels and marks*; words → *An icon is drawn from the icon set, never typed as a character*, on every frame, its sentences included. With an error in a form: forms → *An error message on a form takes no icon*. With another company's name: words → *A third-party brand appears as its owner's published mark*.
 
 ### 12. Respond
 
@@ -146,7 +146,7 @@ Look at each finished frame small and gray, then at full size, as somebody who h
 | Holes, ragged edges, a cramped phone | 8 |
 | Breaks on a long name or an empty list, or a message with nowhere to go | 9 |
 | Two things that could be confused | 10 |
-| An icon, corner or edge that looks slightly off, or a typed character standing in for an icon or a word | 11 |
+| An icon, corner or edge that looks slightly off, a one-sided or edge-colored border on a rounded container, or a typed character standing in for an icon or a word | 11 |
 | A press with no answer, or movement nobody can explain | 12 |
 
 **Done when** every frame has been through the table and nothing sends you back.
