@@ -123,7 +123,7 @@ Where am I, where can I go, can I get back? These entries catch the step a user 
 
 ## A gated setup shows its locked steps and unlocks them from state
 
-**Principle:** where later steps depend on earlier ones, render the whole sequence from the first screen — the unavailable steps locked and labelled with what they need — and unlock each from its prerequisite existing.
+**Principle:** where later steps depend on earlier ones, render the whole sequence from the first screen — the unavailable steps locked, each showing what it needs — and unlock each from its prerequisite existing.
 **Mechanism:** one step at a time withholds the model of the process: the user can't see how much is left, or why the thing they came to configure isn't on screen. A step counter reading no real state also re-offers work whose side effects already happened — in setup, resources already created outside the app.
 **Code signal:**
   - `useState(0)` / `?step=` / `activeStep` as the only input deciding which panel renders — nothing queries whether the previous step's resource exists

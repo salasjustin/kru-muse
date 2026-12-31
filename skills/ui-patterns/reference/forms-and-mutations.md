@@ -157,11 +157,11 @@ Swapping the text changes the button's width, which pulls a neighbour such as Ca
 
 ## A value the user can change is the control that changes it
 
-**Trigger:** a displayed value with an edit affordance — a date, a range, a plan, an assignee — outside a full form.
-**Pattern:** render the value as the control itself: the date opens the picker, the assignee opens the menu. The field and any controls it carries stay on one line, and its empty state is the same control reading as a prompt ("Pick a date").
-**Default it corrects:** the value as static text with a *Change date* button beside it, or wrapping the button onto its own line, with the empty state drawn as a different element.
+**Trigger:** a displayed value the person can change: one on its own, such as a date, a plan or an assignee, or a group, such as a profile, an address or details read from a document they uploaded.
+**Pattern:** render the value as the control itself, already holding it: the date opens the picker, the assignee opens the menu, the name sits in its text field. A group the person comes to check or change is a form of prefilled controls from the start, with one save. A lone value and any controls it carries stay on one line, and its empty state is the same control reading as a prompt ("Pick a date").
+**Default it corrects:** the value as static text with a *Change date* button beside it, or wrapping the button onto its own line, with the empty state drawn as a different element. In a group, a pencil on every line of text, or one *Edit* that swaps the lines for fields.
 **Why:** a value and a button that edits it are two things to scan for one fact, and the reader has to work out that they're linked; the button's label restates the value's name. A separate empty-state element means the control moves or changes shape the moment a value lands.
-**Applies when:** one value, edited in place. A value whose edit is a multi-field form, or whose change needs a confirm, keeps a separate trigger.
+**Applies when:** what the person comes to the screen for decides it. Where they come to check or change the values, the values are controls. Where they mostly read, a group stays text with one press that opens its form: *Edit* on an item's own page behind a list (`lists-and-rows.md` → *A row helps people choose the right item*), or the link back to its step in a last review of answers they gave on earlier steps. A lone value they change often there, such as a status, is still its control. A value whose change needs a confirm or a check of its own, such as a sign-in email that has to be verified, stays text with a trigger. A value this person can't change is plain text with no trigger.
 
 ## A decoration inside a control is contained by the control, not by its own position
 

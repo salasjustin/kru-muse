@@ -24,10 +24,12 @@ The control the person pressed carries its own `Save`, `Saving…`, `Saved` in p
 | In progress | Verb in `-ing` plus the object | "Saving changes…", "Loading invoices…" |
 | Done | Object plus past-tense verb, no "successfully" | "Changes saved", "Invite sent to sam@example.com" |
 | Failed | What didn't happen, then the next step | "Changes not saved. Check your connection and try again." |
-| Unavailable | Why, and what unlocks it, beside the control | "Add a payment method to publish" |
+| Locked, and the reader can unlock it | What unlocks it, beside the control | "Add a payment method to publish" |
 | Partial | Counts for both outcomes | "9 of 12 files uploaded. Retry 3 failed files" |
 
 Keep the in-progress and done strings parallel, so "Saving changes…" resolves to "Changes saved".
+
+What the reader can't unlock mostly gets no string: `ui-patterns` → `reference/text-and-icons.md` → *What this person can't have is left off their screen*.
 
 ## Plurals and placeholders
 

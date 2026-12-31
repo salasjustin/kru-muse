@@ -197,7 +197,7 @@ A filtered empty state names the query and offers an exit: "No results for 'quar
 
 ## Loading, saving and success
 
-The control the person pressed reports its own outcome in place: `Save`, then `Saving…`, then `Saved`, and a toast only for an outcome on another screen (`ui-patterns` → `reference/forms-and-mutations.md` → *The control that caused the mutation reports its outcome*). The status table in [reference/patterns.md](reference/patterns.md#status-copy) covers what the control doesn't carry: background saves, partial counts, an unavailable action and a failure away from its control.
+The control the person pressed reports its own outcome in place: `Save`, then `Saving…`, then `Saved`, and a toast only for an outcome on another screen (`ui-patterns` → `reference/forms-and-mutations.md` → *The control that caused the mutation reports its outcome*). The status table in [reference/patterns.md](reference/patterns.md#status-copy) covers what the control doesn't carry: background saves, partial counts, a locked action the reader can unlock and a failure away from its control.
 
 ## Text that leaves the screen stands alone
 

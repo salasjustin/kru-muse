@@ -42,7 +42,7 @@ How much is being asked of working memory at this step? These entries catch the 
   - an "Advanced"/"More options" section rendered inline and expanded by default instead of behind a `<details>`, accordion, or collapsed toggle
   - a settings/create form rendering every field from a schema with no `advanced`/`optional`-style flag consulted for default visibility
   - a create/edit dialog with 20+ simultaneously visible fields where most carry a rarely-changed or blank default
-**Fix:** collapse rare/advanced fields behind a disclosure control, default collapsed, and let the common path stay short.
+**Fix:** collapse rare/advanced fields behind a disclosure control, default collapsed, and let the common path stay short. Text that isn't for this person at this step moves to where it is: `ui-patterns` → `reference/text-and-icons.md` → *Explanatory prose enters on request, and the request is a defect report*.
 **Applies when:** inverts for expert-only tools — Cooper's *About Face* argues persistent visibility is correct when the entire audience is power users who pay the scan cost once and then benefit from not clicking to reveal it every time. Krug's version applies to general/mixed-audience flows; state which audience the screen has before flagging this.
 **Detect:** HEURISTIC — "advanced/rare" is a judgment on how often a field is used, which the code doesn't state on its own; report as a question unless the code carries an explicit flag (`advanced`, `optional`) that visibility ignores.
 **Source:** *Don't Make Me Think*, ch. 5 · https://www.nngroup.com/articles/progressive-disclosure/ (2006)

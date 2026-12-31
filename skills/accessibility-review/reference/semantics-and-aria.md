@@ -73,5 +73,5 @@ Native `disabled` supplies the platform's complete disabled behavior. It removes
 
 - Never disable submit to gate validation (a recommendation, never `HIGH`). Validate on submit instead (`ui-patterns` → `reference/forms-and-mutations.md`, pointed to from [forms.md](forms.md)).
 - A natively `disabled` control suppresses pointer events and leaves the tab order, so a tooltip on it never opens for keyboard or touch users. Put the reason in visible text beside the control, or switch to `aria-disabled="true"`, which keeps it focusable and hoverable.
-- `aria-disabled="true"` also covers a custom control that cannot use native `disabled`. Style it explicitly, forced-colors mode included, and explain nearby why the action is unavailable.
+- `aria-disabled="true"` also covers a custom control that cannot use native `disabled`. Style it explicitly, forced-colors mode included. Where the person can enable it, show nearby what does; an unavailable member of a set, such as a taken time, needs only its state (`ui-patterns` → `reference/text-and-icons.md` → *What this person can't have is left off their screen*).
 - Never set both `disabled` and `aria-disabled` on the same element.

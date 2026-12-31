@@ -56,8 +56,8 @@ Does the control announce what it does, before anyone clicks it? These are the h
 **Code signal:**
   - a toggle/tab/filter whose active styling is applied by a parent, with no `aria-pressed`, `aria-selected`, `aria-expanded`, or `data-state` on the control
   - state conveyed by colour alone — an active class that changes only `color` or `background`, with no border, icon, ground, text or ARIA-state change (not weight: a weight change re-measures the label, `ui-patterns` → `reference/lists-and-rows.md` → *A row's active or open state never changes the label's width*)
-  - a disabled control rendered with `disabled` and no adjacent explanation of *why*
-**Fix:** put the state on the control (`data-state` / the appropriate ARIA state) and give it a non-colour cue; for disabled, render the reason next to it.
+  - a disabled control the person can enable, with nothing on the screen showing what enables it
+**Fix:** put the state on the control (`data-state` / the appropriate ARIA state) and give it a non-colour cue; for a disabled control the person can enable, show what enables it next to it, in words only where the screen doesn't already show it. One they can't enable is left out, or keeps its place in a set drawn whole (`ui-patterns` → `reference/text-and-icons.md` → *What this person can't have is left off their screen*).
 **Detect:** STATIC
 **Source:** *10 Usability Heuristics* (visibility of system status; recognition rather than recall) · https://www.nngroup.com/articles/ten-usability-heuristics/ (1994, rev. 2024)
 
