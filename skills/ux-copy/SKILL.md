@@ -36,6 +36,11 @@ user-invocable: false
        `gate.md`, not upstream, so a re-sync keeps them: one form of address (Address the reader directly), the `mailto:`
        label (Verb-first buttons), an unknown cause stays unknown (Errors), and Text that leaves the screen, Summary
        figures name their base, Say what a result is.
+     - adapted from `rileycx/better-microcopy` (main, sha f9b2acd00367720aee73ebc77cc2619f1fd75f0e, 0BSD © 2026 Riley Hennigh)
+       → upstream folder `better-microcopy/` (`SKILL.md` under its skills root), not upstream, so a re-sync keeps them: checking the handler and state
+       changes behind each control (Inventory the existing strings first), the controls-first cover-the-body test (Prose the
+       flow already says), Keep the facts that change the decision (Scope, Access, Commitment, State), action-vs-navigation
+       verb distinctions (Verb-first buttons), and the source-fact comparison before returning (Reporting).
      re-sync: re-download the pinned folder from https://github.com/jakubkrehel/skills, diff against this copy, re-apply the adaptations above. -->
 
 # UX copy
@@ -59,6 +64,7 @@ Before writing or reviewing, find where the copy lives and read the copy around 
 1. Search for the translation call (`t(`, `i18n.`, `<FormattedMessage`, `$t(`) and the locale files it reads, such as `locales/**/*.json`, `messages/*.json`, `*.po` and `*.strings`. Copy may also come from a CMS or the API.
 2. List the noun used for each object and the verb used for each action, as in "project" or "workspace" and "Delete" or "Remove".
 3. Note the case used per element type and any voice or content style guide.
+4. When code is available, read the handler and state changes behind each control; a screenshot alone cannot establish behavior. If a missing fact would change the user's decision, ask one focused question or flag the gap outside the UI; never guess a policy, deadline or guarantee.
 
 New copy uses the terms on that list. A synonym is a finding only where the same thing is named two ways.
 
@@ -93,6 +99,17 @@ A multi-step flow uses one vocabulary throughout: "Get started" to enter, either
 
 *House rule:* no prose where the flow already says it. A line describing what the screen already demonstrates, a caption naming what the picture shows and a tooltip restating its label are cut, not reworded: `ui-patterns` → `reference/text-and-icons.md` → *Explanatory prose enters on request*. An empty state, an error, a confirm or a refusal is held to the same test and keeps only what the rest of its screen doesn't say, so where a heading already says what happened, an error's text starts at what to do next: same file → *A line earns its place against the rest of its screen*.
 
+Write the controls first, then cover the body and read only the title, current values and controls. Restore only the facts someone could still misunderstand; omit a whole text slot when it adds nothing, and leave good copy unchanged.
+
+## Keep the facts that change the decision
+
+Help someone predict what happens next; a shorter version that changes the answer fails. Check only the points relevant to the screen:
+
+- **Scope.** Name the affected object, account or count. In a table, distinguish selected rows, the page, all matches and the workspace, and state the real scope when an action includes more than the selection. For exports, keep the file format, unexpected fields, recipient, delivery method and expiry.
+- **Access.** Separate role, seat cost and sign-in status. State who gains which rights, what stays restricted and when sharing starts. Split rules by trigger when powers change, combine time periods when the rule stays the same, and keep the qualifying noun when shortening would broaden access.
+- **Commitment.** For cancellations, state when access ends, whether renewal stops, what is refunded and what is still due, with dates and amounts. Distinguish removing, moving to trash and permanent loss, and say who can recover what and until when.
+- **State.** Distinguish first use, no matches, loading and failure. In an error, name what survived if known. Match feedback to pending, sent or delivered, keep a real undo window explicit, and never invent a retry, timer or control.
+
 ## Address the reader directly
 
 In instructional copy, write "you", not "the user". In errors, "we" reads as deflection, so prefer "Unable to load content. Check your connection and try again." An established first-person voice can stay in low-stakes copy where it still reads clearly.
@@ -115,7 +132,7 @@ Never assemble a sentence from fragments around a variable (`"You have " + n + "
 
 ## Verb-first buttons
 
-A button label starts with a verb naming the action: "Send", "Save draft", "Delete project". Never "OK!" or "Let's go!".
+A button label starts with a verb naming the action: "Send", "Save draft", "Delete project". Never "OK!" or "Let's go!". Separate requesting from joining, opening a picker from executing a command, and closing from declining.
 
 *House rule, the stated exception:* a button that confirms an errand the person did is named for what they just did ("I've messaged them"), not for the next state.
 
@@ -239,6 +256,6 @@ A placeholder shows a realistic example in the format the field accepts, `name@e
 
 ## Reporting
 
-**Verification.** Check every label against the action it invokes, every error for a stated fix and every term against the inventory. Read locale files as well as components. Report strings supplied by the server or a CMS that you could not see as `Not verified`.
+**Verification.** Check every label against the action it invokes, every error for a stated fix and every term against the inventory. Compare the finished copy against the source facts (every actor, restriction, amount, time and recovery path), restore any missing consequence at the point of choice, and cut duplicate statements of the same fact. Read locale files as well as components. Report strings supplied by the server or a CMS that you could not see as `Not verified`.
 
 A standalone review takes its severity ladder and format from [reference/reporting.md](reference/reporting.md).

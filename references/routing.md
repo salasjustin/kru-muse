@@ -127,6 +127,7 @@ TanStack Table). So adding a skill here is a row plus the skill, and the seat fi
 | `sveltekit-superforms` | `superforms` |
 | `panda.config.*` or a `styled-system/` directory | `panda-css` |
 | `lism-css` (or a `lism-css` stylesheet link) | `lism-css` |
+| `@master/ui` (or a `@master/ui` stylesheet link, or `master-ui.json`) | `master-ui` — native HTML and CSS components for Master CSS; do not introduce it into a repo that already uses another component library · since v0.354.0 |
 | `tailwindcss` | `tailwind` — v4, and `v3-lts` is a different product rather than a version behind, so the brief names the installed major |
 | `components.json` | `shadcn` — the repo has settled its primitive library, and `ark-ui`'s reach-for section is where that rule lives. On the UI SDK base (`style` starts with `ui-sdk-`, which `npx shadcn@latest info` reports as `base: ui-sdk`) the repo also has `@ui-sdk/react`, so it answers yes twice, and the brief names both `shadcn` and `ui-sdk` |
 | `@base-ui/react` | `base-ui` — a shadcn repo that `npx shadcn@latest info` reports as `base: base` answers yes twice, and the brief names both |

@@ -96,7 +96,7 @@ def rel_path(f: Path) -> str:
 
 
 def is_external_or_non_repo(token: str) -> bool:
-    if token.startswith(("~", "http://", "https://", "raw.", "main:")) or token.startswith("@"):
+    if token.startswith(("~", "http://", "https://", "raw.", "main:", "node_modules/", "./node_modules/")) or token.startswith("@"):
         return True
     if "githubusercontent.com" in token or "github.com/" in token:
         return True
@@ -122,14 +122,19 @@ def is_path_like_token(token: str) -> bool:
         return True
     if "${CLAUDE_PLUGIN_ROOT}/" in token:
         return True
+    if is_shell_command_line(token):
+        return bool(path_words_from_token(token))
     if re.search(r"(?:^|/)(?:skills|references|scripts|agents|hooks)/", token):
         return True
     return bool(re.match(r"^skills[^/]", token))
 
 
+SHELL_COMMANDS = {"bash", "sh", "env", "sudo", "node"}
+
+
 def is_shell_command_line(token: str) -> bool:
     first = token.strip().split(None, 1)[0] if token.strip() else ""
-    return first in {"bash", "sh", "env", "sudo"} or (
+    return first in SHELL_COMMANDS or (
         "/" in first
         and first.endswith((".sh", ".mjs", ".ts", ".js"))
     )
@@ -141,12 +146,16 @@ def path_words_from_token(token: str) -> list[str]:
             parts = shlex.split(token)
         except ValueError:
             parts = token.split()
+        from_shell = bool(parts and parts[0] in SHELL_COMMANDS)
+        candidates = parts[1:] if from_shell else parts
         words = []
-        for w in parts[1:]:
+        for w in candidates:
             ew = expand_plugin_root(w)
-            if "/" in ew and (
+            rel_ew = ew.removeprefix("./")
+            if "/" in ew and not is_external_or_non_repo(ew) and (
                 ew.startswith(str(root))
-                or any(ew.startswith(p) for p in PREFIX_STARTS if p != "${CLAUDE_PLUGIN_ROOT}/")
+                or (from_shell and ew.startswith("./"))
+                or any(rel_ew.startswith(p) for p in PREFIX_STARTS if p != "${CLAUDE_PLUGIN_ROOT}/")
                 or "${CLAUDE_PLUGIN_ROOT}/" in w
             ):
                 words.append(w)
@@ -184,7 +193,10 @@ def resolve_repo_path(path_word: str, source: Path) -> Path | None:
                 return c
         return candidates[0]
     if w.startswith("./"):
-        return source.parent / w[2:]
+        rel_candidate = source.parent / w[2:]
+        if rel_candidate.exists():
+            return rel_candidate
+        return root / w[2:]
     if w.startswith(".claude/"):
         return root / w
     return None
