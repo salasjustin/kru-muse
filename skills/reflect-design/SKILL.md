@@ -6,11 +6,13 @@ disable-model-invocation: true
 
 `${CLAUDE_PLUGIN_ROOT}` below is the plugin's install dir: the directory two levels above this file, when you `Read` it rather than invoke it.
 
-**A designer's look-back over its own mockups.** The target is the whole canvas the run drew on, frames from earlier rounds included, or the link or frames the invoking task names. Code that landed is `kru:reflect`'s; built UI is the PM's to send to `skills/ux-review/SKILL.md`, `skills/visual-review/SKILL.md` or `skills/accessibility-review/SKILL.md`.
+Review the whole canvas, earlier rounds included, unless the task names a link or frames. Landed code belongs to `kru:reflect`. The PM routes built UI to `skills/ux-review/SKILL.md`, `skills/visual-review/SKILL.md` or `skills/accessibility-review/SKILL.md`.
 
 ## The steps
 
-The pass walks the twelve steps of `${CLAUDE_PLUGIN_ROOT}/references/design-playbook.md`, which also gives the short names below. Each step's *Done when* is the question, and the entries it opens are read when the walk reaches it, on every run, so a rule added there is checked here without an edit. This table adds what each step is read from here, and the rules it doesn't open.
+On every run, read each step's entries in `${CLAUDE_PLUGIN_ROOT}/references/design-playbook.md` as you reach it. Check its *Done when* and the additions below.
+
+Judge the primary flow with JavaScript on and full motion (`designer` → *Present the primary flow first*). At *Respond*, check that each outcome stays visible. Until the PM approves that flow, skip reduced-motion and no-script checks. Missing variants cause no finding or incomplete pass at this stage. After approval, check each separately.
 
 | Step | Read from | Also checked |
 |---|---|---|
@@ -18,7 +20,7 @@ The pass walks the twelve steps of `${CLAUDE_PLUGIN_ROOT}/references/design-play
 | 2 Path | the frames in order, as one task, and the build spec's flows | list every press that changes something and how it is taken back. One that needs an undo or a confirm (errors → *An irreversible action is confirmed or undoable, never neither*) and has neither is a finding |
 | 3 Cut | each frame against its condition in the build spec | handoff → *Draw it right*; `${CLAUDE_PLUGIN_ROOT}/references/design-spec.md` → the build spec list and *Current state only* |
 | 4 Look | the design notes beside the frame, the product's closest screens and the references named | a note that would fit a competitor, or a named screen nobody opened, is a finding |
-| 5 Show, then say | the frame, and its HTML for the words | **the person's best** (`designer` → *What and why, before anything*): for each interactive choice name the strongest alternative if building, and drawing it, were free. A choice that serves the person worse and is only simpler to build or to draw is a finding, naming the better one and why |
+| 5 Show, then say | frame and HTML | For each interaction, name the best alternative if building and drawing were free. Flag a weaker choice made solely to simplify the build, drawing or fallback. Say why the alternative serves the person better |
 | 6 Group | **Gaps**, **Errors**, **Edges**, **Indents** | facts joined in one run (3 in *The pass*) |
 | 7 Rank | **Type sizes**, **Main item**, the first-read test | |
 | 8 Align and fit | **Gaps** across a row, **Bare space**, both widths | |

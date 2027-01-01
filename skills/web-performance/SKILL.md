@@ -8,7 +8,9 @@ user-invocable: false
 
 The recipe layer over Chrome's Modern Web Guidance performance guides (`guides/performance/<id>` in `GoogleChrome/modern-web-guidance-src`, Apache-2.0), which are the source. Every claim cites its guide id in `[brackets]`; `[taste]` marks a line adapted from taste-skill's page notes. Platform status was read from `api.webstatus.dev` on the dates in `reference/baseline.md`; the three Baseline states and the aging rule are `modern-css`'s.
 
-Start from the symptom, measure before the first edit, and take the fixes in the order written: each one makes the next one measurable.
+**Measure the primary flow first.** Start from the symptom in the running product with JavaScript on and `prefers-reduced-motion: no-preference`. Measure before editing, take the fixes in order and repeat the same task under the same conditions. A static preview or a run with effects disabled cannot establish that the full interaction got faster.
+
+For a new design, defer fallback checks until the PM approves the primary flow. Before shipping, check reduced motion and disabled JavaScript separately. Report each result on its own so a faster alternative can't mask a regression in the primary flow.
 
 ## Slow interaction (INP)
 **Measure in the field.** Lab runs replicate a small subset of real interactions [identify-inp-causes]. `onINP` from `web-vitals/attribution`, beaconed to analytics, splits the worst interaction into input delay, processing duration and presentation delay. Fix the subpart that dominates, not the handler you suspect.

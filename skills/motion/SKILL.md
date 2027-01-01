@@ -43,11 +43,9 @@ user-invocable: false
 
 # Motion
 
-This skill decides whether an element should move and gives the values and recipes for when it should. It covers transitions, springs, enters and exits, icon swaps, shared layout animation, animated height, drag, clip-path and performance.
-
 ## Less motion, exact values
 
-The first question is whether to animate at all, and the answer is often no. Add motion where the request asks for it or a principle here calls for it. Removing an animation is a valid fix.
+Tune and test the primary flow first with JavaScript on and `prefers-reduced-motion: no-preference`. Add motion only where requested or where a principle here calls for it. Remove movement that gets in the way. Keep existing safeguards. For a new design, defer reduced-motion and no-script variants until the PM approves the primary flow.
 
 The values come in two kinds. The press scale for new work, the stagger range and the spring bounce are exact. The duration, scale and distance tables are starting points for desktop web. Adjust them by eye for the element's size and the distance it travels. Full-screen transitions on mobile run longer and travel farther.
 
@@ -200,7 +198,7 @@ Prefer Motion's gesture props over hand-wired pointer events. `whileTap` also fi
 
 ## Gate motion behind the reduced-motion preference
 
-`accessibility-review` owns the requirement. Where a recipe in the reference files shows only the full-motion form, add this gate when you use it. Run movement, blur and entrance or exit scale only under `prefers-reduced-motion: no-preference`. Under reduced motion, replace them with an opacity cross-fade rather than removing the element instantly: reduced motion means gentler, never zero.
+`accessibility-review` owns the requirement. Honor the preference from first paint, even when a recipe shows only full motion. Run movement, blur and entrance or exit scale only under `prefers-reduced-motion: no-preference`. Under reduced motion, replace them with an opacity cross-fade.
 
 A global reduced-motion reset in the project's stylesheet counts as the gate for CSS transitions and animations only when it leaves opacity running. One that zeroes every duration, such as `transition-duration: .01ms !important`, kills the cross-fade, so replace it with a gate on the transform and blur parts alone. No stylesheet reset reaches a Motion component, which needs `MotionConfig` or `useReducedMotion()`.
 
@@ -264,6 +262,6 @@ Speed hides flaws. Replay every animation you built or changed at a tenth of its
 
 ## Reporting
 
-**Verification.** Without a browser, read every animated state from the code with its properties, durations, easings and origin. With one, walk each state, reverse it mid-flight and replay it slowed as [slow-motion.md](reference/slow-motion.md) describes. Report every check you could not run as `Not verified`.
+**Verification.** Without a browser, read each animated state's properties, durations, easings and origin in code. With one, walk each state, reverse it mid-flight and replay it slowed as [slow-motion.md](reference/slow-motion.md) describes. Before shipping, reload with reduced motion and check the first frame and feedback. Reload separately without scripts and check that the task stays usable. Report any check you couldn't run as `Not verified`.
 
 A standalone review takes its severity ladder and format from [reporting.md](reference/reporting.md), which is the Before / After / Why table.
