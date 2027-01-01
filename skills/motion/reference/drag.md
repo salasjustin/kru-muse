@@ -103,16 +103,21 @@ Hand-rolled, move rows with transforms during the drag and change the DOM order 
 
 A drag that ends in a dismissal, such as a toast swiped away or a drawer pulled down, follows real-world physics instead of a threshold alone.
 
-**Dismiss on velocity as well as distance.** Do not require the drag to pass a distance. Compute `Math.abs(distance) / elapsedMs`, and dismiss when it exceeds about `0.11`. A quick flick is enough.
+**Decide at release.** Measure along the exit axis, positive toward the exit. A short outward flick can dismiss. A quick reversal cancels even past the distance threshold. The average over the whole drag hides that reversal. A pause of more than 50ms leaves only distance to decide. A browser cancellation always returns to rest.
+
+For a downward drawer, pass the signed offset and distance threshold in pixels, the last signed speed in px/s and its age in milliseconds. The flick threshold of 110 px/s equals 0.11 px/ms.
 
 ```js
-const timeTaken = new Date().getTime() - dragStartTime.current.getTime();
-const velocity = Math.abs(swipeAmount) / timeTaken;
-
-if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
-  dismiss();
+function release(offset, threshold, speed, age, cancelled) {
+  const velocity = cancelled || age > 50 ? 0 : speed;
+  const reverse = velocity < -110;
+  const dismiss = !cancelled && !reverse &&
+    (offset >= threshold || (offset > 0 && velocity > 110));
+  return { dismiss, velocity };
 }
 ```
+
+[Motion drag props](gestures.md#motion-drag-props) shows how to sample the final movement. Carry the dismissed element beyond the viewport edge so it stays visible until it clears the screen.
 
 **Damp at a boundary.** Where the user drags past the natural edge, such as a drawer pulled up when it is already at the top, move the element less the further they go. Real things slow down before they stop. Allow the over-drag with rising friction and never put an invisible wall there. `dragElastic` does this for a Motion drag.
 

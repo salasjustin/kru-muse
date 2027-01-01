@@ -1,4 +1,4 @@
-<!-- vendored from `emilkowalski/skills` (main, sha 82d613b20ae1ef6e8c1951232d8f8edabf784f95) → `skills/fix-layout-shift/CATALOG.md`,
+<!-- vendored from `emilkowalski/skills` (main, sha 3ee2f065beba5b627beba0217d79d17b9c2a8423) → `skills/fix-layout-shift/CATALOG.md`,
      MIT © 2026 Emil Kowalski (`../LICENSE-emilkowalski`). Verbatim. "The report" and "the video" are a shift recording: the
      Layout Instability API's entries and a screen capture of a throttled, cache-off load; `skills/visual-review/SKILL.md` →
      *Shift* names the cases to drive. One Kru note sits under *Interaction states*. Row *Bold or italic text jumps*: an unloaded declared weight renders in the fallback, not synthesized; the fix stands. -->
@@ -79,7 +79,7 @@ A skeleton that's the wrong size is a layout shift with extra steps.
 
 | You see | Cause | Fix |
 | --- | --- | --- |
-| Text next to a number jitters when it updates (timers, prices, counters, progress) | Proportional digits: "1" is narrower than "0" | `font-variant-numeric: tabular-nums` |
+| Text next to a number jitters when it updates (timers, prices, counters, progress) | Proportional digits: "1" is narrower than "0" | `font-variant-numeric: tabular-nums` on the element with the number, after any `font:` shorthand, which resets it |
 | A count going from 9 to 10, or a time from "9m" to "10m", pushes its neighbors | The string gets longer | `min-width` in `ch` for the realistic maximum, or place it where growth pushes nothing (right-aligned at the end of a row) |
 | A button resizes when its label changes (Save → Saving…, Copy → Copied!, Follow → Following) | Button width comes from the current label | Stack every label in the same grid cell and hide the inactive ones with `visibility: hidden`, so the button is always as wide as its longest label (see below) |
 | A button resizes when a spinner replaces its label | Spinner is narrower than the text | Keep the text in place with `visibility: hidden` and lay the spinner over it |

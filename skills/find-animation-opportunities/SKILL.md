@@ -4,14 +4,9 @@ description: Find motion opportunities read-only — places that should animate 
 user-invocable: false
 ---
 
-<!-- vendored from `emilkowalski/skills` (main, sha 82d613b) → `skills/find-animation-opportunities`.
-     Emil Kowalski (Sonner, Vaul, animations.dev) — the reference source for web-animation craft;
-     no first-party animation source exists, so this authored pack is the legitimate backing.
-     Carried ambiently by the UI component builders (`react-ui-builder`/`svelte-ui-builder`) — build-side motion craft.
-     Kept verbatim; re-sync: re-download from https://raw.githubusercontent.com/emilkowalski/skills/main/skills/find-animation-opportunities/.
-     description trimmed locally — keep on re-sync. Also local, keep on re-sync: the *Initial Response* greeting and the
-     closing docs link are dropped, the choreograph link points at `motion`'s copy, and the Radix origin variable stays
-     beside Base UI's (upstream dropped it; `motion` still covers Radix). -->
+<!-- Adapted from emilkowalski/skills at 3ee2f06, skills/improve-animations/FIND.md and RULES.md (MIT, LICENSE here).
+     Keep this entry point and invocation mode on refresh. Retain local references, Motion version guidance,
+     Radix and Base UI support and the shared release decision. Omit upstream greetings and external routing. -->
 
 # Finding Animation Opportunities
 
@@ -96,7 +91,7 @@ Sweep for these seams — each is a known class of genuine opportunity:
 - A grid or list that pops in all at once on a page users see occasionally → 30–80ms stagger, non-uniform, one entrance per container (see `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`); decorative, must never block interaction
 
 **Gesture seams**
-- Draggable/swipeable elements that snap with no physics → springs (`{ type: "spring", duration: 0.5, bounce: 0.2 }`, bounce 0.1–0.3), velocity-based dismissal (`Math.abs(distance)/elapsedMs > ~0.11`), rubber-banding at boundaries instead of hard stops
+- For a swipe that ends abruptly, try a spring on release and rising resistance at the edge. For dismissal, use the final signed movement in `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/drag.md` under *Gesture physics*.
 
 **The delight budget**
 - Rare, high-emotion moments rendered flat — first-run, empty states, success/completion, celebration. These are the only places bounce, stagger generosity, or a longer beat are welcome.

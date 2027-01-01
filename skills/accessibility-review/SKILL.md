@@ -23,6 +23,7 @@ disable-model-invocation: true
      - `reference/reporting.md` is the Output template, which the `accessibility-reviewer` seat copies verbatim.
      - two upstream additions from sha 2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a are carried ahead of a full re-sync: `outline-hidden`
        in the ring-removal row and the scroll-container row, here and in `reference/focus-and-keyboard.md`.
+     - focused invalid fields follow better-accessibility at 46f3c57. Preserve the project’s error and focus tokens.
      re-sync: re-download the pinned folder from https://github.com/jakubkrehel/skills, diff against this copy, re-apply the adaptations above. -->
 
 # Accessibility review
@@ -85,7 +86,7 @@ Give fields about the user a valid `autocomplete` token. Add a descriptive `name
 
 ## Errors that announce
 
-Mark failing fields `aria-invalid="true"`, point `aria-describedby` at the inline error text and focus the first invalid field, unless the first error is reported at the button. When submit validates, how an error is placed, and what a pending submit does are `ui-patterns` rules, pointed to from [reference/forms.md](reference/forms.md).
+Mark failing fields `aria-invalid="true"`, point `aria-describedby` at the inline error text and focus the first invalid field, unless the first error is reported at the button. On focus, check that both the focus ring and the error remain visible. When submit validates, how an error is placed, and what a pending submit does are `ui-patterns` rules, pointed to from [reference/forms.md](reference/forms.md).
 
 ## Accessible names everywhere
 

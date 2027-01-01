@@ -5,13 +5,13 @@ user-invocable: false
 ---
 
 <!-- vendored from `jakubkrehel/skills` (main, sha 0a657eaee0c43cbc6ec32ccb92abe9a946c972a6) → `skills/better-motion/`, adapted, with
-     three sections of `emilkowalski/skills` (main, sha 82d613b) → `skills/emil-design-eng/`: two upstreams, one value set (Emil Kowalski's,
+     three sections of `emilkowalski/skills` (main, sha 3ee2f06) → `skills/emil-design-eng/`: two upstreams, one value set (Emil Kowalski's,
      as `skills/review-animations/STANDARDS.md` states it).
      Base: `jakubkrehel/skills` → `skills/better-motion/`, MIT © 2026 Jakub Krehel
        (`LICENSE` in this directory, verbatim). SKILL.md and every reference file (`reference/`: `transitions`, `enter-exit`,
        `layout-animation`, `icon-transitions`, `drag`, `performance`, `slow-motion`, `reporting`) come from it, adapted.
        Left upstream: `agents/openai.yaml` (Codex listing metadata).
-     Added: `emilkowalski/skills` (main, sha 82d613b; was 6bf2443) → `skills/emil-design-eng/`, MIT (`LICENSE-emilkowalski`, verbatim).
+     Added: `emilkowalski/skills` (main, sha 3ee2f06) → `skills/emil-design-eng/`, MIT (`LICENSE-emilkowalski`, verbatim).
        From it: the frequency table, the easing decision order and curves, the duration table (*Values*), the clip-path recipes
        (`reference/clip-path.md`), the gesture physics (`reference/drag.md` → *Gesture physics*), the performance notes
        (`reference/performance.md` → *Performance notes*) and the Before / After / Why finding shape. Dropped: the course plug
@@ -24,7 +24,7 @@ user-invocable: false
        Neither author cites measurements, so the tie went to the set `review-animations`, `improve-animations` and
        `find-animation-opportunities` already review against.
      - correction the other way: Motion's `x` / `y` / `scale` are hardware accelerated (motion.dev/docs/performance), and
-       Emil's 82d613b note agrees from `motion` 14.2; `reference/performance.md` carries that bound and the main-thread list,
+       Emil's 3ee2f06 note agrees from `motion` 14.2; `reference/performance.md` carries that bound and the main-thread list,
        and never rewrites `x` / `y` into a `transform` string on 14.2+.
      - sibling routes: `better-accessibility` → `accessibility-review`, `better-ui` → `ui-polish`, `better-layout` → `composition`;
        `better-interface`'s orchestration is dropped from `reference/reporting.md`.
@@ -35,8 +35,9 @@ user-invocable: false
        scroll-reveal guard, one loop in view and the true-pair wipe in `enter-exit.md`, `performance.md` and `clip-path.md`.
      - `Jakubantalik/transitions.dev` (sha c9e1950), techniques only: comments atop `transitions.md`, `enter-exit.md`,
        `drag.md`; the focus-ring and spinner clauses.
-     Also from `emilkowalski/skills` (main, sha 82d613b): `skills/choreograph/` → `reference/choreography.md` +
-       `choreography-recipes.md`, and `skills/gestures/` → `reference/gestures.md`, vendored (their headers list the edits).
+     Each header lists the edits to the files from `emilkowalski/skills`.
+       `skills/choreograph/` at 82d613b → `reference/choreography.md` + `choreography-recipes.md`
+       `skills/gestures/` at 3ee2f06 → `reference/gestures.md`.
      re-sync: re-download the pinned upstream folders (https://github.com/jakubkrehel/skills, https://github.com/emilkowalski/skills),
      diff against this copy, re-apply the adaptations above. -->
 

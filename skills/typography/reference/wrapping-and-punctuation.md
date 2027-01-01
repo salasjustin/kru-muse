@@ -5,7 +5,8 @@ Line length, typographic characters and mixed-direction text.
 
 ## Measure (line length)
 
-Any unit works. One `ch` is the width of the `0` in the current font, which is wider than the average character, so 60–75 characters is about `45ch`–`60ch`. At a `16px` body size the range lands roughly between `420px` and `570px` depending on the font. Tailwind's `max-w-md` (`448px`) and `max-w-lg` (`512px`) fit. `max-w-xl` (`576px`) runs a few characters over, and `max-w-prose` (`65ch`) holds 80 or more. Recheck the cap if the body font size changes.
+<!-- Adapted from jakubkrehel/skills at 46f3c57, better-typography, MIT. -->
+Start long-form prose at `max-width: 55ch`. A `ch` measures the width of the font’s zero, often wider than a letter. Count characters on several full lines in the loaded body font at reading width. Adjust the cap for 60–75 characters per line and check again when the type changes. Let a narrower container set the limit.
 
 Put a `ch` cap on the element that carries the text's `font-size`, not on a wrapper. `ch` resolves against the element's own font, so a `60ch` wrapper around larger or smaller text measures the wrong line.
 

@@ -2,7 +2,7 @@
 
 The eight audit categories, what to look for in each, and the exact target values to cite in findings and plans. Distilled from Emil Kowalski's design engineering philosophy ([emilkowal.ski](https://emilkowal.ski/)). Never approximate a value that appears here — copy it.
 
-<!-- Kru adaptation of `emilkowalski/skills` (sha 82d613b) → `improve-animations/AUDIT.md`; edits: (1) the Motion `x`/`y`/`scale`
+<!-- Kru adaptation of `emilkowalski/skills` (sha 3ee2f06) → `improve-animations/RULES.md`; edits: (1) the Motion `x`/`y`/`scale`
      shorthand finding is scoped to upstream's pre-14.2 versions, and from 14.2 Kru's correction holds (independent transforms are
      hardware accelerated, motion.dev/docs/performance: never plan a `transform`-string rewrite); (2) `will-change` and Motion-library
      rules added from `skills/motion/` in categories 4, 5 and 6; (3) the Radix origin variable stays (upstream dropped it;
@@ -68,7 +68,7 @@ Hunt for: `scale(0)`, pure-fade entrances with no initial transform, `transform-
 
 ## 4. Interruptibility
 
-CSS **transitions** retarget from the current state mid-animation; **keyframes** restart from zero. Anything triggered rapidly or reversible mid-motion (toasts stacking, toggles, drags, expand/collapse) must use transitions or springs.
+Check whether the same element can change target in flight. If it can, use a transition or spring that retargets from its current position.
 
 - Entry without JS: `@starting-style` (legacy fallback: a `data-mounted` attribute set in `useEffect`).
 - Gesture-driven motion should use springs — they carry velocity when interrupted.
@@ -77,12 +77,12 @@ CSS **transitions** retarget from the current state mid-animation; **keyframes**
 
 - **Motion library**: an `AnimatePresence` whose mode fits where its children sit (`sync` different places, `wait` enter after exit, `popLayout` cross-fade in place) with a `key` on a swapping child; `initial={false}` on a state swap but never around an intentional entrance; one `layoutId` per shared pair, with no `initial`/`exit` on it.
 
-Hunt for: `@keyframes` on toasts/toggles/rapidly-triggered UI, gesture handlers that tween with fixed-duration keyframes, drags without velocity-based dismissal (dismiss on `Math.abs(distance)/elapsedMs > ~0.11`, not distance thresholds alone), hard stops at drag boundaries instead of rising friction.
+Name the element that must change direction mid-animation. Check a short flick, a reversal past the threshold, a pause and a cancelled swipe against *Gesture physics* in `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/drag.md`. For a hold, try a second press during reset and slide off the control before completion.
 
 ## 5. Performance
 
 - **Default to `transform` and `opacity` for movement.** `filter` (a short blur on exit or swap), `clip-path` reveals and one measured `height` are allowed, not findings. `width`/`margin`/`padding`/`top`/`left` trigger layout + paint + composite and are the finding.
-- **`transition: all`** animates unintended properties off-GPU — always a finding.
+- Flag `transition: all` and shorthand that omits the property. Both can animate an unintended change.
 - **Motion's `x`/`y`/`scale` shorthands are not a finding from `motion` 14.2** — from that version independent transforms are hardware accelerated on HTML elements, like `transform` (they run through WAAPI where eligible, [motion.dev/docs/performance](https://motion.dev/docs/performance)). On 14.2+ never plan a rewrite into a `transform` string. **Before 14.2** they run on the main thread and drop frames under load. Target: upgrade to `motion` 14.2+; on older versions, the full transform string, `animate={{ transform: "translateX(100px)" }}`. Layout animations (`layout`, `layoutId`) still run on the main thread in every version.
 - **`will-change` on a transform property or `filter` makes the element the containing block of its `position: fixed` descendants.** Add it only after a stutter or a 1–2px shift is seen, naming the property, never `all`.
 - **Don't drive child transforms via a CSS variable on the parent** — it recalcs styles for all children. Set `transform` directly on the element.
@@ -92,6 +92,8 @@ Hunt for: `@keyframes` on toasts/toggles/rapidly-triggered UI, gesture handlers 
 Hunt for: `transition: all`, animated layout properties, Motion shorthand props on busy pages (on versions before 14.2), layout animations on busy pages, `will-change: all` or on an element that never animates, `setProperty('--x', …)` driving child transforms, rAF loops doing what CSS could.
 
 ## 6. Accessibility
+
+Check the computed styles in each state with reduced motion enabled. A more specific selector can restore movement. Test that closed controls stay out of the tab order and ignore clicks even while mounted.
 
 ```css
 @media (prefers-reduced-motion: reduce) {

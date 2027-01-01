@@ -1,4 +1,4 @@
-<!-- vendored from `emilkowalski/skills` (main, sha 82d613b20ae1ef6e8c1951232d8f8edabf784f95) → `skills/gestures/SKILL.md`,
+<!-- vendored from `emilkowalski/skills` (main, sha 3ee2f065beba5b627beba0217d79d17b9c2a8423) → `skills/gestures/SKILL.md`,
      MIT © 2026 Emil Kowalski (`../LICENSE-emilkowalski`). Adapted: the frontmatter and the docs link are dropped; the
      `pick-ui-library` pointer is dropped (not carried) and `animation-performance` → `performance.md`. Snap rows (with their
      tighter `dragElastic: 0.05`) and the velocity and friction recipes stay in `drag.md`. Kru edits, keep on re-sync: the flick
@@ -35,7 +35,7 @@ Is the pointer currently down?
 ### Release phase rules
 
 - **Custom drags finish with a spring, seeded with the gesture's velocity.** The element should leave the finger at the speed it was moving. A fixed-duration ease here makes every fling land identically, which reads as fake.
-- **Dismiss on distance OR velocity.** Passing a distance threshold ([drag.md](drag.md#gesture-physics)) dismisses, but so does a fast flick over a short distance. In Motion, read both from `onDragEnd`'s `info.offset` and `info.velocity`. Distance-only thresholds make flicks feel ignored.
+- **Read the final movement.** Use the [release decision](drag.md#gesture-physics) for distance, reversal, rest and cancellation. A smoothed velocity can still point outward after a reversal.
 - **Bounce belongs only at the end of a drag.** A drag applies force — like throwing a ball at a wall — so a slight bounce on release feels physical. The same element closed by a button press gets **zero** bounce: no force was applied. Keep bounce at 0.1–0.3, and remember bounce scales inversely with element size (smaller elements need more bounce to read the same).
 - **Snap-back is fast.** If the gesture doesn't pass the threshold, return quickly with the spring — a slow snap-back feels like the UI is disagreeing with the user in slow motion.
 
@@ -56,8 +56,19 @@ One source of truth means the overlay is always exactly as faded as the drawer i
 
 ## Motion drag props
 
+Use `release` from [Gesture physics](drag.md#gesture-physics). Sample the pointer itself so a repeated frame cannot overwrite a reversal. The drawer supplies its distance threshold and dismiss action. For a custom drag, start a new grab at the rendered transform even if an earlier animation is still running.
+
 ```jsx
 const y = useMotionValue(0);
+const last = useRef(null);
+
+function sample(event) {
+  const prev = last.current;
+  if (!prev || event.pointerId !== prev.id || event.clientY === prev.y) return;
+  const dt = Math.max(event.timeStamp - prev.t, 8);
+  last.current = { id: prev.id, y: event.clientY, t: event.timeStamp,
+    speed: (event.clientY - prev.y) * 1000 / dt };
+}
 
 <motion.div
   drag="y"
@@ -65,9 +76,19 @@ const y = useMotionValue(0);
   dragConstraints={{ top: 0 }}
   dragElastic={0.2}
   dragMomentum={false}
+  onPointerDown={(e) => {
+    if (e.isPrimary) last.current = { id: e.pointerId, y: e.clientY, t: e.timeStamp, speed: 0 };
+  }}
+  onDrag={(e) => sample(e)}
   onDragEnd={(e, info) => {
-    if (info.offset.y > threshold || info.velocity.y > 110 /* px/s: drag.md's 0.11 px/ms */) dismiss();
-    else animate(y, 0, { type: 'spring', duration: 0.5, bounce: 0.2, velocity: info.velocity.y });
+    sample(e);
+    const prev = last.current;
+    if (!prev || e.pointerId !== prev.id) return;
+    last.current = null;
+    const result = release(info.offset.y, threshold, prev.speed,
+      e.timeStamp - prev.t, e.type === "pointercancel");
+    if (result.dismiss) dismiss();
+    else animate(y, 0, { type: "spring", duration: 0.5, bounce: 0.2, velocity: result.velocity });
   }}
 />
 ```
@@ -95,6 +116,8 @@ Mark interactive children with `data-base-ui-swipe-ignore` so pressing a button 
 ## Hold gestures are asymmetric
 
 Hold-to-delete and similar press-and-hold interactions use **`linear`** during the hold — the animation visualizes time passing, and time passes linearly; any other curve lies about how long is left. On release before completion, snap back fast with `ease-out`. The deliberate phase is slow and honest; the cancel is instant. Symmetric timing here is a bug.
+
+Start a fresh timer and an empty fill on each press. Fire only when the timer completes while the press is still valid. A reversed CSS transition can finish early on a second press. Cancel the timer on early release, cancellation, loss of capture, blur or unmount. During pointer capture, check the pointer coordinates against the button bounds on each move and cancel when the finger slides off. Moving back in requires a new press.
 
 ## Touch checklist
 

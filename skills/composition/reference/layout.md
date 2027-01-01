@@ -182,11 +182,17 @@ Every kept place names what closes it: a picture with the type docked at its edg
 **Rule:** pair the clamp (`typography` → *Truncate with a way back*) with an expand control, a link to a detail view, or a tooltip that also opens on focus. A `title` does not count.
 **Check:** the full value is reachable with the keyboard alone.
 
+<!-- Adapted from jakubkrehel/skills at 46f3c57, better-layout, MIT © 2026 Jakub Krehel. -->
+## Compared amounts keep their edge
+
+**Rule:** in a narrow list, align amounts to the end of a shared column within the reading width. Move a long status to a separate line before it shifts a figure. Keep data tables scrollable on small screens.
+**Check:** expand one status in the middle of the list. Its amount still lines up with the ones above and below it.
+
 ## A modal's actions sit outside its scrolling body
 
 **Default it corrects:** a dialog taller than the viewport whose Save scrolls away with the form, or hides behind the on-screen keyboard.
 **Rule:** the dialog caps at `max-height: 100dvh`, the body scrolls, and the action row sits outside the scroll area in stable chrome (a footer with safe-area padding). A primary action never sits where resize, zoom or scrolling can clip it. A menu, select list or nav panel caps at the space left on its side of the trigger: `modern-css` → `reference/defensive.md` → *A popup caps at the space it has, and scrolls*.
-**Check:** at 200% zoom and phone landscape, the action row stays visible with the body scrolled to either end. In a dialog that shows the whole thing, the action that ends it is the body's last line (*The action that ends a thing comes last on its page*).
+**Check:** leave enough scroll space above a sticky footer for the last control and its error to clear the footer and the on-screen keyboard. At 200% zoom and phone landscape, the action row stays visible with the body scrolled to either end. In a dialog that shows the whole thing, the action that ends it is the body's last line (*The action that ends a thing comes last on its page*).
 
 ## Room for translated text
 

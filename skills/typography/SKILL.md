@@ -4,6 +4,7 @@ description: Setting type in code or a mockup with exact values — line height,
 user-invocable: false
 ---
 
+<!-- The measure in reference/wrapping-and-punctuation.md incorporates better-typography at 46f3c57. -->
 <!-- vendored from `jakubkrehel/skills` (main, sha 0a657eaee0c43cbc6ec32ccb92abe9a946c972a6) → `skills/better-typography/`, adapted.
      Jakub Krehel, MIT © 2026 (`LICENSE` in this directory, verbatim). Upstream name `better-typography`; here `typography`.
      TEAM-ADAPTED, not verbatim:
@@ -81,7 +82,7 @@ Kerning is built into the font and on by default. `font-kerning: none` is never 
 
 ## Cap the measure
 
-Cap long-form text at 60–75 characters per line. Any unit works, as long as a cap exists and the line length lands in range. That prose keeps a cap inside a wider column is `composition` → `reference/text.md`'s relation; this is the number. See [unit choices and the pixel equivalents](reference/wrapping-and-punctuation.md#measure-line-length).
+Cap long-form text at 60–75 characters per line. Any unit works, as long as a cap exists and the line length lands in range. That prose keeps a cap inside a wider column is `composition` → `reference/text.md`'s relation; this is the number. See [how to set and measure the cap](reference/wrapping-and-punctuation.md#measure-line-length).
 
 ## Wrap deliberately
 

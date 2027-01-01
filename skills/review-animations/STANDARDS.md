@@ -2,7 +2,7 @@
 
 The precise values, curves, and rules behind the review. Cite these in findings instead of approximating. Distilled from Emil Kowalski's design engineering philosophy.
 
-<!-- Kru adaptation of `emilkowalski/skills` (sha 82d613b) → `review-animations/STANDARDS.md`; edits: (1) the Motion `x`/`y`/`scale`
+<!-- Kru adaptation of `emilkowalski/skills` (sha 3ee2f06) → `improve-animations/RULES.md`; edits: (1) the Motion `x`/`y`/`scale`
      shorthand note keeps Kru's correction (independent transforms are hardware accelerated, motion.dev/docs/performance: never
      rewrite them into a `transform` string), scoped to upstream's `motion` 14.2; (2) *Motion library
      rules* added from `skills/motion/` (`AnimatePresence` mode, `initial={false}`, `layoutId`, `MotionConfig reducedMotion` and blur,
@@ -87,7 +87,7 @@ Mouse interactions: interpolate with `useSpring` rather than tying value directl
 
 ## Interruptibility
 
-CSS **transitions** can be interrupted and retargeted mid-animation; **keyframes** restart from zero. For anything triggered rapidly (toasts being added, toggles), transitions are smoother.
+Use transitions or springs when the same element must reverse in flight. A new item entering while another enters is a separate animation.
 
 ```css
 /* Interruptible — good for dynamic UI */
@@ -153,7 +153,7 @@ Slow where the user is deciding, fast where the system responds.
 
 ## Gestures & drag
 
-- **Momentum dismissal**: don't require crossing a distance threshold — compute velocity (`Math.abs(distance)/elapsedMs`); dismiss if `> ~0.11`. A flick should be enough.
+- Check a short flick, a reversal past the threshold, a pause and a cancelled swipe against *Gesture physics* in `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/drag.md`. For a hold, try a second press during reset and slide off the control before completion.
 - **Damping at boundaries**: dragging past a natural edge moves less the further you go (real things slow before stopping).
 - **Pointer capture** once dragging starts, so it continues when the pointer leaves bounds.
 - **Multi-touch protection**: ignore extra touch points after the drag begins (`if (isDragging) return`) — prevents jumps.

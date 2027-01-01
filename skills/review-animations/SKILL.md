@@ -4,15 +4,9 @@ description: Reviews animation and motion code against a high craft bar derived 
 disable-model-invocation: true
 ---
 
-<!-- vendored from `emilkowalski/skills` (main, sha 82d613b) → `skills/review-animations`.
-     Emil Kowalski (Sonner, Vaul, animations.dev) — the reference source for web-animation craft;
-     no first-party animation source exists, so this authored pack is the legitimate backing.
-     User-invoked motion audit; the build-side pack rides ambiently with the UI component builders (`react-ui-builder`/`svelte-ui-builder`).
-     **Local deviation:** `STANDARDS.md` and the shorthand lines here are adapted to `skills/motion/` (see the note at the top of `STANDARDS.md`); re-apply after a re-sync.
-     **Local deviation:** upstream's *Initial Response* greeting and its closing aiforui.dev docs link are dropped; `../choreograph/SKILL.md`
-     points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`, where Kru carries that skill; the Radix origin variable
-     stays beside Base UI's in the table (upstream dropped it; `motion` still covers Radix).
-     Otherwise verbatim; re-sync: re-download from https://raw.githubusercontent.com/emilkowalski/skills/main/skills/review-animations/. -->
+<!-- Adapted from emilkowalski/skills at 3ee2f06, skills/improve-animations/REVIEW.md and RULES.md (MIT, LICENSE here).
+     Keep this entry point and invocation mode on refresh. Retain local references, Motion version guidance,
+     Radix and Base UI support and the shared release decision. Omit upstream greetings and external routing. -->
 
 # Reviewing Animations
 
@@ -38,7 +32,7 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 5. **Origin & physical correctness.** Popovers/dropdowns/tooltips scale from their trigger (`transform-origin`), not center. Never animate from `scale(0)` — start from `scale(0.9–0.97)` + opacity (Modals are exempt — they stay centered.)
 
-6. **Interruptibility.** Rapidly-triggered or gesture-driven motion (toasts, toggles, drags) must be interruptible — CSS transitions or springs that retarget from current state, not keyframes that restart from zero.
+6. **Interruptibility.** Name the element that changes target while still moving. A rapid series of independent entrances alone is fine. For reversals, check that a transition or spring continues from the current position.
 
 7. **Compositor-friendly properties.** `transform` and `opacity` are the default for movement. `filter` (a short blur on exit or swap), `clip-path` reveals and one measured `height` are allowed, not findings. Animating `width`/`margin`/`padding`/`top`/`left`, or an unmeasured `height`, is a performance finding. From `motion` 14.2, Motion's `x`/`y`/`scale` are not (independent transforms are hardware accelerated); before 14.2, those shorthands under load are.
 
@@ -52,13 +46,13 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 Flag these on sight, hard:
 
-- `transition: all` (unbounded property animation)
+- `transition: all` or a transition that omits the property and defaults to all
 - `scale(0)` or pure-fade entrances with no initial transform (outside the reduced-motion variant)
 - `ease-in` on any UI interaction; weak built-in easing on a deliberate animation (Sonner-style toast `ease` excepted)
 - Animation on a keyboard shortcut, command-palette toggle, or 100+/day action
 - UI duration > 300ms with no stated reason
 - `transform-origin: center` on a trigger-anchored popover/dropdown/tooltip
-- Keyframes on toasts, toggles, or anything added/triggered rapidly
+- Restarting keyframes when the same moving element is toggled, dragged or dismissed
 - Animating layout properties (`width`/`height`/`margin`/`padding`/`top`/`left`), except a measured-height accordion
 - Motion `x`/`y`/`scale` props (before `motion` 14.2) or layout animations on motion that runs while the page is busy
 - Updating a CSS variable on a parent to drive a child transform (style recalc storm)
@@ -81,6 +75,10 @@ When proposing fixes, prefer earlier moves over later ones:
 8. **Polish** — blur to mask crossfades, stagger for groups, `@starting-style` for entry, spring for "alive" elements.
 9. **Accessibility & cohesion** — add reduced-motion + hover gating; tune to match the component's personality.
 
+## Check the proposed fix
+
+Verify that each snippet defines its variables, that removing an entrance leaves content visible and that a mounted closed control cannot receive a click or focus. With reduced motion enabled, check the winning styles on the actual start and end states.
+
 ## Required Output Format
 
 Two parts, in this order.
@@ -92,7 +90,7 @@ A single markdown table. One row per issue. Never a "Before:/After:" list.
 | Before | After | Why |
 | --- | --- | --- |
 | `transition: all 300ms` | `transition: transform 200ms var(--ease-out)` | Specify exact properties; `all` animates unintended properties off-GPU |
-| `transform: scale(0)` | `transform: scale(0.95); opacity: 0` | Nothing appears from nothing — `scale(0)` looks like it came from nowhere |
+| A closed panel uses `scale(0)` | Make it inert on close and hide it after exit. Start the next entrance at `scale(0.95)` and opacity zero. | Invisible controls must stay out of the tab order. |
 | `ease-in` on dropdown | `ease-out` + custom curve | `ease-in` delays the moment the user watches most; feels sluggish |
 | `transform-origin: center` on popover | `var(--radix-popover-content-transform-origin)` (Radix) or `var(--transform-origin)` (Base UI) | Popovers scale from their trigger, not center (modals are exempt) |
 

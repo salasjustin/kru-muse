@@ -4,15 +4,9 @@ description: Motion roadmap — audit animation code read-only and write priorit
 disable-model-invocation: true
 ---
 
-<!-- vendored from `emilkowalski/skills` (main, sha 82d613b) → `skills/improve-animations`.
-     Emil Kowalski (Sonner, Vaul, animations.dev) — the reference source for web-animation craft;
-     no first-party animation source exists, so this authored pack is the legitimate backing.
-     User-invoked motion audit; the build-side pack rides ambiently with the UI component builders (`react-ui-builder`/`svelte-ui-builder`).
-     **Local deviation:** `disable-model-invocation: true` — non-interactive default; the PM or lead `Read`s this file when the task names a motion roadmap (upstream is interactive).
-     **Local deviation:** `AUDIT.md` is adapted to `skills/motion/` (see the note at its top); re-apply after a re-sync.
-     **Local deviation:** upstream's *Initial Response* greeting and its closing aiforui.dev docs link are dropped.
-     Otherwise verbatim; re-sync: re-download from https://raw.githubusercontent.com/emilkowalski/skills/main/skills/improve-animations/.
-     description trimmed locally — keep on re-sync. -->
+<!-- Adapted from emilkowalski/skills at 3ee2f06, skills/improve-animations/AUDIT.md and RULES.md (MIT, LICENSE here).
+     Keep this entry point and invocation mode on refresh. Retain local references, Motion version guidance,
+     Radix and Base UI support and the shared release decision. Omit upstream greetings and external routing. -->
 
 # Improving Animations
 
