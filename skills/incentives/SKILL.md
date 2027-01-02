@@ -1,6 +1,6 @@
 ---
 name: incentives
-description: "Incentives — everyone acts on their own payoff, so design for what they'll actually do, not the intended path. Load when a choice depends on someone taking the extra step, the honest route or the careful one: an ask in a flow, an abuse case, a public contract, a test's assertion."
+description: "Assess incentives when flows, abuse cases, public contracts or test assertions depend on someone choosing the honest, careful or harder path."
 user-invocable: false
 ---
 

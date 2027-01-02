@@ -1,6 +1,6 @@
 ---
 name: copy-editing
-description: Line-edit existing marketing copy when the task asks to tighten, proofread, or refresh shipped page copy — not a new page from scratch.
+description: "Tighten, proofread or refresh existing marketing page copy. Use copywriting for a new page."
 metadata:
   version: 2.2.5
 ---

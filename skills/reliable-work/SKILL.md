@@ -1,6 +1,6 @@
 ---
 name: reliable-work
-description: "Proving non-trivial work is done. Use when taking on, handing off, or running a build, a delegation, or a long or unattended run. A one-step change you can see finished is out."
+description: "Define evidence for nontrivial builds, delegations and long or unattended runs. Skip for a single change you can verify directly."
 user-invocable: false
 ---
 

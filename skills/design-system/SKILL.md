@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: The shape of a design system before its values exist — seven foundations (color · typography · size · elevation · motion · primitives · shells). `create` writes it at bootstrap with every value `UNSET`; `audit` returns what an existing system is missing. Reach for it on a coverage read.
+description: "Create a design system with seven unset foundations or audit an existing system for gaps before choosing values."
 ---
 
 # design-system — the shape, before the values

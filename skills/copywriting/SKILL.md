@@ -1,6 +1,6 @@
 ---
 name: copywriting
-description: New marketing-page copy — homepage, landing, pricing, feature, or about — when the task asks for a page's argument and strings before design or build.
+description: "Write the argument and copy for a new marketing page before design, including home, pricing, landing, feature and about pages."
 metadata:
   version: 2.4.1
 ---

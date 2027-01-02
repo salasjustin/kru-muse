@@ -1,6 +1,6 @@
 ---
 name: algorithmic-art
-description: Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use when users request art made with code, generative art, algorithmic art, flow fields, or particle systems.
+description: "Create generative art in code with p5.js, seeded randomness and interactive controls for flow fields and particle systems."
 license: Complete terms in LICENSE.txt
 user-invocable: false
 ---

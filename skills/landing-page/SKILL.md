@@ -1,6 +1,6 @@
 ---
 name: landing-page
-description: Landing page structure — the one act a marketing page argues for, which sections it gets, in what order, what each shows and how loud it is, as a SECTION deck mounted verbatim. Use when a landing, home, pricing, feature or about page needs structure and copy, or is about to be designed or built. Post-ship audit is `cro`.
+description: "Structure new landing, home, pricing, feature and about pages around one action. Order sections, evidence and copy in a SECTION deck. Post-launch audits use cro."
 user-invocable: false
 ---
 

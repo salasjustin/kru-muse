@@ -1,6 +1,6 @@
 ---
 name: typescript
-description: TypeScript language + type system — tsconfig, module resolution, path aliases, project references, generics/conditional/mapped types, `.d.ts`, ESM/CJS, JS→TS and 5.x→7 migration, type-error and type-perf diagnostics. Use when a tsconfig, a type error or a gnarly type is in play. Not the linter.
+description: "Diagnose TypeScript errors, type performance, tsconfig, aliases, module resolution, ESM/CJS, declarations, references, generics and JS or version migrations. Excludes lint."
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: mcp
-description: "MCP client side. Use when an agent or app connects to MCP servers: version negotiation across the initialize and per-request eras, stdio vs streamable HTTP, OAuth for remote servers, tools/list and tools/call. Building a server is extension-builder's (TypeScript) or python-developer's."
+description: "Connect MCP clients to servers over stdio or streamable HTTP. Handle negotiation, OAuth, tools/list and tools/call. Server authors use extension-builder or python-developer."
 user-invocable: false
 ---
 

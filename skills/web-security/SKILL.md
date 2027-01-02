@@ -1,6 +1,6 @@
 ---
 name: web-security
-description: Browser-side security recipes — passkey sign-in order (conditional UI, immediate mode, reauth, Signal API), untrusted HTML (Sanitizer, Trusted Types), postMessage origin checks, SRI on third-party assets. Load for a sign-in form or rendered user HTML. Server auth and response-header config are out.
+description: "Secure browser sign-in, passkeys, rendered user HTML, postMessage and third-party assets using Trusted Types and SRI. Excludes server auth and headers."
 user-invocable: false
 ---
 

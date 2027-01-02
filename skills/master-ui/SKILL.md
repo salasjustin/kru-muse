@@ -1,6 +1,6 @@
 ---
 name: master-ui
-description: "Master UI (@master/ui) native HTML and CSS components for Master CSS — contracts, blocks, markup, utilities, theming, customization and framework components. Use only in a project importing @master/ui or linking its stylesheet."
+description: "Use Master UI contracts, blocks, utilities, themes and framework components only where @master/ui is imported or its stylesheet linked."
 user-invocable: false
 license: MIT
 metadata:

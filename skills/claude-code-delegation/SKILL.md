@@ -1,6 +1,6 @@
 ---
 name: claude-code-delegation
-description: "Delegating work to Claude Code. Use when handing off a build, fix, refactor or review, when choosing cloud or local headless, or before a merge that needs an independent review. Work that stays in this session is out."
+description: "Delegate builds, fixes, refactors and independent pre-merge reviews to Claude Code. Choose cloud or local headless for work outside this session."
 user-invocable: false
 ---
 

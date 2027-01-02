@@ -1,6 +1,6 @@
 ---
 name: msw
-description: "MSW 3 recipes — the green test whose request never met a handler. Use when writing or reviewing a test, setup file or handler in a repo with `msw` in `package.json`. Node `setupServer` under Vitest; not the browser worker, not the Vite plugin."
+description: "Write or review MSW 3 handlers, setup and tests with Node setupServer and Vitest. Diagnose missed requests. Excludes browser workers and Vite plugins."
 user-invocable: false
 ---
 

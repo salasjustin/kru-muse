@@ -1,6 +1,6 @@
 ---
 name: cloudflare
-description: Discover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security. Use for architecture and product selection, including when the user describes a need without naming a Cloudflare product; then find the relevant skill or documentation. Also when a proxied site shows a Cloudflare error page (52x, 1xxx, 403).
+description: "Map architecture needs to Cloudflare products and docs, even without a named service. Diagnose proxied 52x, 1xxx and 403 errors."
 user-invocable: false
 ---
 
@@ -11,7 +11,7 @@ user-invocable: false
      re-sync: re-download skills/cloudflare/ (SKILL.md + references/) from the cloudflare/skills repo.
      deviations, re-applied on re-sync: upstream's `## Skill feedback` and `## Cloudflare product feedback` sections and `references/skill-feedback.md` left out (a seat can't get the user's approval for the public issue they draft);
      the MCP row's `references/mcp.md` written repo-rooted for the path check;
-     the description's error-page trigger shortened;
+     shorter description and error trigger;
      33 table rows (Programmable Flow Protection, and Data Localization through Agent Lee) moved to `references/need-to-product-continued.md`, and
      `## Troubleshoot HTTP errors on a proxied site` moved to `references/http-errors.md`, for the 24,000-byte body limit;
      the `cf` CLI is 1.0 GA (2026-12-08), and `## Choose the CLI` is Kru's: a Wrangler project moves only when the user asks, where upstream advises migrating. every skill pointer that names `cf-cli` or `wrangler` names `cf`;

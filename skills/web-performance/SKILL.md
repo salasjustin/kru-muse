@@ -1,6 +1,6 @@
 ---
 name: web-performance
-description: Browser-side performance recipes for any stack — slow interactions (INP), slow first load (LCP), slow next page, layout shift, flicker-free A/B tests. Measure first, then fix in order. Use when a page feels slow or a vital fails. Server caching, CDN and bundler config are out.
+description: "Measure and fix browser performance, including Core Web Vitals, slow interactions, loading, layout shifts and flicker. Excludes server caching, CDNs and bundling."
 user-invocable: false
 ---
 

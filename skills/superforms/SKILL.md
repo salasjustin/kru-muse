@@ -1,6 +1,6 @@
 ---
 name: superforms
-description: "Superforms 3 (`sveltekit-superforms`) recipes on SvelteKit 3. Use when writing or reviewing a SvelteKit form action, a `superForm` call, or form components in a repo with `sveltekit-superforms` in `package.json`. Not Formsnap internals, not React Hook Form."
+description: "Build or review SvelteKit 3 form actions, superForm calls and components with sveltekit-superforms 3. Excludes Formsnap internals and React Hook Form."
 user-invocable: false
 ---
 

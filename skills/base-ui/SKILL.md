@@ -1,6 +1,6 @@
 ---
 name: base-ui
-description: Base UI 1.x recipes (`@base-ui/react`). Use when composing or reviewing a Base UI part — a `render` prop, a trigger or item rendered as another element, a Select/Combobox inside a form — in a repo with `@base-ui/react` in `package.json`. Not Radix, not Ark UI.
+description: "Compose and review @base-ui/react 1.x triggers, render props, selects, comboboxes and forms. Excludes Radix and Ark UI."
 user-invocable: false
 ---
 

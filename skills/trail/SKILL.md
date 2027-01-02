@@ -1,6 +1,6 @@
 ---
 name: trail
-description: "Trail, the tracker that replaces Linear: products, teams, projects, todos, issues, notes, bot messages. Use to add a todo or a plan with dependencies, file an issue, add a note, triage, update item status, pick the next ready item, make work wait on a person or a date, read a project's progress, message a bot, set up trail access or wakes, or import from Linear once. Linear and plan-store defect files are not this skill."
+description: "Track products, teams, projects, todos, dependencies, issues, notes, waits, decisions, status and bot messages in Trail. Covers setup, wakes and one-time Linear imports. Excludes file tracking."
 user-invocable: false
 ---
 

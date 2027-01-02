@@ -1,6 +1,6 @@
 ---
 name: vitest
-description: "Vitest 5 recipes, v4 forks marked. Use when writing, running or reviewing a test in a repo with `vitest` in `package.json`, reading a Vitest run's output, working under Browser Mode (`@vitest/browser-playwright`), or speeding up a slow suite. Not Jest, not Playwright Test."
+description: "Write, run, review or debug Vitest 5 or 4 suites, configuration and Browser Mode with Playwright. Excludes Jest and standalone Playwright Test."
 user-invocable: false
 ---
 

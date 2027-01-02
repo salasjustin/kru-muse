@@ -1,6 +1,6 @@
 ---
 name: motion
-description: Build-side motion craft — load it when adding or changing an enter, exit, layout change, gesture or transition in code. Decides whether it should animate at all, then gives the values and recipes for transitions, springs, enters and exits, icon swaps, shared layout animation, animated height, drag, clip-path and performance.
+description: "Decide when to animate UI and implement transitions, shared layouts, gestures, springs, icon swaps, drag, clip-path, animated height, enters and exits."
 user-invocable: false
 ---
 

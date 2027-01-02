@@ -1,6 +1,6 @@
 ---
 name: oss-prose
-description: README and CONTRIBUTING for an open-source repo, split by reader — README for people using the product, CONTRIBUTING for people changing it. Use when writing, restructuring or reviewing either file. Wording inside them is `doc-fix`'s.
+description: "Structure or review open-source README and CONTRIBUTING files for users and contributors. Use doc-fix for line edits."
 ---
 
 Two readers, two files, and every section serves exactly one of them. The default this corrects: one README that opens on clone-and-install, mixes dev scripts with the API, buries the hosted URL, and walks the code's structure in prose — so the user wades through contributor setup, and the contributor hunts for setup between endpoint tables.

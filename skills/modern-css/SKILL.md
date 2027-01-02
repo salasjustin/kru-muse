@@ -1,6 +1,6 @@
 ---
 name: modern-css
-description: Baseline 2023-2026 native CSS safe to use now — container queries, :has(), nesting, subgrid, color-mix()/light-dark(), @starting-style, scroll-driven animation, view transitions, @scope — plus the defensive defaults that break on real content (overflow, viewport units, zoom, RTL). Use before writing CSS that would reach for a JS workaround, extra wrapper, or preprocessor trick.
+description: "Check native Baseline CSS before adding JS, wrappers or preprocessors. Covers container queries, :has(), nesting, transitions, scrolling, overflow, viewport units, zoom and RTL."
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: research-synthesis
-description: Synthesize transcripts, survey results, usability notes, or support tickets into themes and recommendations when the task hands you research artifacts to distill.
+description: "Synthesize supplied transcripts, survey responses, usability notes or support tickets into themes and recommendations."
 user-invocable: false
 ---
 
@@ -8,7 +8,7 @@ user-invocable: false
      copied into the repo so the team keeps the skill without the plugin's ~9 auth-gated MCP servers
      (slack, figma, linear, asana, atlassian, notion, intercom, google calendar, gmail) loaded.
      upstream ships this as the namespaced `design:research-synthesis`; this is the plain vendored copy.
-     TEAM-ADAPTED: dead CONNECTORS.md pointer dropped, connector block rewritten as team equivalents, and the
+     TEAM-ADAPTED: shorter description, dead CONNECTORS.md pointer dropped, connector block rewritten as team equivalents, and the
      no-analytics rule made explicit — without supplied data, name what would confirm a theme rather than quantifying its impact.
      re-sync: diff against the plugin cache after a plugin update, then re-apply. -->
 

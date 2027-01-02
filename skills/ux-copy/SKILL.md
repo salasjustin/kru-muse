@@ -1,6 +1,6 @@
 ---
 name: ux-copy
-description: Microcopy, errors, empty states, and CTAs when the task names in-product strings, button labels, confirmations, or onboarding text to write or review.
+description: "Write or review in-product microcopy, including button labels, errors, empty states, confirmations and onboarding."
 user-invocable: false
 ---
 

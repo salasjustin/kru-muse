@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Finishing a component's surface with exact values — nested border radii, borders against shadows, optical alignment, icon stroke and state, a logo in its container, image edges, hover gating. Load when a built component's interaction is sound and its edges, icons and alignment get their final pass, or when reviewing that finish.
+description: "Refine or review working UI components for nested radii, shadows, borders, optical alignment, icons, logos, image edges and hover behavior."
 user-invocable: false
 ---
 

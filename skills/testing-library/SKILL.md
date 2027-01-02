@@ -1,6 +1,6 @@
 ---
 name: testing-library
-description: "Testing Library recipes — the green component test whose query found the wrong element or whose interaction did nothing. Use when writing or reviewing a component test in a repo with `@testing-library/react` or `/svelte`, or reading a query failure. Not Playwright, not Vitest Browser Mode locators."
+description: "Write or review @testing-library/react or @testing-library/svelte component tests. Diagnose failed queries and interactions. Excludes Playwright and Vitest Browser Mode locators."
 user-invocable: false
 ---
 

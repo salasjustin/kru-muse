@@ -1,6 +1,6 @@
 ---
 name: effect-v4
-description: "Effect v4 (effect package, not v3): typed failures, retries, resource cleanup, interruption and tests in TypeScript, and Effect inside a Cloudflare Durable Object. Pair with effect-ui for effect/ui components."
+description: "Write or review Effect v4 TypeScript services, typed errors, retries, interruption, resource scopes, tests and Cloudflare Durable Objects. Excludes v3. Pair with effect-ui for UI."
 user-invocable: false
 ---
 

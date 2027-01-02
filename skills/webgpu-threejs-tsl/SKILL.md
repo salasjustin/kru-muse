@@ -1,6 +1,6 @@
 ---
 name: webgpu-threejs-tsl
-description: WebGPU-enabled Three.js with TSL (Three.js Shading Language) — renderer setup, node materials, compute shaders, post-processing, WGSL. Use when working with Three.js WebGPU, TSL shaders, node materials, or GPU compute in Three.js.
+description: "Use Three.js WebGPU and TSL for node materials, compute shaders, post-processing, performance and migration to WebGPURenderer."
 user-invocable: false
 ---
 

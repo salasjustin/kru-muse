@@ -1,6 +1,6 @@
 ---
 name: lism-css
-description: Lism CSS 1.x recipes (`lism-css`). Use when writing or reviewing Lism props or `-prop:value` classes, a responsive value, or custom CSS beside Lism, in a repo with `lism-css` in `package.json` or a `lism-css` stylesheet link. Not Tailwind, not Panda.
+description: "Write or review Lism props, responsive values, -prop:value classes and adjacent CSS when lism-css is installed or linked. Excludes Tailwind and Panda."
 user-invocable: false
 ---
 

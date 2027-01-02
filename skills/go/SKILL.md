@@ -1,6 +1,6 @@
 ---
 name: go
-description: Go `net/http` recipes. Use when writing or reviewing a handler, middleware, JSON contract, session/CSRF code, `database/sql` call, or `_test.go` in a repo with a `go.mod`. Go 1.22+ on the stdlib; not Gin/Echo/Fiber internals, not gRPC.
+description: "Write or review Go 1.22+ handlers, middleware, JSON contracts, database/sql and tests in go.mod projects using net/http. Excludes Gin, Echo and gRPC."
 user-invocable: false
 ---
 

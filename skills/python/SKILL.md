@@ -1,6 +1,6 @@
 ---
 name: python
-description: "Python recipes. Use when writing or reviewing Python in a repo with a `pyproject.toml` or `.py` files — an MCP server, a library, a CLI, packaging, or a `test_*.py`. Python 3.10+ on the stdlib; not Django/Flask internals, not notebooks."
+description: "Write or review Python 3.10+ packages, CLIs, libraries, stdlib code, pytest and wheels in Python repos. Excludes Django, Flask internals and notebooks."
 user-invocable: false
 ---
 

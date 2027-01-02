@@ -1,6 +1,6 @@
 ---
 name: conform
-description: Conform 1.x recipes, with Zod 4. Use when writing or reviewing a React form action/server function, a `useForm` call, or form components in a repo with `@conform-to/react` in `package.json`. Not React Hook Form, not TanStack Form.
+description: "Build or review React form actions and useForm with @conform-to/react 1.x and Zod 4. Excludes React Hook Form and TanStack Form."
 user-invocable: false
 ---
 

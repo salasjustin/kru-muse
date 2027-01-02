@@ -1,6 +1,6 @@
 ---
 name: find-animation-opportunities
-description: Find motion opportunities read-only — places that should animate but do not — when the task asks what could animate or how to make an interface feel more alive; fixing existing motion is improve-animations.
+description: "Inspect an interface read-only for missing motion. Use improve-animations for motion roadmaps and review-animations for individual code changes."
 user-invocable: false
 ---
 

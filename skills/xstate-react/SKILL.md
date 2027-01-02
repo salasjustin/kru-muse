@@ -1,6 +1,6 @@
 ---
 name: xstate-react
-description: "@xstate/react 6 (useMachine/useActor/useSelector/useActorRef/createActorContext) on React 16–19 with `xstate` 5.x. Use when writing or reviewing a React component calling those hooks, or a repo with `@xstate/react` in `package.json`. The machine core is the sibling `xstate` skill."
+description: "Use @xstate/react 6 with React 16–19 for useMachine, useActor, useSelector, useActorRef and createActorContext. Machine definitions belong to xstate."
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: modern-html
-description: Native HTML that replaces a library or hand-rolled JS — <dialog> vs popover, invoker commands, exclusive <details>, inert, constraint validation, <output>, <search>, loading/priority hints. Use before reaching for a headless primitive, wrapper element, or JS the platform ships.
+description: "Check native HTML before adding a library, wrapper or JS for dialogs, popovers, commands, details, forms, loading or accessible interactions."
 user-invocable: false
 ---
 

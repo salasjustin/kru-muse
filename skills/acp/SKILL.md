@@ -1,6 +1,6 @@
 ---
 name: acp
-description: "Agent Client Protocol (ACP), agent side. Use when writing or reviewing an agent an editor or client launches over stdio: initialize and capabilities, auth methods and the registry check, session/new with client MCP servers, prompt turns, permissions, cancel. v1; v2 is in Preview."
+description: "Implement or review Agent Client Protocol agents over stdio. Covers initialization, capabilities, auth, registry checks, session/new, mcpServers, prompts, permissions and cancellation. v1 and v2 Preview."
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: shadcn
-description: shadcn/ui work in a repo with a root components.json, or creating one — adding and composing components and blocks, updating installed ones from upstream against local edits, theming and CSS variables, chat and conversation UI, authoring a source registry, and init/apply of a --preset code.
+description: "Initialize or use shadcn/ui with components.json for components, blocks, upstream updates, themes, chat UI, registries and presets."
 user-invocable: false
 allowed-tools: Bash(npx shadcn@latest *), Bash(pnpm dlx shadcn@latest *), Bash(bunx --bun shadcn@latest *)
 ---

@@ -1,6 +1,6 @@
 ---
 name: node
-description: "Node runtime recipes. Use when writing or reviewing code `node` runs — a CLI, a script, or a long-running service, as `.js`/`.mjs` or `node file.ts`: exit, signals, `fetch`, `--env-file`, streams, rejections, shutdown. Node 24 and 26 LTS; tsconfig and ESM/CJS config are `typescript`'s."
+description: "Write or review Node.js runtime code for CLIs, scripts and services, including signals, exit, fetch, streams, env and rejections. TypeScript owns tsconfig and ESM/CJS."
 user-invocable: false
 ---
 

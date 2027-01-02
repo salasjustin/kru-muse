@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Testing craft every seat that writes a test loads — this repo's conventions first, what makes a test worth keeping, the run→fix loop. Use when adding coverage for behavior you're building, running the suite over it, deciding what a test should assert, or pruning a suite's tests that guard nothing. The red → green loop itself is `tdd`.
+description: "Load when writing, running, reviewing or pruning tests. Follow local conventions, assess assertions and fix failures. Test-first development uses tdd."
 user-invocable: false
 ---
 

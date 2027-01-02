@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills or agent definitions (agents/*.md), when modifying AGENTS.md or CLAUDE.md, or when deciding whether a repo fact you just discovered earns a line in one.
+description: "Write or edit skills, agents/*.md, AGENTS.md and CLAUDE.md. Decide which newly discovered facts belong in agent instructions."
 user-invocable: false
 ---
 

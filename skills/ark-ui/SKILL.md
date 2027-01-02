@@ -1,6 +1,6 @@
 ---
 name: ark-ui
-description: Ark UI headless components (Zag.js; React/Vue/Solid/Svelte) for accessible interactive primitives — dialog, menu, combobox, select, date-picker, tabs, tooltip, popover, toast. Use when a feature needs a complex primitive (overlay, form control, date picker) built accessibly instead of hand-rolled.
+description: "Build accessible headless dialogs, menus, forms and pickers with Ark UI’s Zag.js primitives in React, Vue, Solid or Svelte."
 user-invocable: false
 ---
 

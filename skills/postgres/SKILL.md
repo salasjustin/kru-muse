@@ -1,6 +1,6 @@
 ---
 name: postgres
-description: Postgres engine recipes — migrations that keep a live table open (lock queue, NOT VALID then VALIDATE, CONCURRENTLY), enum values, default column types. Use when writing or reviewing a Postgres schema, migration, or query. Postgres-the-server only; the ORM layer is `drizzle`'s.
+description: "Design or review PostgreSQL schemas, migrations and queries, including locking, indexes, enums and constraint validation. Use drizzle for ORM details."
 user-invocable: false
 ---
 

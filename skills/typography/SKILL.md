@@ -1,6 +1,6 @@
 ---
 name: typography
-description: Setting type in code or a mockup with exact values — line height, measure, tracking, wrapping and truncation, tabular numerals, font loading and synthesis, OpenType features, size floors, punctuation. Load when writing or reviewing how text renders, not what it says.
+description: "Set and review rendered type in code or mockups, including spacing, wrapping, numerals, loading, features, punctuation and minimum sizes."
 user-invocable: false
 ---
 

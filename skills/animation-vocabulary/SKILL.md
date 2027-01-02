@@ -1,6 +1,6 @@
 ---
 name: animation-vocabulary
-description: Name a motion effect when the task describes animation vaguely and needs the precise term (popover bounce → Pop in) — naming only, not building or auditing motion.
+description: "Name a vaguely described motion effect. Use only for terminology, leaving implementation and animation audits to their own skills."
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: xstate
-description: "XState 5 (actor model + statecharts). Use when writing or reviewing an XState machine or actor, or a repo with `xstate` in `package.json`. XState 5.x; the React bindings (`useMachine`/`useSelector`) are the sibling `xstate-react` skill."
+description: "Write or review XState 5 machines, actors, guards, actions and tests in xstate projects. React bindings use xstate-react."
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: drizzle
-description: Drizzle ORM recipes for the Postgres and SQLite dialects — schema, drizzle-kit migrations (`generate`+`migrate` vs `push`), connection settings, relational queries vs joins. Use when writing or reviewing a Drizzle schema, migration, or query. Not MySQL, not Prisma.
+description: "Write or review Drizzle schemas, relations, queries, drivers and drizzle-kit migrations for Postgres or SQLite. Excludes MySQL and Prisma."
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: stripe
-description: Stripe platform recipes — API version pinning (a webhook endpoint freezes its own), the raw-body signature trap, retry/idempotency/out-of-order webhook handling, the Checkout+Billing object graph, sandboxes vs test mode, restricted keys. Stops where app payment UI begins.
+description: "Implement Stripe payments, Checkout, subscriptions, API versions, webhook signatures, idempotency, test environments and restricted keys. UI builders own payment forms."
 user-invocable: false
 ---
 

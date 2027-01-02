@@ -1,6 +1,6 @@
 ---
 name: composition
-description: "Composition — how a screen's parts relate (grouping, hierarchy, alignment, width) and the craft of choosing values (color, type, depth, finish). Load when drafting mockups (designer), laying out a screen in code (UI builders), or checking layout that reads flat or cluttered."
+description: "Group and align elements, set widths, hierarchy, color, type and depth in mockups or UI code. Diagnose flat or cluttered layouts."
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: zod
-description: Zod 4 recipes, classic + mini. Use when writing or reviewing a Zod schema, a parse boundary, or validation-error plumbing in a repo with `zod` in `package.json`. Not Valibot, Yup, or ArkType.
+description: "Write or review Zod 4 classic or mini schemas, parsing boundaries, validation errors and inferred types. Excludes Valibot, Yup and ArkType."
 user-invocable: false
 ---
 

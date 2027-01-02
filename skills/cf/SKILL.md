@@ -1,6 +1,6 @@
 ---
 name: cf
-description: Run and troubleshoot Cloudflare's `cf` CLI and `cloudflare.config.ts` projects — local dev with the Vite plugin and Vite+, previews, deploy, and resources (DNS, zones, D1, KV, R2) — plus the Wrangler to `cf` command and config map and `cf migrate` for a project moving off Wrangler.
+description: "Run or troubleshoot Cloudflare’s cf CLI, cloudflare.config.ts, Vite dev, deploys and resources. Map Wrangler commands and handle requested cf migrations."
 user-invocable: false
 ---
 

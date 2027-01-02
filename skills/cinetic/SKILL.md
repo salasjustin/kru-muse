@@ -1,6 +1,6 @@
 ---
 name: cinetic
-description: Directing a film, video or moving type made as a file, such as a launch or feature film, explainer, title or kinetic type. Covers the idea, words that act, joins, reading time, phone-size type and review. Use when planning, storyboarding, making or reviewing one. Motion on a page is `motion`'s.
+description: "Plan, storyboard, direct or review exported films, promos, explainers and kinetic type. For animation inside a page use motion."
 user-invocable: false
 ---
 

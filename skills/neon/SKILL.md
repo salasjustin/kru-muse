@@ -1,6 +1,6 @@
 ---
 name: neon
-description: Neon's serverless driver — WebSocket vs HTTP transport, pooled vs direct endpoints, Drizzle on Neon. Use when wiring or debugging `@neondatabase/serverless` — an intermittent `Connection terminated unexpectedly`, a lost `23505`, a migration on the wrong endpoint. Schema and SQL are `postgres`'s.
+description: "Wire or debug @neondatabase/serverless connections, HTTP versus WebSockets, pooling, Drizzle integration and missing errors. Use postgres for schemas and SQL."
 user-invocable: false
 ---
 

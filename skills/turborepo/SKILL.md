@@ -1,13 +1,6 @@
 ---
 name: turborepo
-description: |
-  Turborepo monorepo build system guidance. Triggers on: turbo.json, task pipelines,
-  dependsOn, caching, remote cache, the "turbo" CLI, --filter, --affected, CI optimization, environment
-  variables, internal packages, monorepo structure/best practices, and boundaries.
-
-  Use when user: configures tasks/workflows/pipelines, creates packages, sets up
-  monorepo, shares code between apps, runs changed/affected packages, debugs cache,
-  or has apps/packages directories.
+description: "Configure Turborepo monorepos, apps/packages, turbo.json tasks, dependsOn, shared packages, boundaries, caching, CI and env. Debug turbo --filter and --affected runs."
 metadata:
   version: 2.11.3
 user-invocable: false
@@ -17,7 +10,7 @@ user-invocable: false
      backs the `toolchain-engineer` seat — the monorepo task-graph + caching half (turbo.json, dependsOn,
      remote cache, --filter/--affected, boundaries). the pnpm (package graph) + Biome (lint/format) halves
      are backed by their own official docs (pnpm.io, biomejs.dev llms.txt) + Context7, not vendored.
-     not installed via a plugin, so vendored like react-router. kept verbatim except some sections moved to references/ (24,000-byte skill body limit); re-apply on re-sync.
+     not installed via a plugin, so vendored like react-router. kept verbatim except the local description and some sections moved to references/ (24,000-byte skill body limit); re-apply on re-sync.
      re-sync: re-download SKILL.md + command/ + references/ from
      raw.githubusercontent.com/vercel/turborepo/53629a02b776/skills/turborepo/ (v2.11.3; not `main`, where b19f6a5 replaces the guide with a pointer). symlinked at ~/.claude/skills/turborepo. -->
 

@@ -1,6 +1,6 @@
 ---
 name: tailwind
-description: Tailwind CSS v4 recipes. Use when writing or reviewing markup styled with Tailwind utilities, wiring Tailwind into a build, or debugging a class that paints nothing. v4 only; not v3, not Panda, not CSS modules.
+description: "Write or review Tailwind CSS v4 utilities, configure builds and diagnose missing classes. Excludes v3, Panda and CSS Modules."
 user-invocable: false
 ---
 

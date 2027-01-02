@@ -1,6 +1,6 @@
 ---
 name: turso-cloud
-description: Turso Cloud — managed SQLite-compatible database over the network. Use when connecting an app to a Turso Cloud database, creating or scoping auth tokens (JWT, fine-grained permissions, JWKS/external providers), or provisioning and managing cloud databases. Per-language SDKs, Vercel integration.
+description: "Provision and connect Turso Cloud databases, sync replicas and scope tokens. Covers SDKs, JWT, JWKS and Vercel integration."
 user-invocable: false
 ---
 

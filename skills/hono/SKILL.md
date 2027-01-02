@@ -1,6 +1,6 @@
 ---
 name: hono
-description: Use when building Hono web applications or when the user asks about Hono APIs, routing, middleware, JSX, validation, testing, or streaming. TRIGGER when code imports from 'hono' or 'hono/*', or user mentions Hono. Use Hono CLI to inspect and test the app.
+description: "Use whenever Hono is named or hono or hono/* is imported. Covers routing, middleware, JSX, validation, streaming and Hono CLI testing."
 user-invocable: false
 ---
 
@@ -8,7 +8,7 @@ user-invocable: false
      Hono's own agent skill — inline API reference plus the Hono CLI request/batch/snapshot loop. backs the `hono-builder` and `hono-ui-builder` seats.
      its sibling `hono-jsx` (server-rendered pages) is left upstream; the `hono-ui-builder` row in `SOURCES.md` says why.
      re-sync: re-download skills/hono/SKILL.md from the honojs/skills repo, then re-apply what upstream still lacks:
-     (1) `user-invocable: false` in the frontmatter;
+     (1) the shorter description and `user-invocable: false` in the frontmatter;
      (2) the released packages: `@hono/cli` and `create-hono@latest` for upstream's `@next`, its two TODO comments removed, and the 1.0.1 command list;
      (3) two import lines that fail on 5.0.5: `appendTrailingSlash` for `trailingSlash`, and `getConnInfo` from the adapter package, since `hono/conninfo` exports types only;
      (4) the `basicAuth` example registered with `app.use`, since upstream's `app.post` leaves GET open;

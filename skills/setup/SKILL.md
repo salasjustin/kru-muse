@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Derive this repo's kru sheet when `.agents/rules/kru.md` (or legacy `.claude/CLAUDE.md`) has no `<!-- kru v` stamp, or when the task says to derive, re-derive, or run the `prose` pass alone.
+description: "Derive the Kru sheet when .agents/rules/kru.md or legacy .claude/CLAUDE.md lacks a Kru version stamp. Also handle requested derivation, re-derivation and prose-only passes."
 ---
 
 The plugin is the **fractional CTO**: one practice, carried across every engagement. What it cannot

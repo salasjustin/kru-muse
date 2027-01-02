@@ -1,6 +1,6 @@
 ---
 name: effect-ui
-description: "Effect UI (effect/ui, effect/ui/html) on Effect v4: Html.component state, Commands, live data over WebSockets, third-party widgets, Story, HtmlPlay and mounted tests. Separate from React, Svelte and @ui-sdk/*; use effect-v4 alone for headless operations."
+description: "Build Effect v4 interfaces with effect/ui, Html.component, commands, WebSockets, Story and HtmlPlay tests. Headless work uses effect-v4."
 user-invocable: false
 ---
 

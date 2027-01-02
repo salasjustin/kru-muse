@@ -1,6 +1,6 @@
 ---
 name: vite-plus
-description: Vite+ (`vite-plus`, the `vp` CLI) — one `vite.config.ts` for dev, build, test, lint, format, tasks and staged checks. Use when a repo has `vite-plus`, `cf init` scaffolded it, or the task adopts or migrates to it. Turborepo's own config is `turborepo`'s.
+description: "Configure or adopt Vite+ and vp for dev, build, test, lint, formatting, tasks and staged checks, including cf init projects. Turborepo owns turbo.json."
 user-invocable: false
 ---
 

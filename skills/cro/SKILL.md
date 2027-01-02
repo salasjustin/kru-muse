@@ -1,6 +1,6 @@
 ---
 name: cro
-description: Conversion audit of a shipped marketing page or form when the task says the page under-converts or asks for CRO on a live URL.
+description: "Audit conversion problems on a live marketing page or form when asked about underperformance or CRO."
 metadata:
   version: 2.2.1
 ---

@@ -1,6 +1,6 @@
 ---
 name: panda-css
-description: "Panda CSS 2 recipes — the class that ships with no rule and no warning. Use when writing or reviewing styles in a repo with a `panda.config.*` / `styled-system/`, wiring Panda into a build or CI, or debugging a Panda style that renders with no CSS. Not Tailwind, vanilla-extract or StyleX."
+description: "Write, review or debug Panda CSS 2 styles and extraction in projects with panda.config.* or styled-system. Excludes Tailwind, vanilla-extract and CSS Modules."
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: sqlite
-description: "SQLite recipes for an embedded `.db` file in node/bun and for Cloudflare D1 — STRICT tables, the 12-step rebuild, pragmas, SQLITE_BUSY, migrations, backups, driver choice; D1 batch(). Use when writing or reviewing SQLite schema, migrations, or queries on either host. Not libSQL/Turso."
+description: "Write or review local SQLite and D1 schemas, queries, pragmas, transactions, STRICT tables and user_version migrations. Excludes Turso and libSQL."
 user-invocable: false
 ---
 

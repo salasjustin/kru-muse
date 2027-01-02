@@ -1,6 +1,6 @@
 ---
 name: react-hook-form
-description: "React Hook Form 7.x on React, with Zod 4 via `@hookform/resolvers`. Use when writing or reviewing a React form, a `useForm` call, or form components in a repo with `react-hook-form` in `package.json`. Not Conform, not TanStack Form."
+description: "Build or review React Hook Form 7 forms, controllers and @hookform/resolvers with Zod 4. Excludes Conform and TanStack Form."
 user-invocable: false
 ---
 

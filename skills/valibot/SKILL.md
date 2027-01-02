@@ -1,6 +1,6 @@
 ---
 name: valibot
-description: Valibot 1.x recipes. Use when writing or reviewing a Valibot schema, a parse boundary, or issue plumbing in a repo with `valibot` in `package.json`. Not Zod, Yup, or ArkType.
+description: "Write or review Valibot 1.x schemas, parsing boundaries, validation errors and form types in valibot projects. Excludes Zod, Yup and ArkType."
 user-invocable: false
 ---
 

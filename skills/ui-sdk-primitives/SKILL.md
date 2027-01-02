@@ -1,6 +1,6 @@
 ---
 name: ui-sdk-primitives
-description: "Use when binding @ui-sdk/core primitives to a framework, replacing a slot or diagnosing lost keyboard behavior in a Vercel Labs UI SDK wrapper. Use ui-sdk for ready-made components."
+description: "Bind @ui-sdk/core to custom renderers or slots and debug missing props or keyboard behavior. Ready-made framework adapters use ui-sdk."
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: zig
-description: "Zig 0.17 recipes. Use when writing or reviewing Zig in a repo with `build.zig`: the 0.17 std moves (`std.Io`, `init.gpa`), allocators and leak checks, ReleaseSafe vs Debug, `build.zig.zon` packages, threads and async. Pinned to 0.17; C interop and the language reference are out."
+description: "Write or review Zig 0.17 projects using build.zig or build.zig.zon, std.Io, allocation, leaks, errors, comptime, threads, async and tests. Excludes C interop and language reference."
 user-invocable: false
 ---
 

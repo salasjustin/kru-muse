@@ -1,6 +1,6 @@
 ---
 name: vercel
-description: Vercel platform recipes — environments incl. Pro/Enterprise custom ones, env-var scoping and system vars, deploy/preview/rollback mechanics, choosing Node vs Edge vs Fluid compute, function config/limits, domains, vercel.json vs framework-config precedence. Stops at Cloudflare's edge.
+description: "Configure or troubleshoot Vercel projects, CLI, vercel.json, environments, domains, runtimes, monorepo roots, deploys and build logs."
 user-invocable: false
 ---
 

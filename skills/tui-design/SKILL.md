@@ -1,6 +1,6 @@
 ---
 name: tui-design
-description: Terminal UI recipes for Bubble Tea (Go), Ratatui (Rust), Textual (Python) and Ink (React) — cells, background color detection, I/O off the render loop, terminal restore on every exit, resize. Use when building or reviewing a terminal app, making a CLI interactive, or choosing a TUI framework.
+description: "Design full-screen terminal apps with Ink, Bubble Tea, Textual or Ratatui. Handle rendering, colors, input, resize, focus and terminal restoration."
 user-invocable: false
 ---
 

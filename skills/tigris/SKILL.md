@@ -1,6 +1,6 @@
 ---
 name: tigris
-description: Tigris object storage from app code over the AWS JS SDK (`@aws-sdk/client-s3`) — bucket and key design, public vs private, presigned URLs, caching and stale objects, multipart, the secrets the app reads. Use when a repo calls Tigris (`t3.storage.dev` or `fly.storage.tigris.dev`, or, in a JS/TS repo, a `fly storage` bucket's `AWS_ENDPOINT_URL_S3` + `BUCKET_NAME`). Provisioning is `fly`'s.
+description: "Use @aws-sdk/client-s3 for Tigris uploads, presigning, caching and access at t3.storage.dev, fly.storage.tigris.dev or JS/TS Fly storage’s AWS_ENDPOINT_URL_S3 and BUCKET_NAME. Fly handles provisioning."
 user-invocable: false
 ---
 

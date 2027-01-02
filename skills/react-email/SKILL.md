@@ -1,6 +1,6 @@
 ---
 name: react-email
-description: React Email 6 recipes. Use when writing or reviewing an email template, a `render()` call, or the code that sends one, in a repo with `react-email` or `@react-email/*` in `package.json`. Not MJML, not jsx-email.
+description: "Write or review React Email 6 templates, rendering and sending code in projects using react-email or @react-email/*."
 user-invocable: false
 ---
 

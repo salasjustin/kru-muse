@@ -1,6 +1,6 @@
 ---
 name: ui-sdk
-description: "Vercel Labs UI SDK (@ui-sdk/*). Use to choose, integrate or test components in an installed framework adapter, or to move components there from Ark UI. For custom slots and behavior use ui-sdk-primitives. AI SDK and json-render are separate libraries."
+description: "Choose, integrate or test Vercel Labs @ui-sdk/* framework adapters, including Ark migrations. Custom behavior uses ui-sdk-primitives. Excludes AI SDK and json-render."
 user-invocable: false
 ---
 

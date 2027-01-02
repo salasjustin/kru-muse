@@ -1,6 +1,6 @@
 ---
 name: cli
-description: CLI contract recipes. Use when writing or reviewing a command-line tool's flags and arguments, stdout vs stderr, exit status, `--json`, stdin, prompts, env/config precedence or `--dry-run`, in Node/TS, Python or Go. A full-screen terminal app is `tui-design`'s.
+description: "Design or review Node, Python or Go CLI flags, exit codes, stdout/stderr, --json, prompts, env precedence and --dry-run. Full-screen terminals use tui-design."
 user-invocable: false
 ---
 

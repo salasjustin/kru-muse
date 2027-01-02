@@ -1,6 +1,6 @@
 ---
 name: remember
-description: Bank a cross-project preference when the task states what to remember about design, code, or workflow — not from inferring approval of a diff.
+description: "Save an explicitly stated cross-project design, code or workflow preference. A diff approval alone conveys no preference."
 ---
 
 Park what the user liked into the team's preference inbox so a later `skills/roster/learn.md` (PM or lead loads) sweep can promote it back into the team. This is the **explicit** capture channel — the team never infers preferences from approval, so a deliberate PM load of this skill is how a preference gets banked. See `${CLAUDE_PLUGIN_ROOT}/PREFERENCES.md` for the whole loop.

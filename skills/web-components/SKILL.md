@@ -1,6 +1,6 @@
 ---
 name: web-components
-description: Vanilla custom elements and shadow DOM — define, lifecycle callbacks, observedAttributes, slots and ::part, CustomEvent, form participation via ElementInternals. Load when writing or reviewing a custom element, including a widget embedded in a page you don't control.
+description: "Write or review custom elements and embedded widgets using shadow DOM, lifecycle callbacks, observedAttributes, slots, ::part, CustomEvent and ElementInternals."
 user-invocable: false
 ---
 

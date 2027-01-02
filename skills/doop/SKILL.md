@@ -1,6 +1,6 @@
 ---
 name: doop
-description: A doop design canvas as the approved mockups (a `/c/<id>` link, doop MCP tools). Use when a build reads frames from one, a visual review compares the built UI to its frames, or a designer draws mockups on one.
+description: "Read approved Doop canvas frames via /c/ links or MCP, draw mockups, build from them or compare the rendered UI."
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: fly
-description: Fly.io platform recipes — fly.toml vs the live fleet, secrets and deploy tokens, deploy strategies and release_command, autostop/scale-to-zero, Volumes, private networking, certs, the Machines API, Managed Postgres wiring, Tigris buckets. Stops where app code begins.
+description: "Configure Fly.io apps, Machines, autoscaling, volumes, secrets, deploys, tokens, Postgres and Tigris provisioning. Reconcile fly.toml with the live fleet."
 user-invocable: false
 ---
 
